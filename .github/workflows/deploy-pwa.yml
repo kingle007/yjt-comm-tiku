@@ -24,7 +24,7 @@ jobs:
           unzip -q -o pwa.zip -d dist
           touch dist/.nojekyll
           test -s dist/index.html
-          ls -la dist | head
+          du -sh dist
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
