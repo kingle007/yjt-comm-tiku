@@ -1,0 +1,60 @@
+name: deploy-pwa
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-pwa.yml'
+      - 'trigger.txt'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  gh-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download PWA package
+        run: |
+          curl -fL --retry 3 --retry-delay 3 -o pwa.zip "https://tikufuwu-d4glch2hxd0cfd9be-1531130002.tcloudbaseapp.com/pwa.zip"
+          mkdir -p dist
+          unzip -q -o pwa.zip -d dist
+          touch dist/.nojekyll
+          test -s dist/index.html
+          ls -la dist | head
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true
+
+  pages:
+    needs: gh-pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download PWA package
+        run: |
+          curl -fL --retry 3 --retry-delay 3 -o pwa.zip "https://tikufuwu-d4glch2hxd0cfd9be-1531130002.tcloudbaseapp.com/pwa.zip"
+          mkdir -p dist
+          unzip -q -o pwa.zip -d dist
+          touch dist/.nojekyll
+          test -s dist/index.html
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
