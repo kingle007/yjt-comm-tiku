@@ -1,0 +1,2710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一建通信与广电实务 · 刷题器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F5F0'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%232C5B4A' stroke-width='2'/%3E%3Cpath d='M11 16l3 3 7-7' stroke='%232C5B4A' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F6F5F0; --card:#FFFFFF; --ink:#1F2421; --muted:#6B6F6A; --line:#DAD7CD;
+  --accent:#2C5B4A; --accent-soft:#E6EDE8; --right:#2C5B4A; --wrong:#A63A32; --warn:#8A6A1F;
+  --serif:"Songti SC","Source Han Serif SC","SimSun","Noto Serif SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;font-weight:600}
+
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;padding:12px 24px;background:#FBFAF6;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:.02em}
+.brand svg{width:22px;height:22px}
+.tabs{display:flex;gap:2px;margin-left:auto}
+.tabs button{border:1px solid transparent;background:none;padding:6px 14px;border-radius:3px;color:var(--muted)}
+.tabs button.active{background:var(--accent);color:#fff}
+.tabs button:not(.active):hover{background:var(--accent-soft);color:var(--ink)}
+.hdr-stat{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;padding-left:14px;border-left:1px solid var(--line)}
+
+main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0;align-items:start;min-height:calc(100vh - 55px)}
+aside{border-right:1px solid var(--line);padding:18px 14px 32px;position:sticky;top:55px;max-height:calc(100vh - 55px);overflow:auto}
+.sec-title{font-size:12px;color:var(--muted);letter-spacing:.08em;margin:16px 0 8px}
+.sec-title:first-child{margin-top:0}
+.chap{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:none;border:none;padding:6px 8px;border-radius:3px;color:var(--muted)}
+.chap:hover{background:var(--accent-soft);color:var(--ink)}
+.chap.on{background:var(--accent);color:#fff}
+.chap .cnt{margin-left:auto;font-size:11.5px;font-variant-numeric:tabular-nums;opacity:.75}
+.sect{display:flex;gap:6px;width:100%;text-align:left;background:none;border:none;padding:4px 8px 4px 20px;border-radius:3px;font-size:12.5px;color:var(--muted)}
+.sect:hover{background:var(--accent-soft);color:var(--ink)}
+.sect.on{color:var(--accent);font-weight:600}
+.sect .cnt{margin-left:auto;opacity:.7}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:4px 10px;font-size:12.5px;color:var(--muted)}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.side-foot{margin-top:18px;display:grid;gap:6px;font-size:12.5px}
+.side-foot button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 10px;color:var(--muted);text-align:left}
+.side-foot button:hover{border-color:var(--accent);color:var(--accent)}
+
+.view{padding:22px 26px 60px;max-width:900px}
+.qbar{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.qbar .tag{border:1px solid var(--line);border-radius:2px;padding:1px 6px;color:var(--ink)}
+  .qbar .tag.real{background:#FBEDEA;border-color:#E4B7B0;color:#9B2C1E;font-weight:600}
+  .qbar .tag.mock{background:#EDF0F3;border-color:#CBD3DA;color:#4D5A66}
+.qbar .sp{margin-left:auto}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px 26px;margin-top:16px}
+.stem{font-family:var(--serif);font-size:17px;line-height:1.95;margin:0 0 20px;white-space:pre-wrap}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:14.5px;line-height:1.7}
+.opt:hover:not(.locked){border-color:var(--accent);background:#FBFCFA}
+.opt .k{flex:0 0 20px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+.opt.picked .k{color:var(--accent)}
+.opt.right{border-color:var(--right);background:#EDF3EF}
+.opt.right .k{color:var(--right)}
+.opt.bad{border-color:var(--wrong);background:#F8ECEA}
+.opt.bad .k{color:var(--wrong)}
+.opt.locked{cursor:default}
+.acts{display:flex;align-items:center;gap:10px;margin-top:18px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:3px;padding:9px 22px;font-weight:600}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.hint{color:var(--muted);font-size:12.5px}
+
+.result{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.verdict{display:flex;align-items:baseline;gap:10px;font-size:14px;margin-bottom:14px}
+.verdict b{font-size:16px}
+.verdict .ok{color:var(--right)}
+.verdict .no{color:var(--wrong)}
+.verdict .part{color:var(--warn)}
+.block{margin:0 0 16px}
+.block .lab{font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
+.block p{margin:0;text-align:justify}
+.memo{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 3px 3px 0}
+.memo p{font-family:var(--serif);font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.mdtab{margin:10px 0 14px;table-layout:auto;background:#fff}
+.mdtab th,.mdtab td{vertical-align:top}
+.mdtab td{font-variant-numeric:tabular-nums}
+.stem .mdtab{font-size:13.5px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:middle;word-break:break-word}
+th{background:#F0EEE7;font-weight:600;font-size:12.5px;color:#3A3F3B}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.c{text-align:center}
+.quiz-hint{padding:26px;border:1px dashed var(--line);border-radius:4px;color:var(--muted);background:#FBFAF6;margin-top:16px}
+.casewrap{display:grid;gap:10px}
+.casewrap textarea{width:100%;font-family:var(--serif);font-size:15px;line-height:1.85;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);resize:vertical}
+.casewrap textarea:focus{outline:none;border-color:var(--accent)}
+.scorebar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.scorebar input{width:70px;padding:5px 8px;border:1px solid var(--line);border-radius:3px;font-family:inherit;font-size:13px}
+.answerbox{background:#FBFAF6;border:1px solid var(--line);border-radius:3px;padding:12px 14px;white-space:pre-wrap;font-size:13.5px;line-height:1.85;max-height:360px;overflow:auto}
+
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin:14px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.bar{height:8px;background:#E7E4DB;border-radius:2px;overflow:hidden;margin-top:6px}
+.bar>span{display:block;height:100%;background:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 8px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.kpi .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+h2.vt{font-size:15px;margin:24px 0 10px}
+h2.vt small{font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
+.pill{display:inline-block;font-size:11.5px;padding:1px 6px;border:1px solid var(--line);border-radius:2px;color:var(--muted)}
+.pill.good{color:var(--right);border-color:#BFD3C6;background:#EDF3EF}
+.pill.weak{color:var(--warn);border-color:#E3D6B6;background:#FAF5E7}
+.pill.none{color:var(--wrong);border-color:#E6C7C3;background:#F9EEEC}
+.bankrow{cursor:pointer}
+.bankrow:hover td{background:#FBFCFA}
+footer{padding:12px 24px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;background:#FBFAF6}
+@media (max-width:820px){
+  main{grid-template-columns:1fr}
+  aside{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .view{padding:16px}
+}
+
+/* ==== QZ-UI-PATCH v1 ==== */
+:root{
+  --paper:#F2F4F8; --card:#FFFFFF; --ink:#1C2430; --muted:#68717E; --line:#E1E6EE;
+  --accent:#2B63B4; --accent-soft:#E9F1FC; --accent-deep:#1C4A93;
+  --right:#1B7A46; --wrong:#C0392B; --warn:#8A6A1F;
+  --shadow:0 2px 10px rgba(28,56,110,.07);
+}
+.top{
+  background:linear-gradient(135deg,#2F6BC4 0%,#1C4A93 100%);
+  border-bottom:none; box-shadow:0 2px 12px rgba(20,50,110,.18);
+}
+.brand{color:#fff}
+.brand svg rect,.brand svg path{stroke:#fff}
+.tabs button{color:rgba(255,255,255,.78)}
+.tabs button.active{background:rgba(255,255,255,.22);color:#fff}
+.tabs button:not(.active):hover{background:rgba(255,255,255,.12);color:#fff}
+.hdr-stat{color:rgba(255,255,255,.85);border-left:1px solid rgba(255,255,255,.25)}
+.qcard{border:none;box-shadow:var(--shadow)}
+.opt{border-color:var(--line)}
+.btn{border-radius:6px}
+.opt{border-radius:6px}
+
+/* ---------- 首页 ---------- */
+body.on-home main{grid-template-columns:minmax(0,1fr)}
+body.on-home aside{display:none}
+.home{padding:16px 18px 40px;max-width:960px;margin:0 auto}
+.home-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px}
+.home-title{font-size:19px;font-weight:700;letter-spacing:.01em}
+.home-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.search{
+  display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:10px 13px;margin:0 0 16px;box-shadow:var(--shadow);
+}
+.search svg{width:16px;height:16px;flex:0 0 16px;stroke:#8A93A0}
+.search input{border:none;outline:none;flex:1;font-size:13.5px;font-family:inherit;background:none;color:var(--ink)}
+.search input::placeholder{color:#9AA3AF}
+
+.circles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 20px}
+.circ{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;padding:4px 0}
+.circ i{
+  width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(20,50,110,.16);
+}
+.circ i svg{width:26px;height:26px}
+.circ span{font-size:12.5px;color:var(--ink)}
+.circ span b{color:#C0392B;font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.tile{
+  position:relative;border:none;border-radius:12px;padding:14px 12px 12px;color:#fff;text-align:left;
+  display:flex;flex-direction:column;gap:9px;box-shadow:0 4px 14px rgba(20,50,110,.14);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,50,110,.2)}
+.tile:active{transform:translateY(0)}
+.tile svg{width:23px;height:23px;opacity:.95}
+.tile b{font-size:14px;font-weight:600;letter-spacing:.01em}
+.tile small{font-size:11px;opacity:.82;font-weight:400}
+.tile .badge{
+  position:absolute;top:10px;right:10px;background:rgba(255,255,255,.26);
+  border-radius:10px;font-size:11px;padding:1px 7px;line-height:16px;
+}
+
+.home-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0;
+  background:#fff;border-radius:12px;padding:14px 6px;box-shadow:var(--shadow);
+}
+.home-strip div{text-align:center}
+.home-strip .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--ink)}
+.home-strip .l{font-size:11.5px;color:var(--muted);margin-top:3px}
+.home-strip .v.hot{color:#D9762B}
+
+.today{
+  margin-top:14px;background:linear-gradient(135deg,#EEF4FF,#E3EDFC);
+  border:1px solid #D6E4F8;border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:12px;
+}
+.today .tx{flex:1;font-size:13px;color:#2A4670;line-height:1.6}
+.today .go{
+  border:none;background:linear-gradient(135deg,#2F6BC4,#1C4A93);color:#fff;
+  border-radius:8px;padding:9px 16px;font-weight:600;font-size:13px;box-shadow:0 3px 10px rgba(30,70,150,.22);
+}
+
+/* ---------- 收藏星标 ---------- */
+.star{
+  border:none;background:none;font-size:18px;line-height:1;color:#BFC8D4;padding:2px 4px;margin-left:6px;
+}
+.star.on{color:#F0B429}
+
+/* ---------- FSRS 评级 ---------- */
+.fsrs{margin-top:4px}
+.fsrs .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.gbtn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 12px;font-size:12.5px;color:var(--muted)}
+.gbtn:hover{border-color:var(--accent);color:var(--accent)}
+.gbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.fsrs .meta{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fsrs .big{font-size:15px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* ---------- 弹层 ---------- */
+.mask{position:fixed;inset:0;background:rgba(16,26,40,.42);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.sheet{background:#fff;border-radius:14px;width:100%;max-width:340px;padding:18px 18px 12px;box-shadow:0 20px 50px rgba(0,20,60,.28)}
+.sheet h3{font-size:15px;margin:0 0 12px}
+.sheet .op{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 13px;margin-bottom:8px;font-size:13.5px;color:var(--ink)}
+.sheet .op:hover{border-color:var(--accent);background:var(--accent-soft)}
+.sheet .op.risk{color:var(--wrong);border-color:#EFD3CE}
+.sheet .close{width:100%;border:none;background:#F1F4F9;border-radius:9px;padding:11px;font-size:13.5px;color:var(--muted);margin-top:2px}
+
+@media (max-width:820px){
+  .home{padding:14px 14px 34px}
+  .circles{grid-template-columns:repeat(4,1fr)}
+  .circ i{width:56px;height:56px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .tile{padding:12px 10px 10px}
+  .tile b{font-size:13px}
+}
+
+/* ---------- 夜间模式 ---------- */
+body.night{
+  --paper:#12161D; --card:#1A212B; --ink:#DCE3EC; --muted:#8C97A6; --line:#2A3441;
+  --accent:#4E8BDE; --accent-soft:#1E2C40; --accent-deep:#3E77C4;
+  --right:#4BC07E; --wrong:#E86A5C; --warn:#D3A64A;
+  --shadow:0 2px 12px rgba(0,0,0,.42);
+}
+body.night .top{background:linear-gradient(135deg,#1F3B63 0%,#12243D 100%);box-shadow:0 2px 12px rgba(0,0,0,.45)}
+body.night .opt{background:#1E2733;border-color:var(--line);color:var(--ink)}
+body.night .opt.picked{background:#1B2C44;border-color:var(--accent)}
+body.night .opt.right{background:#12291D;border-color:#2C7A4E}
+body.night .opt.wrong{background:#2A1714;border-color:#8E3A30}
+body.night input,body.night textarea,body.night select{background:#1E2733;color:var(--ink);border-color:var(--line)}
+body.night .search{background:#141A22;border-color:var(--line)}
+body.night .search input{background:transparent}
+body.night .kpi,body.night .sheet,body.night .qcard,body.night .tile,body.night .home-strip{background:var(--card)}
+body.night h1,body.night h2,body.night h3,body.night .home-title,body.night .view .vt{color:var(--ink)}
+body.night .home-strip{background:var(--card)}
+body.night .today{background:linear-gradient(135deg,#1B2B42,#16233A);border:1px solid var(--line)}
+body.night .today p{color:var(--ink)}
+body.night table,body.night .mdtab{background:transparent}
+body.night .op,body.night .close{background:#1E2733;color:var(--ink);border-color:var(--line)}
+body.night .op.risk{color:#E86A5C}
+body.night .qbar{background:#182338}
+body.night .tile{border:1px solid rgba(255,255,255,.07)}
+body.night .bankrow{background:transparent}
+
+/* ---------- 字号四档（只缩放题卡，不动布局） ---------- */
+body.fs-s .qcard{zoom:.93}
+body.fs-l .qcard{zoom:1.1}
+body.fs-xl .qcard{zoom:1.2}
+
+/* ---------- 设置项：外观分段 ---------- */
+.setlab{font-size:11.5px;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px;display:flex;align-items:center;gap:8px}
+.syncst{font-size:11.5px;letter-spacing:0;color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:1px 8px}
+.segrow{display:grid;grid-auto-flow:column;gap:6px}
+.segrow button{padding:9px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font-size:13px;font-family:inherit;cursor:pointer}
+.segrow button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+/* ==== QZ-PATCH-V3: styles ==== */
+#reciteRow{margin-top:8px}
+#reciteRow button{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #DCE3EC;background:#fff;color:#33414F;font-size:13px;cursor:pointer}
+#reciteRow button.on{background:#1F6FEB;color:#fff;border-color:#1F6FEB}
+.trend{background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:12px 14px}
+.trend .sum{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:12.5px;color:#4A5A6B}
+.trend .sum b{font-size:17px;color:#1B2A3B}
+.trend .bars{display:flex;align-items:flex-end;gap:2px;height:54px;margin-top:10px}
+.trend .bars i{flex:1;display:block;border-radius:2px;background:#C9D6E5}
+.trend .bars i.g1{background:#1F6FEB}
+.trend .bars i.g2{background:#4C9AFF}
+.trend .bars i.g3{background:#E8863A}
+.trend .bars i.g0{background:#E6EBF2}
+.trend .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#7A8797;margin-top:8px}
+.trend .lg span b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.trend .lg span b.g1{background:#1F6FEB}
+.trend .lg span b.g2{background:#4C9AFF}
+.trend .lg span b.g3{background:#E8863A}
+.trend .lg span b.g0{background:#E6EBF2}
+.trend .axis{display:flex;justify-content:space-between;font-size:11px;color:#98A5B4;margin-top:3px}
+.trend .empty{font-size:12.5px;color:#7A8797;margin-top:8px}
+.daily{margin-top:10px;background:#fff;border:1px solid #DCE3EC;border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.daily .dt{font-size:14px;font-weight:600;color:#1B2A3B}
+.daily .ds{font-size:12px;color:#7A8797;margin-top:3px}
+.daily .dn{font-size:20px;font-weight:700;color:#1F6FEB;text-align:right;line-height:1.1}
+.daily .dn small{display:block;font-size:11px;font-weight:400;color:#7A8797;margin-top:2px}
+.daily .go.sm{padding:8px 14px;font-size:13px;border-radius:8px;background:#1F6FEB;color:#fff;border:1px solid #1F6FEB;cursor:pointer;white-space:nowrap}
+.daily .go.sm.on{background:#EAF2FF;color:#1F6FEB;border:1px solid #B7D3FF}
+.recbar{background:#EAF2FF;border:1px solid #B7D3FF;color:#1B4C8C;font-size:12.5px;padding:7px 10px;border-radius:8px;margin-bottom:8px}
+.rcopt{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:6px;margin:4px 0;line-height:1.55}
+.rcopt .k{width:20px;height:20px;flex:none;border-radius:50%;background:#E7EDF5;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#5A6878}
+.rcopt.ok{background:#EAF7EE}
+.rcopt.ok .k{background:#2E9E5B;color:#fff}
+.rcopt .tk{margin-left:auto;font-size:11px;color:#2E9E5B;white-space:nowrap}
+.ansline{font-size:16px;font-weight:700;color:#1F6FEB;letter-spacing:2px}
+body.night #reciteRow button{background:#171B21;border-color:#2A3138;color:#C9D3DE}
+body.night #reciteRow button.on{background:#1F6FEB;color:#fff;border-color:#1F6FEB}
+body.night .trend,body.night .daily{background:#171B21;border-color:#2A3138}
+body.night .trend .sum{color:#A9B6C6}
+body.night .trend .sum b{color:#E8EDF4}
+body.night .trend .bars i.g0{background:#252B33}
+body.night .trend .lg{color:#8E9AAB}
+body.night .trend .axis{color:#6E7A89}
+body.night .daily .dt{color:#E8EDF4}
+body.night .daily .ds{color:#8E9AAB}
+body.night .daily .dn{color:#5B9DFF}
+body.night .recbar{background:#16233A;border-color:#26406B;color:#9FC0EE}
+body.night .rcopt.ok{background:#16301F}
+
+
+/* ===== 刷题页右侧题目导航（答题卡） ===== */
+#view-quiz{max-width:1320px;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;align-items:start}
+#view-quiz[hidden]{display:none}
+.qbar,.qcard{grid-column:1}
+.qnav{grid-column:2;grid-row:1 / -1;position:sticky;top:74px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 12px 14px}
+.qnav-hd{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:6px}
+.qnav-hd b{font-size:13.5px}
+#qnavCount{color:var(--muted);font-size:12px}
+.qnav-tip{font-size:10.5px;color:#8A8F8A;line-height:1.5;margin-bottom:8px}
+.qnav-grid{display:block;max-height:calc(100vh - 250px);overflow-y:auto}
+
+.qng{margin:0 0 10px}
+.qng-h{display:flex;align-items:center;gap:5px;font-size:11px;color:#8A8F8A;margin:0 0 5px;padding:0 0 3px;border-bottom:1px dashed #E4E0D4;overflow:hidden}
+.qng-h b{font-weight:600;color:#6F746F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qng-h span{margin-left:auto;color:#A7ACA6;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.qng-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(25px,1fr));gap:5px}
+.qn{width:100%;min-height:25px;aspect-ratio:1/1;border:1px solid #D6D2C6;background:#E9E6DC;color:#767A74;border-radius:3px;font-size:11px;line-height:1;padding:0;cursor:pointer;font-variant-numeric:tabular-nums}
+.qn:hover{border-color:#2F6BC4;background:#F3F6FB}
+.qn.ok{background:#2E7D5B;border-color:#27664A;color:#fff}
+.qn.bad{background:#B4534A;border-color:#9C4640;color:#fff}
+.qn.cur{outline:2px solid #2F6BC4;outline-offset:1px;background:#fff;color:#2F6BC4;font-weight:700}
+.navbtn{display:none;flex:0 0 auto;align-items:center;gap:4px;border:1px solid #D6D2C6;background:#F3F1E8;color:#4A4F4A;border-radius:4px;font-size:12px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.navbtn:active{background:#E9E6DC}
+.qnav-mask{display:none}
+.qnav-x{display:none;border:0;background:transparent;color:#8A8F8A;font-size:15px;line-height:1;cursor:pointer;padding:2px 4px;margin-left:4px}
+@media (max-width:1180px){
+  #view-quiz{display:block;max-width:900px}
+  .navbtn{display:inline-flex}
+  .qnav{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;left:auto;width:min(86vw,330px);
+        max-height:none;height:100%;z-index:80;margin:0;border-radius:0;border:0;border-left:1px solid var(--line);
+        background:#fff;padding:14px 14px 18px;transform:translateX(104%);transition:transform .22s ease;
+        box-shadow:-10px 0 28px rgba(0,0,0,.16)}
+  .qnav.show{transform:none}
+  .qnav-grid{max-height:none;flex:1 1 auto;overflow-y:auto;height:auto}
+  .qnav-mask{position:fixed;inset:0;background:rgba(20,20,18,.42);z-index:75}
+  .qnav-mask.show{display:block}
+  .qnav-x{display:inline-flex}
+}
+
+/* ===== 全卷进度带 + 章节准确率细线 + 上一题 ===== */
+.qmap{grid-column:1;margin-top:10px}
+.qmap-hd{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.qmap-hd b{color:var(--ink);font-weight:600;font-size:12px}
+#qmap{display:block;width:100%;height:13px;border-radius:2px;border:1px solid var(--line);background:#F3F1E8;cursor:pointer}
+#qmap:hover{filter:brightness(.97)}
+.chap{position:relative;padding-bottom:9px}
+.ch-line{position:absolute;left:8px;bottom:2px;height:2px;border-radius:1px;background:#C6C2B4;transition:width .2s}
+.ch-line.high{background:#2E7D5B}
+.ch-line.mid{background:#C08A2E}
+.ch-line.low{background:#B4534A}
+.chap.on .ch-line{opacity:.9}
+.acc{margin-left:7px;font-size:11px;color:#8A8F8A;font-variant-numeric:tabular-nums}
+.chap.on .acc{color:rgba(255,255,255,.82)}
+
+/* ===== 刷题页两列：左内容列 + 右答题卡列（qnav 不再跨行） ===== */
+#view-quiz{grid-template-rows:auto;gap:0 20px}
+.qmain{min-width:0}
+.qnav{grid-column:2;grid-row:1;align-self:start}
+.qmap{grid-column:auto;margin-top:10px}
+
+/* ===== 手机窄屏顶栏重排（v22） ===== */
+.bn-short{display:none}
+@media (max-width:760px){
+  .bn-full{display:none}
+  .bn-short{display:inline}
+  .top{flex-wrap:wrap;gap:0 8px;padding:10px 12px 0;align-items:center;box-shadow:0 1px 6px rgba(20,50,110,.16)}
+  .brand{flex:1 1 auto;min-width:0;font-size:13px;font-weight:600;letter-spacing:0;line-height:1.3;
+         white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .brand svg{width:18px;height:18px;flex:0 0 18px;align-self:flex-start;margin-top:1px}
+  .hdr-stat{flex:0 0 auto;font-size:11px;padding-left:6px;border-left:0;white-space:nowrap;opacity:.92}
+  .tabs{order:3;flex:1 1 100%;margin:2px -12px 0;padding:0 10px 9px;gap:3px;overflow-x:auto;
+        justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;white-space:nowrap;padding:7px 12px;font-size:12.5px;border-radius:16px}
+  .tabs button.active{box-shadow:0 2px 8px rgba(8,28,66,.2)}
+}
+.side-bar{display:none}
+@media (max-width:760px){
+  main{align-content:start}
+  .qbar{flex-wrap:wrap;row-gap:8px;column-gap:8px;padding-bottom:12px}
+  #qType{order:1}
+  #qReal{order:2}
+  #btnFav{order:3;margin-left:auto}
+  #btnQnav{order:4}
+  #qSource{order:5;flex:1 1 100%;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  #qPos{order:6;font-size:12px;line-height:1.5}
+  main > aside{max-height:46px;overflow:hidden;background:#fff;border-bottom:1px solid var(--line);
+               padding:0 14px;transition:max-height .22s ease}
+  main > aside.open{max-height:66vh;overflow:auto;padding:0 14px 16px}
+  main > aside > .side-bar{display:flex;align-items:center;gap:8px;height:46px;font-size:13px;color:#43506A;cursor:pointer}
+  main > aside > .side-bar .side-sum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main > aside > .side-bar .side-chev{color:#8A93A0;font-size:11px;transition:transform .2s}
+  main > aside.open > .side-bar .side-chev{transform:rotate(180deg)}
+}
+@media (max-width:420px){
+  .brand{font-size:12.5px}
+  .brand svg{width:16px;height:16px;flex:0 0 16px}
+  main > aside > .side-bar{font-size:12.5px}
+}
+</style>
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="通信刷题">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" fill="none" stroke="#2C5B4A" stroke-width="1.6"/><path d="M7 12l3 3 7-7" fill="none" stroke="#2C5B4A" stroke-width="1.8"/></svg>
+    <span class="bn-full">一建通信与广电实务 · 刷题器</span><span class="bn-short">一建通信 · 刷题器</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-view="home" class="active">首页</button>
+    <button data-view="quiz">刷题</button>
+    <button data-view="stats">进度与覆盖</button>
+    <button data-view="bank">题库</button>
+    <button data-view="me">我的</button>
+  </nav>
+  <div class="hdr-stat" id="hdrStat">已练 0 / 28</div>
+</header>
+
+<main>
+  <aside>
+    <div class="side-bar" id="sideBar"><span class="side-sum" id="sideSum">全部章节 · 全部题型 · 顺序</span><span class="side-chev">▾</span></div>
+    <div class="sec-title">范围</div>
+    <button class="chap on" data-chap="all">全部章节 <span class="cnt" id="cntAll"></span></button>
+    <div id="chapList"></div>
+
+    <div class="sec-title">题型</div>
+    <div class="filters" id="typeFilter">
+      <button data-type="all" class="on">全部</button>
+      <button data-type="single">单选</button>
+      <button data-type="multi">多选</button>
+      <button data-type="case">案例</button>
+    </div>
+
+    <div class="sec-title">抽题方式</div>
+    <div class="filters" id="modeFilter">
+      <button data-mode="order" class="on">顺序</button>
+      <button data-mode="wrong">错题重练</button>
+      <button data-mode="due">今日到期</button>
+    </div>
+    <div class="filters" id="reciteRow">
+      <button id="btnRecite">背题模式 · 直接看解析</button>
+    </div>
+
+    <div class="side-foot">
+      <button id="btnExport">导出进度 JSON</button>
+      <button id="btnImport">导入进度 JSON</button>
+      <button id="btnImportBank">导入题库 JSON/CSV</button>
+      <button id="btnReset">清空进度</button>
+      <input type="file" id="fileProg" accept=".json,.csv" hidden>
+      <input type="file" id="fileBank" accept=".json,.csv" hidden>
+    </div>
+    <div class="side-foot" style="color:var(--muted);font-size:11.5px;line-height:1.5">进度只存在本机浏览器。换电脑用导出/导入。</div>
+  </aside>
+
+
+  <!-- ===== 视图：首页 ===== -->
+  <section class="view home" id="view-home">
+    <div class="home-hd">
+      <div>
+        <div class="home-title">一建通信与广电实务</div>
+        <div class="home-sub" id="homeSub">按记忆曲线给你排今天的题</div>
+      </div>
+      <div class="hdr-inline" id="homeDone" style="font-size:12.5px;color:var(--muted)"></div>
+    </div>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8A93A0" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2l4 4"/></svg>
+      <input id="homeSearch" type="search" placeholder="搜题干、知识点、条文关键词">
+    </div>
+
+    <div class="circles">
+      <button class="circ" data-act="wrong">
+        <i style="background:linear-gradient(135deg,#E2574C,#C0392B)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></i>
+        <span id="lbWrong">错题本</span></button>
+      <button class="circ" data-act="fav">
+        <i style="background:linear-gradient(135deg,#F2B33D,#DE8E10)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></i>
+        <span id="lbFav">收藏夹</span></button>
+      <button class="circ" data-act="due">
+        <i style="background:linear-gradient(135deg,#4CBF7A,#2E9E5B)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v2.4M12 18.6v2.4M3 12h2.4M18.6 12h2.4"/></svg></i>
+        <span id="lbDue">今日复习</span></button>
+      <button class="circ" data-act="setting">
+        <i style="background:linear-gradient(135deg,#7B6BD6,#5A48B8)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.2M12 18.6v2.2M4.5 12H2.3M21.7 12h-2.2M6.7 6.7L5.1 5.1M18.9 18.9l-1.6-1.6M17.3 6.7l1.6-1.6M5.1 18.9l1.6-1.6"/></svg></i>
+        <span>设置</span></button>
+    </div>
+
+    <div class="grid">
+      <button class="tile" data-act="chapter" style="background:linear-gradient(135deg,#31BFA6,#1E9C86)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M3.5 5.5c3-.9 5.6-.9 8.5.6v13c-2.9-1.5-5.5-1.5-8.5-.6z"/><path d="M20.5 5.5c-3-.9-5.6-.9-8.5.6v13c2.9-1.5 5.5-1.5 8.5-.6z"/></svg><b>章节练习</b><small>按章节逐节刷</small></button>
+      <button class="tile" data-act="order" style="background:linear-gradient(135deg,#EF5A9A,#C93877)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M6 6h12M6 12h9M6 18h6"/><path d="M18 9.2l2.2 2.2-2.2 2.2"/></svg><b>顺序练习</b><small>从第一题开始</small></button>
+      <button class="tile" data-act="new" style="background:linear-gradient(135deg,#9B5FD6,#7A3FB8)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4v5.2l3.4 2"/></svg><b>未做练习</b><span class="badge" id="nNew"></span><small>还没碰过的题</small></button>
+      <button class="tile" data-act="random" style="background:linear-gradient(135deg,#6E76E6,#4B54C4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M4 7h4l8 10h4M4 17h4l2.6-3.3M16 12l2-2.5M16 12l2 2.5"/><path d="M18 4.5l2.4 2.5-2.4 2.5M18 14.5l2.4 2.5-2.4 2.5"/></svg><b>随机练习</b><small>打乱抽题</small></button>
+      <button class="tile" data-act="mist" style="background:linear-gradient(135deg,#2FA4D8,#1B7EAE)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><rect x="4" y="5.6" width="16" height="14.4" rx="2"/><path d="M4 10h16M8.6 3.6v3.4M15.4 3.6v3.4"/><path d="M9 14.2l2 2 4-4"/></svg><b>高频错题</b><span class="badge" id="nMis"></span><small>错过 2 次以上</small></button>
+      <button class="tile" data-act="real" style="background:linear-gradient(135deg,#E8863A,#C96A20)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M7 3.6h10v16.8H7z"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3"/></svg><b>真题模拟</b><small>历年真题连做</small></button>
+      <button class="tile" data-act="paper" style="background:linear-gradient(135deg,#D0563F,#AA3A28)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M6 3.6h8.5L19 8v12.4H6z"/><path d="M14 3.8V8H19"/><path d="M9 12h6M9 15h4"/></svg><b>组卷测试</b><small>随机 30 题计时</small></button>
+      <button class="tile" data-act="type" style="background:linear-gradient(135deg,#3EA85C,#25803F)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="2.4"/><path d="M8.4 12.3l2.6 2.6 4.6-5"/></svg><b>题型练习</b><small>单选 / 多选 / 案例</small></button>
+    </div>
+
+    <div class="home-strip">
+      <div><div class="v" id="sDue">0</div><div class="l">今日待复习</div></div>
+      <div><div class="v" id="sDone">0%</div><div class="l">题库已练</div></div>
+      <div><div class="v" id="sAcc">—</div><div class="l">累计正确率</div></div>
+    </div>
+
+    <div class="today" id="homeToday">
+      <div class="tx" id="homeTip">记忆曲线会按每题的掌握情况安排复习日，答错的题明天就会再见。</div>
+      <button class="go" id="homeGo">开始今日复习</button>
+    </div>
+
+    <div class="daily" id="dailyCard">
+      <div class="dl">
+        <div class="dt" id="dailyTitle">每日一练 · 10 题</div>
+        <div class="ds" id="dailySub">先清到期复习，再补新题，10 题一打卡</div>
+      </div>
+      <div class="dr">
+        <div class="dn" id="dailyStreak">0 天<small>连续打卡</small></div>
+        <button class="go sm" id="dailyGo">开练 10 题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：刷题 ===== -->
+  <section class="view" id="view-quiz" hidden>
+    <div class="qmain">
+    <div class="qbar" id="qbar">
+      <span class="tag" id="qType">—</span>
+      <span class="tag" id="qReal" hidden>真题</span>
+      <span id="qSource">请选择左侧章节，或直接开始全部章节</span>
+      <span class="sp" id="qPos"></span>
+      <button class="navbtn" id="btnQnav" title="打开题目导航">≡ 题号</button>
+      <button class="star" id="btnFav" title="收藏这道题">☆</button>
+    </div>
+    <div class="qmap" id="qmapBox">
+      <div class="qmap-hd"><b>全卷进度</b><span id="qmapStat">—</span></div>
+      <canvas id="qmap" title="点击色带任意位置，跳到那一段的题"></canvas>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="stem" id="qStem">还没有出题。</div>
+      <div class="opts" id="qOpts"></div>
+      <div class="acts">
+        <button class="btn" id="btnSubmit">提交答案</button>
+        <button class="btn ghost" id="btnPrev" hidden>上一题</button><button class="btn ghost" id="btnNextBtn" hidden>下一题</button>
+        <span class="hint" id="qHint">数字键 1–5 选择，回车提交或进入下一题</span>
+      </div>
+      <div class="result" id="qResult" hidden></div>
+    </div>
+    </div>
+    <div class="qnav-mask" id="qnavMask"></div>
+    <aside class="qnav" id="qnav">
+      <div class="qnav-hd"><b>题目导航</b><span id="qnavCount">—</span><button class="qnav-x" id="btnQnavClose" title="收起">✕</button></div>
+      <div class="qnav-tip">点方块直接跳到那道题：绿=做过且对，红=做过且错，灰=还没做，蓝框=当前题</div>
+      <div class="qnav-grid" id="qnavGrid"></div>
+    </aside>
+  </section>
+
+  <!-- ===== 视图：进度与覆盖 ===== -->
+  <section class="view" id="view-stats" hidden>
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="kTotal">0</div><div class="l">题库总量</div></div>
+      <div class="kpi"><div class="v" id="kDone">0</div><div class="l">已练题数</div></div>
+      <div class="kpi"><div class="v" id="kAcc">—</div><div class="l">最近一次正确率</div></div>
+      <div class="kpi"><div class="v" id="kDue">0</div><div class="l">今日到期复习</div></div>
+    </div>
+
+    <h2 class="vt">近 6 周趋势 <small>每天做题量与正确率，按日汇总</small></h2>
+    <div class="trend" id="trendBox"></div>
+
+    <h2 class="vt">掌握度分布 <small>按最近一次作答自动判定，可在判分时覆盖</small></h2>
+    <div id="mastery"></div>
+
+    <h2 class="vt">按节覆盖 <small>目标每节 ≥3 题，先补空白节</small></h2>
+    <div id="coverage"></div>
+
+    <h2 class="vt">错题 <small>答错过的题，含错误次数</small></h2>
+    <div id="wrongList"></div>
+  </section>
+
+  <!-- ===== 视图：题库 ===== -->
+  <section class="view" id="view-bank" hidden>
+    <div class="legend">
+      <span><i style="background:#EDF3EF"></i>已练且最近正确</span>
+      <span><i style="background:#F9EEEC"></i>答错过</span>
+      <span><i style="background:#E7E4DB"></i>未练</span>
+    </div>
+    <div id="bankTable"></div>
+  </section>
+
+  <!-- ===== 视图：我的 ===== -->
+  <section class="view" id="view-me" hidden>
+    <h2 class="vt">授权信息 <small>激活码已绑定本机 · 联网时自动刷新作废名单</small></h2>
+    <div style="background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:13px;line-height:2">
+      <div>授权方式：<b id="meUser">—</b></div>
+      <div>授权到期：<b id="meUntil">—</b></div>
+      <div>本机设备标识：<span id="meDev" style="font-family:ui-monospace,monospace">—</span></div>
+      <div>授权状态：<b id="meOffline">—</b></div>
+      <div>已练 <b id="meDone">0</b> / 共 <b id="meTotal">0</b> 题</div>
+      <div>上次刷到：<b id="mePos">—</b> <span style="color:#6B6F6A;font-size:12px">（关掉重开会自动回到这题）</span></div>
+    </div>
+    <h2 class="vt">本机操作</h2>
+    <div style="background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost" id="meLogout" type="button">重置本机授权</button>
+        <button class="btn ghost" id="meWipe" type="button">清空本机进度</button>
+        <button class="btn ghost" id="meReload" type="button">刷新 / 检查更新</button>
+      </div>
+      <div id="meMsg" style="margin-top:10px;font-size:12px;color:#6B6F6A"></div>
+    </div>
+    <h2 class="vt">关于</h2>
+    <div style="background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:13px;line-height:2">
+      <div>版本 V1.0 · 题库 2026 年版通信与广电</div>
+      <div>首次激活需联网绑定设备，之后可离线刷题；联网时自动刷新作废名单</div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="foot">题库版本：内嵌 2026 真题选择题；案例题留待扩充。真题标年份与出处，练习题统一标为非真题。</footer>
+
+<script>
+!function(i){"use strict";var m=function(r,n){this.hi=0|r,this.lo=0|n},v=function(r){var n,e=new Float64Array(16);if(r)for(n=0;n<r.length;n++)e[n]=r[n];return e},a=function(){throw new Error("no PRNG")},o=new Uint8Array(16),e=new Uint8Array(32);e[0]=9;var c=v(),w=v([1]),g=v([56129,1]),y=v([30883,4953,19914,30187,55467,16705,2637,112,59544,30585,16505,36039,65139,11119,27886,20995]),l=v([61785,9906,39828,60374,45398,33411,5274,224,53552,61171,33010,6542,64743,22239,55772,9222]),t=v([54554,36645,11616,51542,42930,38181,51040,26924,56412,64982,57905,49316,21502,52590,14035,8553]),f=v([26200,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214]),s=v([41136,18958,6951,50414,58488,44335,6150,12099,55207,15867,153,11085,57099,20417,9344,11139]);function h(r,n){return r<<n|r>>>32-n}function b(r,n){var e=255&r[n+3];return(e=(e=e<<8|255&r[n+2])<<8|255&r[n+1])<<8|255&r[n+0]}function B(r,n){var e=r[n]<<24|r[n+1]<<16|r[n+2]<<8|r[n+3],t=r[n+4]<<24|r[n+5]<<16|r[n+6]<<8|r[n+7];return new m(e,t)}function p(r,n,e){var t;for(t=0;t<4;t++)r[n+t]=255&e,e>>>=8}function S(r,n,e){r[n]=e.hi>>24&255,r[n+1]=e.hi>>16&255,r[n+2]=e.hi>>8&255,r[n+3]=255&e.hi,r[n+4]=e.lo>>24&255,r[n+5]=e.lo>>16&255,r[n+6]=e.lo>>8&255,r[n+7]=255&e.lo}function u(r,n,e,t,o){var i,a=0;for(i=0;i<o;i++)a|=r[n+i]^e[t+i];return(1&a-1>>>8)-1}function A(r,n,e,t){return u(r,n,e,t,16)}function _(r,n,e,t){return u(r,n,e,t,32)}function U(r,n,e,t,o){var i,a,f,u=new Uint32Array(16),c=new Uint32Array(16),w=new Uint32Array(16),y=new Uint32Array(4);for(i=0;i<4;i++)c[5*i]=b(t,4*i),c[1+i]=b(e,4*i),c[6+i]=b(n,4*i),c[11+i]=b(e,16+4*i);for(i=0;i<16;i++)w[i]=c[i];for(i=0;i<20;i++){for(a=0;a<4;a++){for(f=0;f<4;f++)y[f]=c[(5*a+4*f)%16];for(y[1]^=h(y[0]+y[3]|0,7),y[2]^=h(y[1]+y[0]|0,9),y[3]^=h(y[2]+y[1]|0,13),y[0]^=h(y[3]+y[2]|0,18),f=0;f<4;f++)u[4*a+(a+f)%4]=y[f]}for(f=0;f<16;f++)c[f]=u[f]}if(o){for(i=0;i<16;i++)c[i]=c[i]+w[i]|0;for(i=0;i<4;i++)c[5*i]=c[5*i]-b(t,4*i)|0,c[6+i]=c[6+i]-b(n,4*i)|0;for(i=0;i<4;i++)p(r,4*i,c[5*i]),p(r,16+4*i,c[6+i])}else for(i=0;i<16;i++)p(r,4*i,c[i]+w[i]|0)}function E(r,n,e,t){U(r,n,e,t,!1)}function x(r,n,e,t){return U(r,n,e,t,!0),0}var d=new Uint8Array([101,120,112,97,110,100,32,51,50,45,98,121,116,101,32,107]);function K(r,n,e,t,o,i,a){var f,u,c=new Uint8Array(16),w=new Uint8Array(64);if(!o)return 0;for(u=0;u<16;u++)c[u]=0;for(u=0;u<8;u++)c[u]=i[u];for(;64<=o;){for(E(w,c,a,d),u=0;u<64;u++)r[n+u]=(e?e[t+u]:0)^w[u];for(f=1,u=8;u<16;u++)f=f+(255&c[u])|0,c[u]=255&f,f>>>=8;o-=64,n+=64,e&&(t+=64)}if(0<o)for(E(w,c,a,d),u=0;u<o;u++)r[n+u]=(e?e[t+u]:0)^w[u];return 0}function Y(r,n,e,t,o){return K(r,n,null,0,e,t,o)}function L(r,n,e,t,o){var i=new Uint8Array(32);return x(i,t,o,d),Y(r,n,e,t.subarray(16),i)}function T(r,n,e,t,o,i,a){var f=new Uint8Array(32);return x(f,i,a,d),K(r,n,e,t,o,i.subarray(16),f)}function k(r,n){var e,t=0;for(e=0;e<17;e++)t=t+(r[e]+n[e]|0)|0,r[e]=255&t,t>>>=8}var z=new Uint32Array([5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,252]);function R(r,n,e,t,o,i){var a,f,u,c,w=new Uint32Array(17),y=new Uint32Array(17),l=new Uint32Array(17),s=new Uint32Array(17),h=new Uint32Array(17);for(u=0;u<17;u++)y[u]=l[u]=0;for(u=0;u<16;u++)y[u]=i[u];for(y[3]&=15,y[4]&=252,y[7]&=15,y[8]&=252,y[11]&=15,y[12]&=252,y[15]&=15;0<o;){for(u=0;u<17;u++)s[u]=0;for(u=0;u<16&&u<o;++u)s[u]=e[t+u];for(s[u]=1,t+=u,o-=u,k(l,s),f=0;f<17;f++)for(u=w[f]=0;u<17;u++)w[f]=w[f]+l[u]*(u<=f?y[f-u]:320*y[f+17-u]|0)|0;for(f=0;f<17;f++)l[f]=w[f];for(u=c=0;u<16;u++)c=c+l[u]|0,l[u]=255&c,c>>>=8;for(c=c+l[16]|0,l[16]=3&c,c=5*(c>>>2)|0,u=0;u<16;u++)c=c+l[u]|0,l[u]=255&c,c>>>=8;c=c+l[16]|0,l[16]=c}for(u=0;u<17;u++)h[u]=l[u];for(k(l,z),a=0|-(l[16]>>>7),u=0;u<17;u++)l[u]^=a&(h[u]^l[u]);for(u=0;u<16;u++)s[u]=i[u+16];for(s[16]=0,k(l,s),u=0;u<16;u++)r[n+u]=l[u];return 0}function P(r,n,e,t,o,i){var a=new Uint8Array(16);return R(a,0,e,t,o,i),A(r,n,a,0)}function M(r,n,e,t,o){var i;if(e<32)return-1;for(T(r,0,n,0,e,t,o),R(r,16,r,32,e-32,r),i=0;i<16;i++)r[i]=0;return 0}function N(r,n,e,t,o){var i,a=new Uint8Array(32);if(e<32)return-1;if(L(a,0,32,t,o),0!==P(n,16,n,32,e-32,a))return-1;for(T(r,0,n,0,e,t,o),i=0;i<32;i++)r[i]=0;return 0}function O(r,n){var e;for(e=0;e<16;e++)r[e]=0|n[e]}function C(r){var n,e;for(e=0;e<16;e++)r[e]+=65536,n=Math.floor(r[e]/65536),r[(e+1)*(e<15?1:0)]+=n-1+37*(n-1)*(15===e?1:0),r[e]-=65536*n}function F(r,n,e){for(var t,o=~(e-1),i=0;i<16;i++)t=o&(r[i]^n[i]),r[i]^=t,n[i]^=t}function Z(r,n){var e,t,o,i=v(),a=v();for(e=0;e<16;e++)a[e]=n[e];for(C(a),C(a),C(a),t=0;t<2;t++){for(i[0]=a[0]-65517,e=1;e<15;e++)i[e]=a[e]-65535-(i[e-1]>>16&1),i[e-1]&=65535;i[15]=a[15]-32767-(i[14]>>16&1),o=i[15]>>16&1,i[14]&=65535,F(a,i,1-o)}for(e=0;e<16;e++)r[2*e]=255&a[e],r[2*e+1]=a[e]>>8}function G(r,n){var e=new Uint8Array(32),t=new Uint8Array(32);return Z(e,r),Z(t,n),_(e,0,t,0)}function q(r){var n=new Uint8Array(32);return Z(n,r),1&n[0]}function D(r,n){var e;for(e=0;e<16;e++)r[e]=n[2*e]+(n[2*e+1]<<8);r[15]&=32767}function I(r,n,e){var t;for(t=0;t<16;t++)r[t]=n[t]+e[t]|0}function V(r,n,e){var t;for(t=0;t<16;t++)r[t]=n[t]-e[t]|0}function X(r,n,e){var t,o,i=new Float64Array(31);for(t=0;t<31;t++)i[t]=0;for(t=0;t<16;t++)for(o=0;o<16;o++)i[t+o]+=n[t]*e[o];for(t=0;t<15;t++)i[t]+=38*i[t+16];for(t=0;t<16;t++)r[t]=i[t];C(r),C(r)}function j(r,n){X(r,n,n)}function H(r,n){var e,t=v();for(e=0;e<16;e++)t[e]=n[e];for(e=253;0<=e;e--)j(t,t),2!==e&&4!==e&&X(t,t,n);for(e=0;e<16;e++)r[e]=t[e]}function J(r,n){var e,t=v();for(e=0;e<16;e++)t[e]=n[e];for(e=250;0<=e;e--)j(t,t),1!==e&&X(t,t,n);for(e=0;e<16;e++)r[e]=t[e]}function Q(r,n,e){var t,o,i=new Uint8Array(32),a=new Float64Array(80),f=v(),u=v(),c=v(),w=v(),y=v(),l=v();for(o=0;o<31;o++)i[o]=n[o];for(i[31]=127&n[31]|64,i[0]&=248,D(a,e),o=0;o<16;o++)u[o]=a[o],w[o]=f[o]=c[o]=0;for(f[0]=w[0]=1,o=254;0<=o;--o)F(f,u,t=i[o>>>3]>>>(7&o)&1),F(c,w,t),I(y,f,c),V(f,f,c),I(c,u,w),V(u,u,w),j(w,y),j(l,f),X(f,c,f),X(c,u,y),I(y,f,c),V(f,f,c),j(u,f),V(c,w,l),X(f,c,g),I(f,f,w),X(c,c,f),X(f,w,l),X(w,u,a),j(u,y),F(f,u,t),F(c,w,t);for(o=0;o<16;o++)a[o+16]=f[o],a[o+32]=c[o],a[o+48]=u[o],a[o+64]=w[o];var s=a.subarray(32),h=a.subarray(16);return H(s,s),X(h,h,s),Z(r,h),0}function W(r,n){return Q(r,n,e)}function $(r,n){return a(n,32),W(r,n)}function rr(r,n,e){var t=new Uint8Array(32);return Q(t,e,n),x(r,o,t,d)}var nr=M,er=N;function tr(){var r,n,e,t=0,o=0,i=0,a=0,f=65535;for(e=0;e<arguments.length;e++)t+=(r=arguments[e].lo)&f,o+=r>>>16,i+=(n=arguments[e].hi)&f,a+=n>>>16;return new m((i+=(o+=t>>>16)>>>16)&f|(a+=i>>>16)<<16,t&f|o<<16)}function or(r,n){return new m(r.hi>>>n,r.lo>>>n|r.hi<<32-n)}function ir(){var r,n=0,e=0;for(r=0;r<arguments.length;r++)n^=arguments[r].lo,e^=arguments[r].hi;return new m(e,n)}function ar(r,n){var e,t,o=32-n;return n<32?(e=r.hi>>>n|r.lo<<o,t=r.lo>>>n|r.hi<<o):n<64&&(e=r.lo>>>n|r.hi<<o,t=r.hi>>>n|r.lo<<o),new m(e,t)}var fr=[new m(1116352408,3609767458),new m(1899447441,602891725),new m(3049323471,3964484399),new m(3921009573,2173295548),new m(961987163,4081628472),new m(1508970993,3053834265),new m(2453635748,2937671579),new m(2870763221,3664609560),new m(3624381080,2734883394),new m(310598401,1164996542),new m(607225278,1323610764),new m(1426881987,3590304994),new m(1925078388,4068182383),new m(2162078206,991336113),new m(2614888103,633803317),new m(3248222580,3479774868),new m(3835390401,2666613458),new m(4022224774,944711139),new m(264347078,2341262773),new m(604807628,2007800933),new m(770255983,1495990901),new m(1249150122,1856431235),new m(1555081692,3175218132),new m(1996064986,2198950837),new m(2554220882,3999719339),new m(2821834349,766784016),new m(2952996808,2566594879),new m(3210313671,3203337956),new m(3336571891,1034457026),new m(3584528711,2466948901),new m(113926993,3758326383),new m(338241895,168717936),new m(666307205,1188179964),new m(773529912,1546045734),new m(1294757372,1522805485),new m(1396182291,2643833823),new m(1695183700,2343527390),new m(1986661051,1014477480),new m(2177026350,1206759142),new m(2456956037,344077627),new m(2730485921,1290863460),new m(2820302411,3158454273),new m(3259730800,3505952657),new m(3345764771,106217008),new m(3516065817,3606008344),new m(3600352804,1432725776),new m(4094571909,1467031594),new m(275423344,851169720),new m(430227734,3100823752),new m(506948616,1363258195),new m(659060556,3750685593),new m(883997877,3785050280),new m(958139571,3318307427),new m(1322822218,3812723403),new m(1537002063,2003034995),new m(1747873779,3602036899),new m(1955562222,1575990012),new m(2024104815,1125592928),new m(2227730452,2716904306),new m(2361852424,442776044),new m(2428436474,593698344),new m(2756734187,3733110249),new m(3204031479,2999351573),new m(3329325298,3815920427),new m(3391569614,3928383900),new m(3515267271,566280711),new m(3940187606,3454069534),new m(4118630271,4000239992),new m(116418474,1914138554),new m(174292421,2731055270),new m(289380356,3203993006),new m(460393269,320620315),new m(685471733,587496836),new m(852142971,1086792851),new m(1017036298,365543100),new m(1126000580,2618297676),new m(1288033470,3409855158),new m(1501505948,4234509866),new m(1607167915,987167468),new m(1816402316,1246189591)];function ur(r,n,e){var t,o,i,a=[],f=[],u=[],c=[];for(o=0;o<8;o++)a[o]=u[o]=B(r,8*o);for(var w,y,l,s,h,v,g,b,p,A,_,U,E,x,d=0;128<=e;){for(o=0;o<16;o++)c[o]=B(n,8*o+d);for(o=0;o<80;o++){for(i=0;i<8;i++)f[i]=u[i];for(t=tr(u[7],ir(ar(x=u[4],14),ar(x,18),ar(x,41)),(p=u[4],A=u[5],_=u[6],0,U=p.hi&A.hi^~p.hi&_.hi,E=p.lo&A.lo^~p.lo&_.lo,new m(U,E)),fr[o],c[o%16]),f[7]=tr(t,ir(ar(b=u[0],28),ar(b,34),ar(b,39)),(l=u[0],s=u[1],h=u[2],0,v=l.hi&s.hi^l.hi&h.hi^s.hi&h.hi,g=l.lo&s.lo^l.lo&h.lo^s.lo&h.lo,new m(v,g))),f[3]=tr(f[3],t),i=0;i<8;i++)u[(i+1)%8]=f[i];if(o%16==15)for(i=0;i<16;i++)c[i]=tr(c[i],c[(i+9)%16],ir(ar(y=c[(i+1)%16],1),ar(y,8),or(y,7)),ir(ar(w=c[(i+14)%16],19),ar(w,61),or(w,6)))}for(o=0;o<8;o++)u[o]=tr(u[o],a[o]),a[o]=u[o];d+=128,e-=128}for(o=0;o<8;o++)S(r,8*o,a[o]);return e}var cr=new Uint8Array([106,9,230,103,243,188,201,8,187,103,174,133,132,202,167,59,60,110,243,114,254,148,248,43,165,79,245,58,95,29,54,241,81,14,82,127,173,230,130,209,155,5,104,140,43,62,108,31,31,131,217,171,251,65,189,107,91,224,205,25,19,126,33,121]);function wr(r,n,e){var t,o=new Uint8Array(64),i=new Uint8Array(256),a=e;for(t=0;t<64;t++)o[t]=cr[t];for(ur(o,n,e),e%=128,t=0;t<256;t++)i[t]=0;for(t=0;t<e;t++)i[t]=n[a-e+t];for(i[e]=128,i[(e=256-128*(e<112?1:0))-9]=0,S(i,e-8,new m(a/536870912|0,a<<3)),ur(o,i,e),t=0;t<64;t++)r[t]=o[t];return 0}function yr(r,n){var e=v(),t=v(),o=v(),i=v(),a=v(),f=v(),u=v(),c=v(),w=v();V(e,r[1],r[0]),V(w,n[1],n[0]),X(e,e,w),I(t,r[0],r[1]),I(w,n[0],n[1]),X(t,t,w),X(o,r[3],n[3]),X(o,o,l),X(i,r[2],n[2]),I(i,i,i),V(a,t,e),V(f,i,o),I(u,i,o),I(c,t,e),X(r[0],a,f),X(r[1],c,u),X(r[2],u,f),X(r[3],a,c)}function lr(r,n,e){var t;for(t=0;t<4;t++)F(r[t],n[t],e)}function sr(r,n){var e=v(),t=v(),o=v();H(o,n[2]),X(e,n[0],o),X(t,n[1],o),Z(r,t),r[31]^=q(e)<<7}function hr(r,n,e){var t,o;for(O(r[0],c),O(r[1],w),O(r[2],w),O(r[3],c),o=255;0<=o;--o)lr(r,n,t=e[o/8|0]>>(7&o)&1),yr(n,r),yr(r,r),lr(r,n,t)}function vr(r,n){var e=[v(),v(),v(),v()];O(e[0],t),O(e[1],f),O(e[2],w),X(e[3],t,f),hr(r,e,n)}function gr(r,n,e){var t,o=new Uint8Array(64),i=[v(),v(),v(),v()];for(e||a(n,32),wr(o,n,32),o[0]&=248,o[31]&=127,o[31]|=64,vr(i,o),sr(r,i),t=0;t<32;t++)n[t+32]=r[t];return 0}var br=new Float64Array([237,211,245,92,26,99,18,88,214,156,247,162,222,249,222,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16]);function pr(r,n){var e,t,o,i;for(t=63;32<=t;--t){for(e=0,o=t-32,i=t-12;o<i;++o)n[o]+=e-16*n[t]*br[o-(t-32)],e=Math.floor((n[o]+128)/256),n[o]-=256*e;n[o]+=e,n[t]=0}for(o=e=0;o<32;o++)n[o]+=e-(n[31]>>4)*br[o],e=n[o]>>8,n[o]&=255;for(o=0;o<32;o++)n[o]-=e*br[o];for(t=0;t<32;t++)n[t+1]+=n[t]>>8,r[t]=255&n[t]}function Ar(r){var n,e=new Float64Array(64);for(n=0;n<64;n++)e[n]=r[n];for(n=0;n<64;n++)r[n]=0;pr(r,e)}function _r(r,n,e,t){var o,i,a=new Uint8Array(64),f=new Uint8Array(64),u=new Uint8Array(64),c=new Float64Array(64),w=[v(),v(),v(),v()];wr(a,t,32),a[0]&=248,a[31]&=127,a[31]|=64;var y=e+64;for(o=0;o<e;o++)r[64+o]=n[o];for(o=0;o<32;o++)r[32+o]=a[32+o];for(wr(u,r.subarray(32),e+32),Ar(u),vr(w,u),sr(r,w),o=32;o<64;o++)r[o]=t[o];for(wr(f,r,e+64),Ar(f),o=0;o<64;o++)c[o]=0;for(o=0;o<32;o++)c[o]=u[o];for(o=0;o<32;o++)for(i=0;i<32;i++)c[o+i]+=f[o]*a[i];return pr(r.subarray(32),c),y}function Ur(r,n,e,t){var o,i=new Uint8Array(32),a=new Uint8Array(64),f=[v(),v(),v(),v()],u=[v(),v(),v(),v()];if(e<64)return-1;if(function(r,n){var e=v(),t=v(),o=v(),i=v(),a=v(),f=v(),u=v();if(O(r[2],w),D(r[1],n),j(o,r[1]),X(i,o,y),V(o,o,r[2]),I(i,r[2],i),j(a,i),j(f,a),X(u,f,a),X(e,u,o),X(e,e,i),J(e,e),X(e,e,o),X(e,e,i),X(e,e,i),X(r[0],e,i),j(t,r[0]),X(t,t,i),G(t,o)&&X(r[0],r[0],s),j(t,r[0]),X(t,t,i),G(t,o))return 1;q(r[0])===n[31]>>7&&V(r[0],c,r[0]),X(r[3],r[0],r[1])}(u,t))return-1;for(o=0;o<e;o++)r[o]=n[o];for(o=0;o<32;o++)r[o+32]=t[o];if(wr(a,r,e),Ar(a),hr(f,u,a),vr(u,n.subarray(32)),yr(f,u),sr(i,f),e-=64,_(n,0,i,0)){for(o=0;o<e;o++)r[o]=0;return-1}for(o=0;o<e;o++)r[o]=n[o+64];return e}function Er(r,n){if(32!==r.length)throw new Error("bad key size");if(24!==n.length)throw new Error("bad nonce size")}function xr(){for(var r=0;r<arguments.length;r++)if(!(arguments[r]instanceof Uint8Array))throw new TypeError("unexpected type, use Uint8Array")}function dr(r){for(var n=0;n<r.length;n++)r[n]=0}i.lowlevel={crypto_core_hsalsa20:x,crypto_stream_xor:T,crypto_stream:L,crypto_stream_salsa20_xor:K,crypto_stream_salsa20:Y,crypto_onetimeauth:R,crypto_onetimeauth_verify:P,crypto_verify_16:A,crypto_verify_32:_,crypto_secretbox:M,crypto_secretbox_open:N,crypto_scalarmult:Q,crypto_scalarmult_base:W,crypto_box_beforenm:rr,crypto_box_afternm:nr,crypto_box:function(r,n,e,t,o,i){var a=new Uint8Array(32);return rr(a,o,i),nr(r,n,e,t,a)},crypto_box_open:function(r,n,e,t,o,i){var a=new Uint8Array(32);return rr(a,o,i),er(r,n,e,t,a)},crypto_box_keypair:$,crypto_hash:wr,crypto_sign:_r,crypto_sign_keypair:gr,crypto_sign_open:Ur,crypto_secretbox_KEYBYTES:32,crypto_secretbox_NONCEBYTES:24,crypto_secretbox_ZEROBYTES:32,crypto_secretbox_BOXZEROBYTES:16,crypto_scalarmult_BYTES:32,crypto_scalarmult_SCALARBYTES:32,crypto_box_PUBLICKEYBYTES:32,crypto_box_SECRETKEYBYTES:32,crypto_box_BEFORENMBYTES:32,crypto_box_NONCEBYTES:24,crypto_box_ZEROBYTES:32,crypto_box_BOXZEROBYTES:16,crypto_sign_BYTES:64,crypto_sign_PUBLICKEYBYTES:32,crypto_sign_SECRETKEYBYTES:64,crypto_sign_SEEDBYTES:32,crypto_hash_BYTES:64,gf:v,D:y,L:br,pack25519:Z,unpack25519:D,M:X,A:I,S:j,Z:V,pow2523:J,add:yr,set25519:O,modL:pr,scalarmult:hr,scalarbase:vr},i.randomBytes=function(r){var n=new Uint8Array(r);return a(n,r),n},i.secretbox=function(r,n,e){xr(r,n,e),Er(e,n);for(var t=new Uint8Array(32+r.length),o=new Uint8Array(t.length),i=0;i<r.length;i++)t[i+32]=r[i];return M(o,t,t.length,n,e),o.subarray(16)},i.secretbox.open=function(r,n,e){xr(r,n,e),Er(e,n);for(var t=new Uint8Array(16+r.length),o=new Uint8Array(t.length),i=0;i<r.length;i++)t[i+16]=r[i];return t.length<32||0!==N(o,t,t.length,n,e)?null:o.subarray(32)},i.secretbox.keyLength=32,i.secretbox.nonceLength=24,i.secretbox.overheadLength=16,i.scalarMult=function(r,n){if(xr(r,n),32!==r.length)throw new Error("bad n size");if(32!==n.length)throw new Error("bad p size");var e=new Uint8Array(32);return Q(e,r,n),e},i.scalarMult.base=function(r){if(xr(r),32!==r.length)throw new Error("bad n size");var n=new Uint8Array(32);return W(n,r),n},i.scalarMult.scalarLength=32,i.scalarMult.groupElementLength=32,i.box=function(r,n,e,t){var o=i.box.before(e,t);return i.secretbox(r,n,o)},i.box.before=function(r,n){xr(r,n),function(r,n){if(32!==r.length)throw new Error("bad public key size");if(32!==n.length)throw new Error("bad secret key size")}(r,n);var e=new Uint8Array(32);return rr(e,r,n),e},i.box.after=i.secretbox,i.box.open=function(r,n,e,t){var o=i.box.before(e,t);return i.secretbox.open(r,n,o)},i.box.open.after=i.secretbox.open,i.box.keyPair=function(){var r=new Uint8Array(32),n=new Uint8Array(32);return $(r,n),{publicKey:r,secretKey:n}},i.box.keyPair.fromSecretKey=function(r){if(xr(r),32!==r.length)throw new Error("bad secret key size");var n=new Uint8Array(32);return W(n,r),{publicKey:n,secretKey:new Uint8Array(r)}},i.box.publicKeyLength=32,i.box.secretKeyLength=32,i.box.sharedKeyLength=32,i.box.nonceLength=24,i.box.overheadLength=i.secretbox.overheadLength,i.sign=function(r,n){if(xr(r,n),64!==n.length)throw new Error("bad secret key size");var e=new Uint8Array(64+r.length);return _r(e,r,r.length,n),e},i.sign.open=function(r,n){if(xr(r,n),32!==n.length)throw new Error("bad public key size");var e=new Uint8Array(r.length),t=Ur(e,r,r.length,n);if(t<0)return null;for(var o=new Uint8Array(t),i=0;i<o.length;i++)o[i]=e[i];return o},i.sign.detached=function(r,n){for(var e=i.sign(r,n),t=new Uint8Array(64),o=0;o<t.length;o++)t[o]=e[o];return t},i.sign.detached.verify=function(r,n,e){if(xr(r,n,e),64!==n.length)throw new Error("bad signature size");if(32!==e.length)throw new Error("bad public key size");var t,o=new Uint8Array(64+r.length),i=new Uint8Array(64+r.length);for(t=0;t<64;t++)o[t]=n[t];for(t=0;t<r.length;t++)o[t+64]=r[t];return 0<=Ur(i,o,o.length,e)},i.sign.keyPair=function(){var r=new Uint8Array(32),n=new Uint8Array(64);return gr(r,n),{publicKey:r,secretKey:n}},i.sign.keyPair.fromSecretKey=function(r){if(xr(r),64!==r.length)throw new Error("bad secret key size");for(var n=new Uint8Array(32),e=0;e<n.length;e++)n[e]=r[32+e];return{publicKey:n,secretKey:new Uint8Array(r)}},i.sign.keyPair.fromSeed=function(r){if(xr(r),32!==r.length)throw new Error("bad seed size");for(var n=new Uint8Array(32),e=new Uint8Array(64),t=0;t<32;t++)e[t]=r[t];return gr(n,e,!0),{publicKey:n,secretKey:e}},i.sign.publicKeyLength=32,i.sign.secretKeyLength=64,i.sign.seedLength=32,i.sign.signatureLength=64,i.hash=function(r){xr(r);var n=new Uint8Array(64);return wr(n,r,r.length),n},i.hash.hashLength=64,i.verify=function(r,n){return xr(r,n),0!==r.length&&0!==n.length&&(r.length===n.length&&0===u(r,0,n,0,r.length))},i.setPRNG=function(r){a=r},function(){var o="undefined"!=typeof self?self.crypto||self.msCrypto:null;if(o&&o.getRandomValues){i.setPRNG(function(r,n){var e,t=new Uint8Array(n);for(e=0;e<n;e+=65536)o.getRandomValues(t.subarray(e,e+Math.min(n-e,65536)));for(e=0;e<n;e++)r[e]=t[e];dr(t)})}else"undefined"!=typeof require&&(o=require("crypto"))&&o.randomBytes&&i.setPRNG(function(r,n){var e,t=o.randomBytes(n);for(e=0;e<n;e++)r[e]=t[e];dr(t)})}()}("undefined"!=typeof module&&module.exports?module.exports:self.nacl=self.nacl||{});
+/* 由 gen_keypair.js 生成，请勿手改 */
+window.QZ_PUBKEY = "RYMCRNQBGpJRvxMAF9lRYXF5nD4PjTEZQjq/Pj+r0fI=";
+
+/* 题库客户端授权层 QZ（纯 JS，AES-256-CTR 软件实现，不依赖 WebCrypto）
+ * 授权方式：离线激活码（签名验签 + 首次激活联网绑定设备 + 联网刷新作废名单）
+ * 对外：
+ *   QZ.guard()                      -> Promise<bankKeyBase64>   校验本机激活码，返回题库密钥
+ *   QZ.decryptB64(b64, keyB64)      -> 明文 JSON 字符串（密文来自内联 base64）
+ *   QZ.decryptRaw(u8, keyB64)       -> 明文字节（QZB2 容器）
+ *   QZ.decryptBytes(u8, keyB64)     -> 明文 JSON 字符串（密文来自 bank.enc 二进制）
+ *   QZ.showGate / QZ.hideGate       -> 激活页
+ *   QZ.deviceId / QZ.activate / QZ.parseLicense / QZ.licenseInfo / QZ.reset
+ */
+(function (global) {
+  "use strict";
+
+  var K_DEV = "qz_dev", K_KEY = "qz_key", K_OK = "qz_ok",
+      K_CODE = "qz_lic", K_CID = "qz_cid", K_EXP = "qz_exp", K_REVU = "qz_revu";
+
+  /* ---------------- 离线激活 ---------------- */
+  var _STATIC_DEFAULT = "https://tikufuwu-d4glch2hxd0cfd9be-1531130002.tcloudbaseapp.com";
+  var _webBase = "";
+  try {
+    var _h = String(location.hostname || "");
+    if (/^https?:$/.test(location.protocol) && _h && _h !== "127.0.0.1" && _h !== "localhost") {
+      _webBase = location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, "").replace(/\/$/, "");
+    }
+  } catch (e) {}
+  var STATIC_BASE = _webBase || _STATIC_DEFAULT;
+  // 激活登记接口：首次激活把码和设备绑在一起，换设备会被拒（复用 /api 路由，不走数据库）
+  var LIC_API = "https://tikufuwu-d4glch2hxd0cfd9be.service.tcloudbase.com/api/lic/activate";
+  var LIC_EPOCH = Date.UTC(2026, 0, 1) / 86400000;   // 与服务端签发口径一致
+  var LIC_PERM = 0xffffffff;
+  var revuCache = null, revuAt = 0, revuPulling = false;
+
+  /* ---------------- AES-256（仅加密方向，用于 CTR keystream） ---------------- */
+  var SBOX = (function () {
+    function mul(a, b) {
+      var p = 0, i, hi;
+      for (i = 0; i < 8; i++) {
+        if (b & 1) p ^= a;
+        hi = a & 0x80; a = (a << 1) & 0xff; if (hi) a ^= 0x1b;
+        b >>= 1;
+      }
+      return p & 0xff;
+    }
+    function pw(a, n) { var r = 1; while (n) { if (n & 1) r = mul(r, a); a = mul(a, a); n >>= 1; } return r; }
+    function rotl(x, n) { return ((x << n) | (x >> (8 - n))) & 0xff; }
+    var s = [], a, y;
+    for (a = 0; a < 256; a++) {
+      y = a === 0 ? 0 : pw(a, 254);
+      s.push((y ^ rotl(y, 1) ^ rotl(y, 2) ^ rotl(y, 3) ^ rotl(y, 4) ^ 0x63) & 0xff);
+    }
+    return s;
+  })();
+
+  function xtime(x) { return (((x << 1) ^ ((x & 0x80) ? 0x1b : 0)) & 0xff); }
+
+  function expandKey(key) { // 32 字节 -> 60 words（AES-256）
+    var w = [], i, t, tmp, rcon = 1;
+    for (i = 0; i < 8; i++) w[i] = [key[4 * i], key[4 * i + 1], key[4 * i + 2], key[4 * i + 3]];
+    for (i = 8; i < 60; i++) {
+      t = [w[i - 1][0], w[i - 1][1], w[i - 1][2], w[i - 1][3]];
+      if (i % 8 === 0) {
+        tmp = t[0];
+        t[0] = SBOX[t[1]] ^ rcon; t[1] = SBOX[t[2]]; t[2] = SBOX[t[3]]; t[3] = SBOX[tmp];
+        rcon = xtime(rcon);
+      } else if (i % 8 === 4) {
+        t[0] = SBOX[t[0]]; t[1] = SBOX[t[1]]; t[2] = SBOX[t[2]]; t[3] = SBOX[t[3]];
+      }
+      w[i] = [w[i - 8][0] ^ t[0], w[i - 8][1] ^ t[1], w[i - 8][2] ^ t[2], w[i - 8][3] ^ t[3]];
+    }
+    return w;
+  }
+
+  function addRoundKey(s, w, round) {
+    for (var i = 0; i < 16; i++) s[i] ^= w[4 * round + (i >> 2)][i & 3];
+  }
+  function subBytes(s) { for (var i = 0; i < 16; i++) s[i] = SBOX[s[i]]; }
+  function shiftRows(s) {
+    var t = s.slice(0), r, c;
+    for (r = 1; r < 4; r++) for (c = 0; c < 4; c++) s[r + 4 * c] = t[r + 4 * ((c + r) % 4)];
+  }
+  function mixColumns(s) {
+    var c, a0, a1, a2, a3;
+    for (c = 0; c < 4; c++) {
+      a0 = s[4 * c]; a1 = s[4 * c + 1]; a2 = s[4 * c + 2]; a3 = s[4 * c + 3];
+      s[4 * c]     = xtime(a0) ^ (xtime(a1) ^ a1) ^ a2 ^ a3;
+      s[4 * c + 1] = a0 ^ xtime(a1) ^ (xtime(a2) ^ a2) ^ a3;
+      s[4 * c + 2] = a0 ^ a1 ^ xtime(a2) ^ (xtime(a3) ^ a3);
+      s[4 * c + 3] = (xtime(a0) ^ a0) ^ a1 ^ a2 ^ xtime(a3);
+    }
+  }
+
+  function encryptBlock(w, inp) {
+    var s = [], i, r, k;
+    for (i = 0; i < 16; i++) s[i] = inp[i] & 0xff;
+    addRoundKey(s, w, 0);
+    for (r = 1; r <= 13; r++) { subBytes(s); shiftRows(s); mixColumns(s); addRoundKey(s, w, r); }
+    subBytes(s); shiftRows(s); addRoundKey(s, w, 14);
+    for (k = 0; k < 16; k++) inp[k] = s[k];
+    return inp;
+  }
+
+  /* ---------------- 字节工具 ---------------- */
+  function b64ToBytes(b64) {
+    var s = String(b64).replace(/[\r\n\s]/g, "").replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = (typeof atob === "function" ? atob(s) : Buffer.from(s, "base64").toString("binary"));
+    var out = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToUtf8(u8) {
+    if (typeof TextDecoder === "function") return new TextDecoder("utf-8").decode(u8);
+    var out = "", i, c;
+    for (i = 0; i < u8.length; i++) {
+      c = u8[i];
+      if (c < 0x80) out += String.fromCharCode(c);
+      else if (c < 0xe0) { out += String.fromCharCode(((c & 0x1f) << 6) | (u8[++i] & 0x3f)); }
+      else if (c < 0xf0) { out += String.fromCharCode(((c & 0x0f) << 12) | ((u8[++i] & 0x3f) << 6) | (u8[++i] & 0x3f)); }
+      else {
+        var cp = ((c & 0x07) << 18) | ((u8[++i] & 0x3f) << 12) | ((u8[++i] & 0x3f) << 6) | (u8[++i] & 0x3f);
+        cp -= 0x10000;
+        out += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 0x3ff));
+      }
+    }
+    return out;
+  }
+
+  function ctrDecrypt(key, iv, ct) {
+    var w = expandKey(key), out = new Uint8Array(ct.length);
+    var ctr = new Uint8Array(16), ks = new Uint8Array(16), i, j, off, n, k;
+    ctr.set(iv);
+    for (off = 0; off < ct.length; off += 16) {
+      for (i = 0; i < 16; i++) ks[i] = ctr[i];
+      encryptBlock(w, ks);
+      n = Math.min(16, ct.length - off);
+      for (j = 0; j < n; j++) out[off + j] = ct[off + j] ^ ks[j];
+      for (k = 15; k >= 0; k--) { ctr[k] = (ctr[k] + 1) & 0xff; if (ctr[k] !== 0) break; }
+    }
+    return out;
+  }
+
+  function decryptRaw(u8, keyB64) {
+    if (u8.length < 20) throw new Error("密文长度异常");
+    var magic = String.fromCharCode(u8[0], u8[1], u8[2], u8[3]);
+    if (magic !== "QZB2") throw new Error("密文格式不对（" + magic + "）");
+    var key = b64ToBytes(keyB64);
+    if (key.length !== 32) throw new Error("密钥长度异常");
+    return ctrDecrypt(key, u8.subarray(4, 20), u8.subarray(20));
+  }
+  function decryptBytes(u8, keyB64) {
+    return bytesToUtf8(decryptRaw(u8, keyB64));
+  }
+
+  /* ---------------- 本地存储 ---------------------------- */
+  // iOS 把网页「添加到主屏幕」后，部分系统版本会清掉 localStorage，
+  // 表现就是关掉再打开要重新激活、设备号每次变新。
+  // 这里把关键字段同时写一份到 Cookie（有效期 30 天），任一渠道还在就能免重激活。
+  var COOKIE_KEYS = { qz_lic: 1, qz_key: 1, qz_ok: 1, qz_dev: 1, qz_cid: 1, qz_exp: 1 };
+  function ckGet(k) {
+    try {
+      var m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)"));
+      return m ? decodeURIComponent(m[1]) : null;
+    } catch (e) { return null; }
+  }
+  function ckSet(k, v) {
+    try {
+      var base = k + "=" + encodeURIComponent(String(v)) + "; path=/; SameSite=Lax;";
+      document.cookie = v === null ? base + " Max-Age=0" : base + " Max-Age=" + 30 * 86400;
+    } catch (e) {}
+  }
+  function ls(k, v) {
+    try {
+      if (v === undefined) {
+        var s = localStorage.getItem(k);
+        return s || (COOKIE_KEYS[k] ? ckGet(k) : null);
+      }
+      if (v === null) {
+        localStorage.removeItem(k);
+        if (COOKIE_KEYS[k]) ckSet(k, null);
+      } else {
+        localStorage.setItem(k, v);
+        if (COOKIE_KEYS[k]) ckSet(k, v);
+      }
+    } catch (e) {
+      if (v === undefined) return COOKIE_KEYS[k] ? ckGet(k) : null;
+      if (COOKIE_KEYS[k]) ckSet(k, v === null ? null : v);
+      return null;
+    }
+  }
+  function deviceId() {
+    var d = ls(K_DEV);
+    if (!d) {
+      var r = "";
+      try {
+        var a = new Uint8Array(16); (global.crypto && global.crypto.getRandomValues || function (t) { for (var i = 0; i < t.length; i++) t[i] = Math.floor(Math.random() * 256); })(a);
+        for (var i = 0; i < a.length; i++) r += ("0" + a[i].toString(16)).slice(-2);
+      } catch (e) { r = String(Math.random()).slice(2) + String(Date.now()); }
+      d = r;
+      ls(K_DEV, d);
+    }
+    return d;
+  }
+
+  /* ---------------- 离线激活码 ---------------- */
+  function bytesToB64(u8) {
+    var s = "", i;
+    for (i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+    return (typeof btoa === "function" ? btoa(s) : Buffer.from(u8).toString("base64"));
+  }
+  function utf8ToBytes(str) {
+    var out = [], i, c;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) { out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f)); }
+      else if (c >= 0xd800 && c <= 0xdbff) {
+        var c2 = str.charCodeAt(++i);
+        var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+      } else { out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f)); }
+    }
+    return new Uint8Array(out);
+  }
+  function licNowDay() { return Math.floor(Date.now() / 86400000 - LIC_EPOCH); }
+  function licExpText(expDay) {
+    if (expDay === LIC_PERM) return "永久";
+    return new Date((expDay + LIC_EPOCH) * 86400000).toISOString().slice(0, 10);
+  }
+  function licExpired(expDay) { return expDay !== LIC_PERM && expDay < licNowDay(); }
+
+  /* 解析并验签：码结构 = ver(1) + expDay(4) + codeId(4) + bankKey(32) + sig(64) */
+  function parseLicense(code) {
+    var txt = String(code || "").replace(/[\s\r\n]/g, "");
+    if (!/^YJT1\./.test(txt)) return { err: "激活码格式不对，应以 YJT1. 开头" };
+    var raw;
+    try { raw = b64ToBytes(txt.slice(5)); } catch (e) { return { err: "激活码内容损坏，请重新复制完整一串" }; }
+    if (raw.length !== 105 && raw.length !== 111) return { err: "激活码不完整（应是 145 或 153 个字符，当前 " + (txt.length) + "）" };
+    var bound = raw.length === 111;
+    var payload = raw.slice(0, bound ? 47 : 41), sig = raw.slice(bound ? 47 : 41);
+    if (payload[0] !== 1) return { err: "激活码版本不支持，请更新软件" };
+    if (!global.nacl || !global.nacl.sign) return { err: "验签组件未加载，请更新到最新版" };
+    var pkB64 = global.QZ_PUBKEY;
+    if (!pkB64) return { err: "缺少公钥，请更新到最新版" };
+    var ok = false;
+    try { ok = global.nacl.sign.detached.verify(payload, sig, b64ToBytes(pkB64)); } catch (e) { ok = false; }
+    if (!ok) return { err: "激活码校验失败（内容被改动过，请重新复制）" };
+    var expDay = (((payload[1] << 24) >>> 0) + (payload[2] << 16) + (payload[3] << 8) + payload[4]) >>> 0;
+    var cid = "", i, devHex = "", keyOff = bound ? 15 : 9;
+    for (i = 5; i < 9; i++) cid += ("0" + payload[i].toString(16)).slice(-2);
+    if (bound) for (i = 9; i < 15; i++) devHex += ("0" + payload[i].toString(16)).slice(-2);
+    return { ok: true, key: bytesToB64(payload.slice(keyOff, keyOff + 32)), codeId: cid, expDay: expDay, dev: devHex };
+  }
+
+  /* 黑名单：静态托管上的 revoked.js，用 <script> 加载以绕开 file:// 的跨域限制 */
+  function pullRevoked() {
+    return new Promise(function (resolve) {
+      if (typeof document === "undefined") { resolve(revuCache); return; }
+      var s = document.createElement("script"), done = false;
+      function fin(v) {
+        if (done) return;
+        done = true;
+        try { if (s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
+        if (v) { revuCache = v; revuAt = Date.now(); ls(K_REVU, String(revuAt)); }
+        resolve(v || revuCache);
+      }
+      setTimeout(function () { fin(null); }, 4000);
+      s.onload = function () {
+        var obj = global.QZ_REVOKED;
+        if (!obj || !obj.p || !obj.s) { fin(null); return; }
+        var p = null;
+        try {
+          var okSig = global.nacl && global.nacl.sign &&
+            global.nacl.sign.detached.verify(utf8ToBytes(JSON.stringify(obj.p)), b64ToBytes(obj.s), b64ToBytes(global.QZ_PUBKEY || ""));
+          p = okSig ? obj.p : null;
+        } catch (e) { p = null; }
+        fin(p);
+      };
+      s.onerror = function () { fin(null); };
+      s.src = STATIC_BASE + "/revoked.js?t=" + Date.now();
+      (document.head || document.documentElement).appendChild(s);
+    });
+  }
+
+  function licBlocked(codeId) {
+    return !!(revuCache && revuCache.ids && revuCache.ids.indexOf(codeId) >= 0);
+  }
+
+  /* 激活：验签 → 查过期 → 查黑名单 → 未绑定码联网登记 → 落盘 */
+  function doActivate(code, r) {
+    ls(K_CODE, String(code).replace(/[\s\r\n]/g, ""));
+    ls(K_CID, r.codeId);
+    ls(K_KEY, r.key);
+    ls(K_EXP, String(r.expDay));
+    ls(K_OK, String(Date.now()));
+    return { ok: true, key: r.key, expDay: r.expDay, codeId: r.codeId };
+  }
+
+  // 通用 JSONP：file:// 与 http 页面都能用，避免跨域限制
+  var JP_SEQ = 0;
+  function jsonpUrl(url, body, timeout) {
+    return new Promise(function (resolve, reject) {
+      var id = "qzlb_" + (++JP_SEQ) + "_" + Math.floor(Math.random() * 1e6);
+      var all = { callback: id }, k;
+      if (body) for (k in body) if (Object.prototype.hasOwnProperty.call(body, k)) all[k] = body[k];
+      var parts = [];
+      for (k in all) parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(String(all[k])));
+      parts.push("_t=" + Date.now());
+
+      var s = document.createElement("script");
+      var done = false;
+      var timer = setTimeout(function () { fin(new Error("TIMEOUT")); }, timeout || 8000);
+
+      function cleanup() {
+        clearTimeout(timer);
+        try { if (s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
+        try { delete window[id]; } catch (e) { window[id] = undefined; }
+      }
+      function fin(err, data) {
+        if (done) return;
+        done = true;
+        cleanup();
+        if (err) return reject(err);
+        resolve(data || {});
+      }
+      window[id] = function (data) { fin(null, data); };
+      s.onerror = function () { fin(new Error("NET")); };
+      s.src = url + "?" + parts.join("&");
+      (document.head || document.body).appendChild(s);
+    });
+  }
+
+  // 联网登记设备；失败（断网）时明确拒绝，不放行
+  function remoteBind(code) {
+    var dev = deviceId().slice(0, 12);
+    return jsonpUrl(LIC_API, { code: code, dev: dev }, 8000).then(function (d) {
+      if (d && d.ok === true) return { ok: true, bound: d.bound || "same" };
+      if (d && d.code === "DEVICE_TAKEN") {
+        return { ok: false, msg: d.msg || "该激活码已绑定其他设备，请联系发码方解绑后再激活" };
+      }
+      return { ok: false, msg: (d && d.msg) || "激活登记失败，请稍后重试" };
+    }, function () {
+      return { ok: false, msg: "首次激活需要联网，请检查网络后重试" };
+    });
+  }
+
+  function activate(code) {
+    var r = parseLicense(code);
+    if (r.err) return Promise.resolve({ ok: false, msg: r.err });
+    if (licExpired(r.expDay)) return Promise.resolve({ ok: false, msg: "该激活码已于 " + licExpText(r.expDay) + " 到期" });
+    return pullRevoked().then(function () {
+      if (licBlocked(r.codeId)) return { ok: false, msg: "该激活码已被作废，请联系发码方" };
+      if (r.dev) {
+        var myDev = deviceId().slice(0, 12);
+        if (myDev !== r.dev) return { ok: false, msg: "这个激活码绑定的是另一台设备（本机 " + myDev + "），请联系发码方" };
+        return doActivate(code, r);
+      }
+      // 普通码：首次激活必须联网登记，绑定到这一台设备
+      return remoteBind(code).then(function (rb) {
+        if (!rb.ok) return { ok: false, msg: rb.msg };
+        return doActivate(code, r);
+      });
+    });
+  }
+
+  /* ---------------- 激活界面 ---------------- */
+  var ui = null;
+  function buildUI() {
+    if (ui) return ui;
+    var wrap = document.createElement("div");
+    wrap.id = "qz-gate";
+    wrap.style.cssText = [
+      "position:fixed", "inset:0", "z-index:9000", "display:flex", "align-items:center",
+      "justify-content:center", "background:linear-gradient(180deg,#EAF2FF,#F8FBFF)", "font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif",
+      "color:#1F2421", "-webkit-overflow-scrolling:touch", "padding:20px"
+    ].join(";");
+    wrap.innerHTML = [
+      '<div style="width:100%;max-width:340px">',
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">',
+      '  <svg viewBox="0 0 24 24" style="width:26px;height:26px"><rect x="3" y="4" width="18" height="16" fill="none" stroke="#2B63B4" stroke-width="1.6"/><path d="M7 12l3 3 7-7" fill="none" stroke="#2B63B4" stroke-width="1.8"/></svg>',
+      '  <div style="font-size:17px;font-weight:600;letter-spacing:.02em">一建通信与广电实务 · 刷题器</div>',
+      "</div>",
+      '<div id="qz-sub" style="font-size:12.5px;color:#6B6F6A;margin:0 0 22px 36px">粘贴激活码，激活本机授权</div>',
+      '<label style="display:block;font-size:12px;color:#6B6F6A;letter-spacing:.06em;margin-bottom:5px">激活码（YJT1. 开头的一整串）</label>',
+      '<input id="qz-user" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="把整串激活码粘贴到这里" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #DAD7CD;border-radius:3px;background:#fff;font-size:15px;color:#1F2421;font-family:inherit">',
+      '<button id="qz-go" style="width:100%;margin-top:18px;padding:12px;border:0;border-radius:8px;background:linear-gradient(135deg,#2F6BC4,#1C4A93);color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer">激活</button>',
+      '<div id="qz-msg" style="min-height:18px;margin-top:12px;font-size:12.5px;line-height:1.6;color:#A63A32"></div>',
+      '<div style="margin-top:26px;padding-top:14px;border-top:1px solid #DAD7CD;font-size:11.5px;line-height:1.7;color:#6B6F6A">',
+      "  第一次激活需要联网，系统会把激活码绑到这台设备；换设备请联系发码方解绑后再激活。<br>没有网络时，可以让发码方预先绑定：把下面这串「本机设备标识」发过去，生成的码可离线激活。<br>本机设备标识：<span id=\"qz-devtag\" style=\"font-family:ui-monospace,monospace;font-size:12.5px;color:#1F2421\"></span><a id=\"qz-copydev\" href=\"javascript:void 0\" style=\"color:#2F6BC4;text-decoration:none;margin-left:8px\">复制</a>",
+      "</div>",
+      '<div style="margin-top:10px;font-size:11.5px"><a id="qz-reset" href="javascript:void 0" style="color:#6B6F6A;text-decoration:underline">本机授权异常？点此重置本机授权</a></div>',
+      "</div>"
+    ].join("");
+    document.body.appendChild(wrap);
+
+    var elUser = wrap.querySelector("#qz-user"),
+        elGo = wrap.querySelector("#qz-go"),
+        elMsg = wrap.querySelector("#qz-msg"),
+        elSub = wrap.querySelector("#qz-sub");
+
+    wrap.querySelector("#qz-devtag").textContent = deviceId().slice(0, 12);
+    var elCopy = wrap.querySelector("#qz-copydev");
+    if (elCopy) elCopy.onclick = function (ev) {
+      ev.preventDefault();
+      var tag = deviceId().slice(0, 12);
+      function ok() {
+        elCopy.textContent = "已复制";
+        setTimeout(function () { elCopy.textContent = "复制"; }, 1800);
+      }
+      function fallback() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = tag;
+          ta.setAttribute("readonly", "readonly");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, tag.length);
+          var done = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (done) ok(); else elCopy.textContent = "长按上方数字复制";
+        } catch (e) { elCopy.textContent = "长按上方数字复制"; }
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tag).then(ok, fallback);
+          return;
+        }
+      } catch (e) {}
+      fallback();
+    };
+
+    function msg(t, ok) { elMsg.style.color = ok ? "#1C7A4F" : "#A63A32"; elMsg.textContent = t || ""; }
+    function busy(on) {
+      elGo.disabled = on;
+      elGo.style.opacity = on ? ".6" : "1";
+      elGo.textContent = on ? "激活中…" : "激活";
+    }
+
+    function submit() {
+      var u = elUser.value.trim();
+      if (!u) { msg("请把发码方给你的整串激活码粘贴到上面"); return; }
+      busy(true); msg("");
+      activate(u).then(function (r) {
+        busy(false);
+        if (r.ok) {
+          showGate("正在加载题库…", false);
+          if (window.__qzResolve) window.__qzResolve(r.key);
+        } else {
+          msg(r.msg || "激活失败，请检查激活码");
+        }
+      }).catch(function () { busy(false); msg("激活过程出错，请稍后重试"); });
+    }
+
+    elGo.onclick = submit;
+    elUser.onkeydown = function (e) { if (e.keyCode === 13) submit(); };
+    wrap.querySelector("#qz-reset").onclick = function () {
+      ls(K_CODE, null); ls(K_CID, null); ls(K_EXP, null); ls(K_KEY, null); ls(K_OK, null);
+      elUser.value = "";
+      msg("已重置本机授权，请重新粘贴激活码", true);
+    };
+
+    ui = { wrap: wrap, msg: msg, sub: elSub, focus: function () { setTimeout(function () { elUser.focus(); }, 60); } };
+    return ui;
+  }
+  function showGate(tip, isErr) {
+    var u = buildUI();
+    u.wrap.style.display = "flex";
+    u.msg(tip || "", !isErr);
+    if (tip) u.sub.textContent = tip;
+  }
+  function hideGate() { var u = buildUI(); u.wrap.style.display = "none"; }
+
+  /* ---------------- 鉴权主流程 ---------------- */
+  function guard() {
+    return new Promise(function (resolve, reject) {
+      var licCode = ls(K_CODE);
+      if (!licCode) {
+        // 不 reject：停在激活页，用户粘贴激活码后由 window.__qzResolve 继续
+        showGate("粘贴激活码，激活本机授权", false);
+        return;
+      }
+      var lr = parseLicense(licCode);
+      if (!lr.ok) {
+        ls(K_CODE, null);
+        showGate(lr.err || "本机激活信息已损坏，请重新输入激活码", true);
+        reject(new Error("bad license"));
+        return;
+      }
+      if (licExpired(lr.expDay)) {
+        showGate("授权已于 " + licExpText(lr.expDay) + " 到期，请联系发码方续期", true);
+        reject(new Error("license expired"));
+        return;
+      }
+      showGate("正在校验授权…", false);
+      pullRevoked().then(function () {
+        if (licBlocked(lr.codeId)) {
+          ls(K_CODE, null); ls(K_KEY, null);
+          showGate("该激活码已被作废，请联系发码方", true);
+          reject(new Error("revoked"));
+          return;
+        }
+        if (lr.dev && deviceId().slice(0, 12) !== lr.dev) {
+          showGate("这个激活码绑定了另一台设备（本机 " + deviceId().slice(0, 12) + "），请联系发码方", true);
+          reject(new Error("device mismatch"));
+          return;
+        }
+        ls(K_KEY, lr.key);
+        ls(K_OK, String(Date.now()));
+        showGate(lr.expDay === LIC_PERM
+          ? "永久授权 · 正在加载题库…"
+          : ("授权有效 · 至 " + licExpText(lr.expDay) + " · 正在加载题库…"), false);
+        resolve(lr.key);
+      });
+    });
+  }
+
+  global.QZ = {
+    guard: guard,
+    hideGate: hideGate,
+    showGate: showGate,
+    decryptBytes: decryptBytes,
+    decryptRaw: decryptRaw,
+    decryptB64: function (b64, keyB64) { return decryptBytes(b64ToBytes(b64), keyB64); },
+    deviceId: deviceId,
+    reset: function () { ls(K_CODE, null); ls(K_CID, null); ls(K_EXP, null); ls(K_KEY, null); ls(K_OK, null); },
+    activate: activate,
+    parseLicense: parseLicense,
+    licenseInfo: function () {
+      var c = ls(K_CODE); if (!c) return null;
+      var r = parseLicense(c);
+      if (!r.ok) return null;
+      return { codeId: r.codeId, expDay: r.expDay, expText: licExpText(r.expDay), expired: licExpired(r.expDay) };
+    }
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+/*! pako 2.1.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t="undefined"!=typeof globalThis?globalThis:t||self).pako={})}(this,(function(t){"use strict";function e(t){let e=t.length;for(;--e>=0;)t[e]=0}const a=256,i=286,n=30,s=15,r=new Uint8Array([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0]),o=new Uint8Array([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13]),l=new Uint8Array([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,7]),h=new Uint8Array([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),d=new Array(576);e(d);const _=new Array(60);e(_);const f=new Array(512);e(f);const c=new Array(256);e(c);const u=new Array(29);e(u);const w=new Array(n);function m(t,e,a,i,n){this.static_tree=t,this.extra_bits=e,this.extra_base=a,this.elems=i,this.max_length=n,this.has_stree=t&&t.length}let b,g,p;function k(t,e){this.dyn_tree=t,this.max_code=0,this.stat_desc=e}e(w);const v=t=>t<256?f[t]:f[256+(t>>>7)],y=(t,e)=>{t.pending_buf[t.pending++]=255&e,t.pending_buf[t.pending++]=e>>>8&255},x=(t,e,a)=>{t.bi_valid>16-a?(t.bi_buf|=e<<t.bi_valid&65535,y(t,t.bi_buf),t.bi_buf=e>>16-t.bi_valid,t.bi_valid+=a-16):(t.bi_buf|=e<<t.bi_valid&65535,t.bi_valid+=a)},z=(t,e,a)=>{x(t,a[2*e],a[2*e+1])},A=(t,e)=>{let a=0;do{a|=1&t,t>>>=1,a<<=1}while(--e>0);return a>>>1},E=(t,e,a)=>{const i=new Array(16);let n,r,o=0;for(n=1;n<=s;n++)o=o+a[n-1]<<1,i[n]=o;for(r=0;r<=e;r++){let e=t[2*r+1];0!==e&&(t[2*r]=A(i[e]++,e))}},R=t=>{let e;for(e=0;e<i;e++)t.dyn_ltree[2*e]=0;for(e=0;e<n;e++)t.dyn_dtree[2*e]=0;for(e=0;e<19;e++)t.bl_tree[2*e]=0;t.dyn_ltree[512]=1,t.opt_len=t.static_len=0,t.sym_next=t.matches=0},Z=t=>{t.bi_valid>8?y(t,t.bi_buf):t.bi_valid>0&&(t.pending_buf[t.pending++]=t.bi_buf),t.bi_buf=0,t.bi_valid=0},U=(t,e,a,i)=>{const n=2*e,s=2*a;return t[n]<t[s]||t[n]===t[s]&&i[e]<=i[a]},S=(t,e,a)=>{const i=t.heap[a];let n=a<<1;for(;n<=t.heap_len&&(n<t.heap_len&&U(e,t.heap[n+1],t.heap[n],t.depth)&&n++,!U(e,i,t.heap[n],t.depth));)t.heap[a]=t.heap[n],a=n,n<<=1;t.heap[a]=i},D=(t,e,i)=>{let n,s,l,h,d=0;if(0!==t.sym_next)do{n=255&t.pending_buf[t.sym_buf+d++],n+=(255&t.pending_buf[t.sym_buf+d++])<<8,s=t.pending_buf[t.sym_buf+d++],0===n?z(t,s,e):(l=c[s],z(t,l+a+1,e),h=r[l],0!==h&&(s-=u[l],x(t,s,h)),n--,l=v(n),z(t,l,i),h=o[l],0!==h&&(n-=w[l],x(t,n,h)))}while(d<t.sym_next);z(t,256,e)},T=(t,e)=>{const a=e.dyn_tree,i=e.stat_desc.static_tree,n=e.stat_desc.has_stree,r=e.stat_desc.elems;let o,l,h,d=-1;for(t.heap_len=0,t.heap_max=573,o=0;o<r;o++)0!==a[2*o]?(t.heap[++t.heap_len]=d=o,t.depth[o]=0):a[2*o+1]=0;for(;t.heap_len<2;)h=t.heap[++t.heap_len]=d<2?++d:0,a[2*h]=1,t.depth[h]=0,t.opt_len--,n&&(t.static_len-=i[2*h+1]);for(e.max_code=d,o=t.heap_len>>1;o>=1;o--)S(t,a,o);h=r;do{o=t.heap[1],t.heap[1]=t.heap[t.heap_len--],S(t,a,1),l=t.heap[1],t.heap[--t.heap_max]=o,t.heap[--t.heap_max]=l,a[2*h]=a[2*o]+a[2*l],t.depth[h]=(t.depth[o]>=t.depth[l]?t.depth[o]:t.depth[l])+1,a[2*o+1]=a[2*l+1]=h,t.heap[1]=h++,S(t,a,1)}while(t.heap_len>=2);t.heap[--t.heap_max]=t.heap[1],((t,e)=>{const a=e.dyn_tree,i=e.max_code,n=e.stat_desc.static_tree,r=e.stat_desc.has_stree,o=e.stat_desc.extra_bits,l=e.stat_desc.extra_base,h=e.stat_desc.max_length;let d,_,f,c,u,w,m=0;for(c=0;c<=s;c++)t.bl_count[c]=0;for(a[2*t.heap[t.heap_max]+1]=0,d=t.heap_max+1;d<573;d++)_=t.heap[d],c=a[2*a[2*_+1]+1]+1,c>h&&(c=h,m++),a[2*_+1]=c,_>i||(t.bl_count[c]++,u=0,_>=l&&(u=o[_-l]),w=a[2*_],t.opt_len+=w*(c+u),r&&(t.static_len+=w*(n[2*_+1]+u)));if(0!==m){do{for(c=h-1;0===t.bl_count[c];)c--;t.bl_count[c]--,t.bl_count[c+1]+=2,t.bl_count[h]--,m-=2}while(m>0);for(c=h;0!==c;c--)for(_=t.bl_count[c];0!==_;)f=t.heap[--d],f>i||(a[2*f+1]!==c&&(t.opt_len+=(c-a[2*f+1])*a[2*f],a[2*f+1]=c),_--)}})(t,e),E(a,d,t.bl_count)},O=(t,e,a)=>{let i,n,s=-1,r=e[1],o=0,l=7,h=4;for(0===r&&(l=138,h=3),e[2*(a+1)+1]=65535,i=0;i<=a;i++)n=r,r=e[2*(i+1)+1],++o<l&&n===r||(o<h?t.bl_tree[2*n]+=o:0!==n?(n!==s&&t.bl_tree[2*n]++,t.bl_tree[32]++):o<=10?t.bl_tree[34]++:t.bl_tree[36]++,o=0,s=n,0===r?(l=138,h=3):n===r?(l=6,h=3):(l=7,h=4))},I=(t,e,a)=>{let i,n,s=-1,r=e[1],o=0,l=7,h=4;for(0===r&&(l=138,h=3),i=0;i<=a;i++)if(n=r,r=e[2*(i+1)+1],!(++o<l&&n===r)){if(o<h)do{z(t,n,t.bl_tree)}while(0!=--o);else 0!==n?(n!==s&&(z(t,n,t.bl_tree),o--),z(t,16,t.bl_tree),x(t,o-3,2)):o<=10?(z(t,17,t.bl_tree),x(t,o-3,3)):(z(t,18,t.bl_tree),x(t,o-11,7));o=0,s=n,0===r?(l=138,h=3):n===r?(l=6,h=3):(l=7,h=4)}};let F=!1;const L=(t,e,a,i)=>{x(t,0+(i?1:0),3),Z(t),y(t,a),y(t,~a),a&&t.pending_buf.set(t.window.subarray(e,e+a),t.pending),t.pending+=a};var N=(t,e,i,n)=>{let s,r,o=0;t.level>0?(2===t.strm.data_type&&(t.strm.data_type=(t=>{let e,i=4093624447;for(e=0;e<=31;e++,i>>>=1)if(1&i&&0!==t.dyn_ltree[2*e])return 0;if(0!==t.dyn_ltree[18]||0!==t.dyn_ltree[20]||0!==t.dyn_ltree[26])return 1;for(e=32;e<a;e++)if(0!==t.dyn_ltree[2*e])return 1;return 0})(t)),T(t,t.l_desc),T(t,t.d_desc),o=(t=>{let e;for(O(t,t.dyn_ltree,t.l_desc.max_code),O(t,t.dyn_dtree,t.d_desc.max_code),T(t,t.bl_desc),e=18;e>=3&&0===t.bl_tree[2*h[e]+1];e--);return t.opt_len+=3*(e+1)+5+5+4,e})(t),s=t.opt_len+3+7>>>3,r=t.static_len+3+7>>>3,r<=s&&(s=r)):s=r=i+5,i+4<=s&&-1!==e?L(t,e,i,n):4===t.strategy||r===s?(x(t,2+(n?1:0),3),D(t,d,_)):(x(t,4+(n?1:0),3),((t,e,a,i)=>{let n;for(x(t,e-257,5),x(t,a-1,5),x(t,i-4,4),n=0;n<i;n++)x(t,t.bl_tree[2*h[n]+1],3);I(t,t.dyn_ltree,e-1),I(t,t.dyn_dtree,a-1)})(t,t.l_desc.max_code+1,t.d_desc.max_code+1,o+1),D(t,t.dyn_ltree,t.dyn_dtree)),R(t),n&&Z(t)},B={_tr_init:t=>{F||((()=>{let t,e,a,h,k;const v=new Array(16);for(a=0,h=0;h<28;h++)for(u[h]=a,t=0;t<1<<r[h];t++)c[a++]=h;for(c[a-1]=h,k=0,h=0;h<16;h++)for(w[h]=k,t=0;t<1<<o[h];t++)f[k++]=h;for(k>>=7;h<n;h++)for(w[h]=k<<7,t=0;t<1<<o[h]-7;t++)f[256+k++]=h;for(e=0;e<=s;e++)v[e]=0;for(t=0;t<=143;)d[2*t+1]=8,t++,v[8]++;for(;t<=255;)d[2*t+1]=9,t++,v[9]++;for(;t<=279;)d[2*t+1]=7,t++,v[7]++;for(;t<=287;)d[2*t+1]=8,t++,v[8]++;for(E(d,287,v),t=0;t<n;t++)_[2*t+1]=5,_[2*t]=A(t,5);b=new m(d,r,257,i,s),g=new m(_,o,0,n,s),p=new m(new Array(0),l,0,19,7)})(),F=!0),t.l_desc=new k(t.dyn_ltree,b),t.d_desc=new k(t.dyn_dtree,g),t.bl_desc=new k(t.bl_tree,p),t.bi_buf=0,t.bi_valid=0,R(t)},_tr_stored_block:L,_tr_flush_block:N,_tr_tally:(t,e,i)=>(t.pending_buf[t.sym_buf+t.sym_next++]=e,t.pending_buf[t.sym_buf+t.sym_next++]=e>>8,t.pending_buf[t.sym_buf+t.sym_next++]=i,0===e?t.dyn_ltree[2*i]++:(t.matches++,e--,t.dyn_ltree[2*(c[i]+a+1)]++,t.dyn_dtree[2*v(e)]++),t.sym_next===t.sym_end),_tr_align:t=>{x(t,2,3),z(t,256,d),(t=>{16===t.bi_valid?(y(t,t.bi_buf),t.bi_buf=0,t.bi_valid=0):t.bi_valid>=8&&(t.pending_buf[t.pending++]=255&t.bi_buf,t.bi_buf>>=8,t.bi_valid-=8)})(t)}};var C=(t,e,a,i)=>{let n=65535&t|0,s=t>>>16&65535|0,r=0;for(;0!==a;){r=a>2e3?2e3:a,a-=r;do{n=n+e[i++]|0,s=s+n|0}while(--r);n%=65521,s%=65521}return n|s<<16|0};const M=new Uint32Array((()=>{let t,e=[];for(var a=0;a<256;a++){t=a;for(var i=0;i<8;i++)t=1&t?3988292384^t>>>1:t>>>1;e[a]=t}return e})());var H=(t,e,a,i)=>{const n=M,s=i+a;t^=-1;for(let a=i;a<s;a++)t=t>>>8^n[255&(t^e[a])];return-1^t},j={2:"need dictionary",1:"stream end",0:"","-1":"file error","-2":"stream error","-3":"data error","-4":"insufficient memory","-5":"buffer error","-6":"incompatible version"},K={Z_NO_FLUSH:0,Z_PARTIAL_FLUSH:1,Z_SYNC_FLUSH:2,Z_FULL_FLUSH:3,Z_FINISH:4,Z_BLOCK:5,Z_TREES:6,Z_OK:0,Z_STREAM_END:1,Z_NEED_DICT:2,Z_ERRNO:-1,Z_STREAM_ERROR:-2,Z_DATA_ERROR:-3,Z_MEM_ERROR:-4,Z_BUF_ERROR:-5,Z_NO_COMPRESSION:0,Z_BEST_SPEED:1,Z_BEST_COMPRESSION:9,Z_DEFAULT_COMPRESSION:-1,Z_FILTERED:1,Z_HUFFMAN_ONLY:2,Z_RLE:3,Z_FIXED:4,Z_DEFAULT_STRATEGY:0,Z_BINARY:0,Z_TEXT:1,Z_UNKNOWN:2,Z_DEFLATED:8};const{_tr_init:P,_tr_stored_block:Y,_tr_flush_block:G,_tr_tally:X,_tr_align:W}=B,{Z_NO_FLUSH:q,Z_PARTIAL_FLUSH:J,Z_FULL_FLUSH:Q,Z_FINISH:V,Z_BLOCK:$,Z_OK:tt,Z_STREAM_END:et,Z_STREAM_ERROR:at,Z_DATA_ERROR:it,Z_BUF_ERROR:nt,Z_DEFAULT_COMPRESSION:st,Z_FILTERED:rt,Z_HUFFMAN_ONLY:ot,Z_RLE:lt,Z_FIXED:ht,Z_DEFAULT_STRATEGY:dt,Z_UNKNOWN:_t,Z_DEFLATED:ft}=K,ct=258,ut=262,wt=42,mt=113,bt=666,gt=(t,e)=>(t.msg=j[e],e),pt=t=>2*t-(t>4?9:0),kt=t=>{let e=t.length;for(;--e>=0;)t[e]=0},vt=t=>{let e,a,i,n=t.w_size;e=t.hash_size,i=e;do{a=t.head[--i],t.head[i]=a>=n?a-n:0}while(--e);e=n,i=e;do{a=t.prev[--i],t.prev[i]=a>=n?a-n:0}while(--e)};let yt=(t,e,a)=>(e<<t.hash_shift^a)&t.hash_mask;const xt=t=>{const e=t.state;let a=e.pending;a>t.avail_out&&(a=t.avail_out),0!==a&&(t.output.set(e.pending_buf.subarray(e.pending_out,e.pending_out+a),t.next_out),t.next_out+=a,e.pending_out+=a,t.total_out+=a,t.avail_out-=a,e.pending-=a,0===e.pending&&(e.pending_out=0))},zt=(t,e)=>{G(t,t.block_start>=0?t.block_start:-1,t.strstart-t.block_start,e),t.block_start=t.strstart,xt(t.strm)},At=(t,e)=>{t.pending_buf[t.pending++]=e},Et=(t,e)=>{t.pending_buf[t.pending++]=e>>>8&255,t.pending_buf[t.pending++]=255&e},Rt=(t,e,a,i)=>{let n=t.avail_in;return n>i&&(n=i),0===n?0:(t.avail_in-=n,e.set(t.input.subarray(t.next_in,t.next_in+n),a),1===t.state.wrap?t.adler=C(t.adler,e,n,a):2===t.state.wrap&&(t.adler=H(t.adler,e,n,a)),t.next_in+=n,t.total_in+=n,n)},Zt=(t,e)=>{let a,i,n=t.max_chain_length,s=t.strstart,r=t.prev_length,o=t.nice_match;const l=t.strstart>t.w_size-ut?t.strstart-(t.w_size-ut):0,h=t.window,d=t.w_mask,_=t.prev,f=t.strstart+ct;let c=h[s+r-1],u=h[s+r];t.prev_length>=t.good_match&&(n>>=2),o>t.lookahead&&(o=t.lookahead);do{if(a=e,h[a+r]===u&&h[a+r-1]===c&&h[a]===h[s]&&h[++a]===h[s+1]){s+=2,a++;do{}while(h[++s]===h[++a]&&h[++s]===h[++a]&&h[++s]===h[++a]&&h[++s]===h[++a]&&h[++s]===h[++a]&&h[++s]===h[++a]&&h[++s]===h[++a]&&h[++s]===h[++a]&&s<f);if(i=ct-(f-s),s=f-ct,i>r){if(t.match_start=e,r=i,i>=o)break;c=h[s+r-1],u=h[s+r]}}}while((e=_[e&d])>l&&0!=--n);return r<=t.lookahead?r:t.lookahead},Ut=t=>{const e=t.w_size;let a,i,n;do{if(i=t.window_size-t.lookahead-t.strstart,t.strstart>=e+(e-ut)&&(t.window.set(t.window.subarray(e,e+e-i),0),t.match_start-=e,t.strstart-=e,t.block_start-=e,t.insert>t.strstart&&(t.insert=t.strstart),vt(t),i+=e),0===t.strm.avail_in)break;if(a=Rt(t.strm,t.window,t.strstart+t.lookahead,i),t.lookahead+=a,t.lookahead+t.insert>=3)for(n=t.strstart-t.insert,t.ins_h=t.window[n],t.ins_h=yt(t,t.ins_h,t.window[n+1]);t.insert&&(t.ins_h=yt(t,t.ins_h,t.window[n+3-1]),t.prev[n&t.w_mask]=t.head[t.ins_h],t.head[t.ins_h]=n,n++,t.insert--,!(t.lookahead+t.insert<3)););}while(t.lookahead<ut&&0!==t.strm.avail_in)},St=(t,e)=>{let a,i,n,s=t.pending_buf_size-5>t.w_size?t.w_size:t.pending_buf_size-5,r=0,o=t.strm.avail_in;do{if(a=65535,n=t.bi_valid+42>>3,t.strm.avail_out<n)break;if(n=t.strm.avail_out-n,i=t.strstart-t.block_start,a>i+t.strm.avail_in&&(a=i+t.strm.avail_in),a>n&&(a=n),a<s&&(0===a&&e!==V||e===q||a!==i+t.strm.avail_in))break;r=e===V&&a===i+t.strm.avail_in?1:0,Y(t,0,0,r),t.pending_buf[t.pending-4]=a,t.pending_buf[t.pending-3]=a>>8,t.pending_buf[t.pending-2]=~a,t.pending_buf[t.pending-1]=~a>>8,xt(t.strm),i&&(i>a&&(i=a),t.strm.output.set(t.window.subarray(t.block_start,t.block_start+i),t.strm.next_out),t.strm.next_out+=i,t.strm.avail_out-=i,t.strm.total_out+=i,t.block_start+=i,a-=i),a&&(Rt(t.strm,t.strm.output,t.strm.next_out,a),t.strm.next_out+=a,t.strm.avail_out-=a,t.strm.total_out+=a)}while(0===r);return o-=t.strm.avail_in,o&&(o>=t.w_size?(t.matches=2,t.window.set(t.strm.input.subarray(t.strm.next_in-t.w_size,t.strm.next_in),0),t.strstart=t.w_size,t.insert=t.strstart):(t.window_size-t.strstart<=o&&(t.strstart-=t.w_size,t.window.set(t.window.subarray(t.w_size,t.w_size+t.strstart),0),t.matches<2&&t.matches++,t.insert>t.strstart&&(t.insert=t.strstart)),t.window.set(t.strm.input.subarray(t.strm.next_in-o,t.strm.next_in),t.strstart),t.strstart+=o,t.insert+=o>t.w_size-t.insert?t.w_size-t.insert:o),t.block_start=t.strstart),t.high_water<t.strstart&&(t.high_water=t.strstart),r?4:e!==q&&e!==V&&0===t.strm.avail_in&&t.strstart===t.block_start?2:(n=t.window_size-t.strstart,t.strm.avail_in>n&&t.block_start>=t.w_size&&(t.block_start-=t.w_size,t.strstart-=t.w_size,t.window.set(t.window.subarray(t.w_size,t.w_size+t.strstart),0),t.matches<2&&t.matches++,n+=t.w_size,t.insert>t.strstart&&(t.insert=t.strstart)),n>t.strm.avail_in&&(n=t.strm.avail_in),n&&(Rt(t.strm,t.window,t.strstart,n),t.strstart+=n,t.insert+=n>t.w_size-t.insert?t.w_size-t.insert:n),t.high_water<t.strstart&&(t.high_water=t.strstart),n=t.bi_valid+42>>3,n=t.pending_buf_size-n>65535?65535:t.pending_buf_size-n,s=n>t.w_size?t.w_size:n,i=t.strstart-t.block_start,(i>=s||(i||e===V)&&e!==q&&0===t.strm.avail_in&&i<=n)&&(a=i>n?n:i,r=e===V&&0===t.strm.avail_in&&a===i?1:0,Y(t,t.block_start,a,r),t.block_start+=a,xt(t.strm)),r?3:1)},Dt=(t,e)=>{let a,i;for(;;){if(t.lookahead<ut){if(Ut(t),t.lookahead<ut&&e===q)return 1;if(0===t.lookahead)break}if(a=0,t.lookahead>=3&&(t.ins_h=yt(t,t.ins_h,t.window[t.strstart+3-1]),a=t.prev[t.strstart&t.w_mask]=t.head[t.ins_h],t.head[t.ins_h]=t.strstart),0!==a&&t.strstart-a<=t.w_size-ut&&(t.match_length=Zt(t,a)),t.match_length>=3)if(i=X(t,t.strstart-t.match_start,t.match_length-3),t.lookahead-=t.match_length,t.match_length<=t.max_lazy_match&&t.lookahead>=3){t.match_length--;do{t.strstart++,t.ins_h=yt(t,t.ins_h,t.window[t.strstart+3-1]),a=t.prev[t.strstart&t.w_mask]=t.head[t.ins_h],t.head[t.ins_h]=t.strstart}while(0!=--t.match_length);t.strstart++}else t.strstart+=t.match_length,t.match_length=0,t.ins_h=t.window[t.strstart],t.ins_h=yt(t,t.ins_h,t.window[t.strstart+1]);else i=X(t,0,t.window[t.strstart]),t.lookahead--,t.strstart++;if(i&&(zt(t,!1),0===t.strm.avail_out))return 1}return t.insert=t.strstart<2?t.strstart:2,e===V?(zt(t,!0),0===t.strm.avail_out?3:4):t.sym_next&&(zt(t,!1),0===t.strm.avail_out)?1:2},Tt=(t,e)=>{let a,i,n;for(;;){if(t.lookahead<ut){if(Ut(t),t.lookahead<ut&&e===q)return 1;if(0===t.lookahead)break}if(a=0,t.lookahead>=3&&(t.ins_h=yt(t,t.ins_h,t.window[t.strstart+3-1]),a=t.prev[t.strstart&t.w_mask]=t.head[t.ins_h],t.head[t.ins_h]=t.strstart),t.prev_length=t.match_length,t.prev_match=t.match_start,t.match_length=2,0!==a&&t.prev_length<t.max_lazy_match&&t.strstart-a<=t.w_size-ut&&(t.match_length=Zt(t,a),t.match_length<=5&&(t.strategy===rt||3===t.match_length&&t.strstart-t.match_start>4096)&&(t.match_length=2)),t.prev_length>=3&&t.match_length<=t.prev_length){n=t.strstart+t.lookahead-3,i=X(t,t.strstart-1-t.prev_match,t.prev_length-3),t.lookahead-=t.prev_length-1,t.prev_length-=2;do{++t.strstart<=n&&(t.ins_h=yt(t,t.ins_h,t.window[t.strstart+3-1]),a=t.prev[t.strstart&t.w_mask]=t.head[t.ins_h],t.head[t.ins_h]=t.strstart)}while(0!=--t.prev_length);if(t.match_available=0,t.match_length=2,t.strstart++,i&&(zt(t,!1),0===t.strm.avail_out))return 1}else if(t.match_available){if(i=X(t,0,t.window[t.strstart-1]),i&&zt(t,!1),t.strstart++,t.lookahead--,0===t.strm.avail_out)return 1}else t.match_available=1,t.strstart++,t.lookahead--}return t.match_available&&(i=X(t,0,t.window[t.strstart-1]),t.match_available=0),t.insert=t.strstart<2?t.strstart:2,e===V?(zt(t,!0),0===t.strm.avail_out?3:4):t.sym_next&&(zt(t,!1),0===t.strm.avail_out)?1:2};function Ot(t,e,a,i,n){this.good_length=t,this.max_lazy=e,this.nice_length=a,this.max_chain=i,this.func=n}const It=[new Ot(0,0,0,0,St),new Ot(4,4,8,4,Dt),new Ot(4,5,16,8,Dt),new Ot(4,6,32,32,Dt),new Ot(4,4,16,16,Tt),new Ot(8,16,32,32,Tt),new Ot(8,16,128,128,Tt),new Ot(8,32,128,256,Tt),new Ot(32,128,258,1024,Tt),new Ot(32,258,258,4096,Tt)];function Ft(){this.strm=null,this.status=0,this.pending_buf=null,this.pending_buf_size=0,this.pending_out=0,this.pending=0,this.wrap=0,this.gzhead=null,this.gzindex=0,this.method=ft,this.last_flush=-1,this.w_size=0,this.w_bits=0,this.w_mask=0,this.window=null,this.window_size=0,this.prev=null,this.head=null,this.ins_h=0,this.hash_size=0,this.hash_bits=0,this.hash_mask=0,this.hash_shift=0,this.block_start=0,this.match_length=0,this.prev_match=0,this.match_available=0,this.strstart=0,this.match_start=0,this.lookahead=0,this.prev_length=0,this.max_chain_length=0,this.max_lazy_match=0,this.level=0,this.strategy=0,this.good_match=0,this.nice_match=0,this.dyn_ltree=new Uint16Array(1146),this.dyn_dtree=new Uint16Array(122),this.bl_tree=new Uint16Array(78),kt(this.dyn_ltree),kt(this.dyn_dtree),kt(this.bl_tree),this.l_desc=null,this.d_desc=null,this.bl_desc=null,this.bl_count=new Uint16Array(16),this.heap=new Uint16Array(573),kt(this.heap),this.heap_len=0,this.heap_max=0,this.depth=new Uint16Array(573),kt(this.depth),this.sym_buf=0,this.lit_bufsize=0,this.sym_next=0,this.sym_end=0,this.opt_len=0,this.static_len=0,this.matches=0,this.insert=0,this.bi_buf=0,this.bi_valid=0}const Lt=t=>{if(!t)return 1;const e=t.state;return!e||e.strm!==t||e.status!==wt&&57!==e.status&&69!==e.status&&73!==e.status&&91!==e.status&&103!==e.status&&e.status!==mt&&e.status!==bt?1:0},Nt=t=>{if(Lt(t))return gt(t,at);t.total_in=t.total_out=0,t.data_type=_t;const e=t.state;return e.pending=0,e.pending_out=0,e.wrap<0&&(e.wrap=-e.wrap),e.status=2===e.wrap?57:e.wrap?wt:mt,t.adler=2===e.wrap?0:1,e.last_flush=-2,P(e),tt},Bt=t=>{const e=Nt(t);var a;return e===tt&&((a=t.state).window_size=2*a.w_size,kt(a.head),a.max_lazy_match=It[a.level].max_lazy,a.good_match=It[a.level].good_length,a.nice_match=It[a.level].nice_length,a.max_chain_length=It[a.level].max_chain,a.strstart=0,a.block_start=0,a.lookahead=0,a.insert=0,a.match_length=a.prev_length=2,a.match_available=0,a.ins_h=0),e},Ct=(t,e,a,i,n,s)=>{if(!t)return at;let r=1;if(e===st&&(e=6),i<0?(r=0,i=-i):i>15&&(r=2,i-=16),n<1||n>9||a!==ft||i<8||i>15||e<0||e>9||s<0||s>ht||8===i&&1!==r)return gt(t,at);8===i&&(i=9);const o=new Ft;return t.state=o,o.strm=t,o.status=wt,o.wrap=r,o.gzhead=null,o.w_bits=i,o.w_size=1<<o.w_bits,o.w_mask=o.w_size-1,o.hash_bits=n+7,o.hash_size=1<<o.hash_bits,o.hash_mask=o.hash_size-1,o.hash_shift=~~((o.hash_bits+3-1)/3),o.window=new Uint8Array(2*o.w_size),o.head=new Uint16Array(o.hash_size),o.prev=new Uint16Array(o.w_size),o.lit_bufsize=1<<n+6,o.pending_buf_size=4*o.lit_bufsize,o.pending_buf=new Uint8Array(o.pending_buf_size),o.sym_buf=o.lit_bufsize,o.sym_end=3*(o.lit_bufsize-1),o.level=e,o.strategy=s,o.method=a,Bt(t)};var Mt={deflateInit:(t,e)=>Ct(t,e,ft,15,8,dt),deflateInit2:Ct,deflateReset:Bt,deflateResetKeep:Nt,deflateSetHeader:(t,e)=>Lt(t)||2!==t.state.wrap?at:(t.state.gzhead=e,tt),deflate:(t,e)=>{if(Lt(t)||e>$||e<0)return t?gt(t,at):at;const a=t.state;if(!t.output||0!==t.avail_in&&!t.input||a.status===bt&&e!==V)return gt(t,0===t.avail_out?nt:at);const i=a.last_flush;if(a.last_flush=e,0!==a.pending){if(xt(t),0===t.avail_out)return a.last_flush=-1,tt}else if(0===t.avail_in&&pt(e)<=pt(i)&&e!==V)return gt(t,nt);if(a.status===bt&&0!==t.avail_in)return gt(t,nt);if(a.status===wt&&0===a.wrap&&(a.status=mt),a.status===wt){let e=ft+(a.w_bits-8<<4)<<8,i=-1;if(i=a.strategy>=ot||a.level<2?0:a.level<6?1:6===a.level?2:3,e|=i<<6,0!==a.strstart&&(e|=32),e+=31-e%31,Et(a,e),0!==a.strstart&&(Et(a,t.adler>>>16),Et(a,65535&t.adler)),t.adler=1,a.status=mt,xt(t),0!==a.pending)return a.last_flush=-1,tt}if(57===a.status)if(t.adler=0,At(a,31),At(a,139),At(a,8),a.gzhead)At(a,(a.gzhead.text?1:0)+(a.gzhead.hcrc?2:0)+(a.gzhead.extra?4:0)+(a.gzhead.name?8:0)+(a.gzhead.comment?16:0)),At(a,255&a.gzhead.time),At(a,a.gzhead.time>>8&255),At(a,a.gzhead.time>>16&255),At(a,a.gzhead.time>>24&255),At(a,9===a.level?2:a.strategy>=ot||a.level<2?4:0),At(a,255&a.gzhead.os),a.gzhead.extra&&a.gzhead.extra.length&&(At(a,255&a.gzhead.extra.length),At(a,a.gzhead.extra.length>>8&255)),a.gzhead.hcrc&&(t.adler=H(t.adler,a.pending_buf,a.pending,0)),a.gzindex=0,a.status=69;else if(At(a,0),At(a,0),At(a,0),At(a,0),At(a,0),At(a,9===a.level?2:a.strategy>=ot||a.level<2?4:0),At(a,3),a.status=mt,xt(t),0!==a.pending)return a.last_flush=-1,tt;if(69===a.status){if(a.gzhead.extra){let e=a.pending,i=(65535&a.gzhead.extra.length)-a.gzindex;for(;a.pending+i>a.pending_buf_size;){let n=a.pending_buf_size-a.pending;if(a.pending_buf.set(a.gzhead.extra.subarray(a.gzindex,a.gzindex+n),a.pending),a.pending=a.pending_buf_size,a.gzhead.hcrc&&a.pending>e&&(t.adler=H(t.adler,a.pending_buf,a.pending-e,e)),a.gzindex+=n,xt(t),0!==a.pending)return a.last_flush=-1,tt;e=0,i-=n}let n=new Uint8Array(a.gzhead.extra);a.pending_buf.set(n.subarray(a.gzindex,a.gzindex+i),a.pending),a.pending+=i,a.gzhead.hcrc&&a.pending>e&&(t.adler=H(t.adler,a.pending_buf,a.pending-e,e)),a.gzindex=0}a.status=73}if(73===a.status){if(a.gzhead.name){let e,i=a.pending;do{if(a.pending===a.pending_buf_size){if(a.gzhead.hcrc&&a.pending>i&&(t.adler=H(t.adler,a.pending_buf,a.pending-i,i)),xt(t),0!==a.pending)return a.last_flush=-1,tt;i=0}e=a.gzindex<a.gzhead.name.length?255&a.gzhead.name.charCodeAt(a.gzindex++):0,At(a,e)}while(0!==e);a.gzhead.hcrc&&a.pending>i&&(t.adler=H(t.adler,a.pending_buf,a.pending-i,i)),a.gzindex=0}a.status=91}if(91===a.status){if(a.gzhead.comment){let e,i=a.pending;do{if(a.pending===a.pending_buf_size){if(a.gzhead.hcrc&&a.pending>i&&(t.adler=H(t.adler,a.pending_buf,a.pending-i,i)),xt(t),0!==a.pending)return a.last_flush=-1,tt;i=0}e=a.gzindex<a.gzhead.comment.length?255&a.gzhead.comment.charCodeAt(a.gzindex++):0,At(a,e)}while(0!==e);a.gzhead.hcrc&&a.pending>i&&(t.adler=H(t.adler,a.pending_buf,a.pending-i,i))}a.status=103}if(103===a.status){if(a.gzhead.hcrc){if(a.pending+2>a.pending_buf_size&&(xt(t),0!==a.pending))return a.last_flush=-1,tt;At(a,255&t.adler),At(a,t.adler>>8&255),t.adler=0}if(a.status=mt,xt(t),0!==a.pending)return a.last_flush=-1,tt}if(0!==t.avail_in||0!==a.lookahead||e!==q&&a.status!==bt){let i=0===a.level?St(a,e):a.strategy===ot?((t,e)=>{let a;for(;;){if(0===t.lookahead&&(Ut(t),0===t.lookahead)){if(e===q)return 1;break}if(t.match_length=0,a=X(t,0,t.window[t.strstart]),t.lookahead--,t.strstart++,a&&(zt(t,!1),0===t.strm.avail_out))return 1}return t.insert=0,e===V?(zt(t,!0),0===t.strm.avail_out?3:4):t.sym_next&&(zt(t,!1),0===t.strm.avail_out)?1:2})(a,e):a.strategy===lt?((t,e)=>{let a,i,n,s;const r=t.window;for(;;){if(t.lookahead<=ct){if(Ut(t),t.lookahead<=ct&&e===q)return 1;if(0===t.lookahead)break}if(t.match_length=0,t.lookahead>=3&&t.strstart>0&&(n=t.strstart-1,i=r[n],i===r[++n]&&i===r[++n]&&i===r[++n])){s=t.strstart+ct;do{}while(i===r[++n]&&i===r[++n]&&i===r[++n]&&i===r[++n]&&i===r[++n]&&i===r[++n]&&i===r[++n]&&i===r[++n]&&n<s);t.match_length=ct-(s-n),t.match_length>t.lookahead&&(t.match_length=t.lookahead)}if(t.match_length>=3?(a=X(t,1,t.match_length-3),t.lookahead-=t.match_length,t.strstart+=t.match_length,t.match_length=0):(a=X(t,0,t.window[t.strstart]),t.lookahead--,t.strstart++),a&&(zt(t,!1),0===t.strm.avail_out))return 1}return t.insert=0,e===V?(zt(t,!0),0===t.strm.avail_out?3:4):t.sym_next&&(zt(t,!1),0===t.strm.avail_out)?1:2})(a,e):It[a.level].func(a,e);if(3!==i&&4!==i||(a.status=bt),1===i||3===i)return 0===t.avail_out&&(a.last_flush=-1),tt;if(2===i&&(e===J?W(a):e!==$&&(Y(a,0,0,!1),e===Q&&(kt(a.head),0===a.lookahead&&(a.strstart=0,a.block_start=0,a.insert=0))),xt(t),0===t.avail_out))return a.last_flush=-1,tt}return e!==V?tt:a.wrap<=0?et:(2===a.wrap?(At(a,255&t.adler),At(a,t.adler>>8&255),At(a,t.adler>>16&255),At(a,t.adler>>24&255),At(a,255&t.total_in),At(a,t.total_in>>8&255),At(a,t.total_in>>16&255),At(a,t.total_in>>24&255)):(Et(a,t.adler>>>16),Et(a,65535&t.adler)),xt(t),a.wrap>0&&(a.wrap=-a.wrap),0!==a.pending?tt:et)},deflateEnd:t=>{if(Lt(t))return at;const e=t.state.status;return t.state=null,e===mt?gt(t,it):tt},deflateSetDictionary:(t,e)=>{let a=e.length;if(Lt(t))return at;const i=t.state,n=i.wrap;if(2===n||1===n&&i.status!==wt||i.lookahead)return at;if(1===n&&(t.adler=C(t.adler,e,a,0)),i.wrap=0,a>=i.w_size){0===n&&(kt(i.head),i.strstart=0,i.block_start=0,i.insert=0);let t=new Uint8Array(i.w_size);t.set(e.subarray(a-i.w_size,a),0),e=t,a=i.w_size}const s=t.avail_in,r=t.next_in,o=t.input;for(t.avail_in=a,t.next_in=0,t.input=e,Ut(i);i.lookahead>=3;){let t=i.strstart,e=i.lookahead-2;do{i.ins_h=yt(i,i.ins_h,i.window[t+3-1]),i.prev[t&i.w_mask]=i.head[i.ins_h],i.head[i.ins_h]=t,t++}while(--e);i.strstart=t,i.lookahead=2,Ut(i)}return i.strstart+=i.lookahead,i.block_start=i.strstart,i.insert=i.lookahead,i.lookahead=0,i.match_length=i.prev_length=2,i.match_available=0,t.next_in=r,t.input=o,t.avail_in=s,i.wrap=n,tt},deflateInfo:"pako deflate (from Nodeca project)"};const Ht=(t,e)=>Object.prototype.hasOwnProperty.call(t,e);var jt=function(t){const e=Array.prototype.slice.call(arguments,1);for(;e.length;){const a=e.shift();if(a){if("object"!=typeof a)throw new TypeError(a+"must be non-object");for(const e in a)Ht(a,e)&&(t[e]=a[e])}}return t},Kt=t=>{let e=0;for(let a=0,i=t.length;a<i;a++)e+=t[a].length;const a=new Uint8Array(e);for(let e=0,i=0,n=t.length;e<n;e++){let n=t[e];a.set(n,i),i+=n.length}return a};let Pt=!0;try{String.fromCharCode.apply(null,new Uint8Array(1))}catch(t){Pt=!1}const Yt=new Uint8Array(256);for(let t=0;t<256;t++)Yt[t]=t>=252?6:t>=248?5:t>=240?4:t>=224?3:t>=192?2:1;Yt[254]=Yt[254]=1;var Gt=t=>{if("function"==typeof TextEncoder&&TextEncoder.prototype.encode)return(new TextEncoder).encode(t);let e,a,i,n,s,r=t.length,o=0;for(n=0;n<r;n++)a=t.charCodeAt(n),55296==(64512&a)&&n+1<r&&(i=t.charCodeAt(n+1),56320==(64512&i)&&(a=65536+(a-55296<<10)+(i-56320),n++)),o+=a<128?1:a<2048?2:a<65536?3:4;for(e=new Uint8Array(o),s=0,n=0;s<o;n++)a=t.charCodeAt(n),55296==(64512&a)&&n+1<r&&(i=t.charCodeAt(n+1),56320==(64512&i)&&(a=65536+(a-55296<<10)+(i-56320),n++)),a<128?e[s++]=a:a<2048?(e[s++]=192|a>>>6,e[s++]=128|63&a):a<65536?(e[s++]=224|a>>>12,e[s++]=128|a>>>6&63,e[s++]=128|63&a):(e[s++]=240|a>>>18,e[s++]=128|a>>>12&63,e[s++]=128|a>>>6&63,e[s++]=128|63&a);return e},Xt=(t,e)=>{const a=e||t.length;if("function"==typeof TextDecoder&&TextDecoder.prototype.decode)return(new TextDecoder).decode(t.subarray(0,e));let i,n;const s=new Array(2*a);for(n=0,i=0;i<a;){let e=t[i++];if(e<128){s[n++]=e;continue}let r=Yt[e];if(r>4)s[n++]=65533,i+=r-1;else{for(e&=2===r?31:3===r?15:7;r>1&&i<a;)e=e<<6|63&t[i++],r--;r>1?s[n++]=65533:e<65536?s[n++]=e:(e-=65536,s[n++]=55296|e>>10&1023,s[n++]=56320|1023&e)}}return((t,e)=>{if(e<65534&&t.subarray&&Pt)return String.fromCharCode.apply(null,t.length===e?t:t.subarray(0,e));let a="";for(let i=0;i<e;i++)a+=String.fromCharCode(t[i]);return a})(s,n)},Wt=(t,e)=>{(e=e||t.length)>t.length&&(e=t.length);let a=e-1;for(;a>=0&&128==(192&t[a]);)a--;return a<0||0===a?e:a+Yt[t[a]]>e?a:e};var qt=function(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg="",this.state=null,this.data_type=2,this.adler=0};const Jt=Object.prototype.toString,{Z_NO_FLUSH:Qt,Z_SYNC_FLUSH:Vt,Z_FULL_FLUSH:$t,Z_FINISH:te,Z_OK:ee,Z_STREAM_END:ae,Z_DEFAULT_COMPRESSION:ie,Z_DEFAULT_STRATEGY:ne,Z_DEFLATED:se}=K;function re(t){this.options=jt({level:ie,method:se,chunkSize:16384,windowBits:15,memLevel:8,strategy:ne},t||{});let e=this.options;e.raw&&e.windowBits>0?e.windowBits=-e.windowBits:e.gzip&&e.windowBits>0&&e.windowBits<16&&(e.windowBits+=16),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new qt,this.strm.avail_out=0;let a=Mt.deflateInit2(this.strm,e.level,e.method,e.windowBits,e.memLevel,e.strategy);if(a!==ee)throw new Error(j[a]);if(e.header&&Mt.deflateSetHeader(this.strm,e.header),e.dictionary){let t;if(t="string"==typeof e.dictionary?Gt(e.dictionary):"[object ArrayBuffer]"===Jt.call(e.dictionary)?new Uint8Array(e.dictionary):e.dictionary,a=Mt.deflateSetDictionary(this.strm,t),a!==ee)throw new Error(j[a]);this._dict_set=!0}}function oe(t,e){const a=new re(e);if(a.push(t,!0),a.err)throw a.msg||j[a.err];return a.result}re.prototype.push=function(t,e){const a=this.strm,i=this.options.chunkSize;let n,s;if(this.ended)return!1;for(s=e===~~e?e:!0===e?te:Qt,"string"==typeof t?a.input=Gt(t):"[object ArrayBuffer]"===Jt.call(t)?a.input=new Uint8Array(t):a.input=t,a.next_in=0,a.avail_in=a.input.length;;)if(0===a.avail_out&&(a.output=new Uint8Array(i),a.next_out=0,a.avail_out=i),(s===Vt||s===$t)&&a.avail_out<=6)this.onData(a.output.subarray(0,a.next_out)),a.avail_out=0;else{if(n=Mt.deflate(a,s),n===ae)return a.next_out>0&&this.onData(a.output.subarray(0,a.next_out)),n=Mt.deflateEnd(this.strm),this.onEnd(n),this.ended=!0,n===ee;if(0!==a.avail_out){if(s>0&&a.next_out>0)this.onData(a.output.subarray(0,a.next_out)),a.avail_out=0;else if(0===a.avail_in)break}else this.onData(a.output)}return!0},re.prototype.onData=function(t){this.chunks.push(t)},re.prototype.onEnd=function(t){t===ee&&(this.result=Kt(this.chunks)),this.chunks=[],this.err=t,this.msg=this.strm.msg};var le={Deflate:re,deflate:oe,deflateRaw:function(t,e){return(e=e||{}).raw=!0,oe(t,e)},gzip:function(t,e){return(e=e||{}).gzip=!0,oe(t,e)},constants:K};const he=16209;var de=function(t,e){let a,i,n,s,r,o,l,h,d,_,f,c,u,w,m,b,g,p,k,v,y,x,z,A;const E=t.state;a=t.next_in,z=t.input,i=a+(t.avail_in-5),n=t.next_out,A=t.output,s=n-(e-t.avail_out),r=n+(t.avail_out-257),o=E.dmax,l=E.wsize,h=E.whave,d=E.wnext,_=E.window,f=E.hold,c=E.bits,u=E.lencode,w=E.distcode,m=(1<<E.lenbits)-1,b=(1<<E.distbits)-1;t:do{c<15&&(f+=z[a++]<<c,c+=8,f+=z[a++]<<c,c+=8),g=u[f&m];e:for(;;){if(p=g>>>24,f>>>=p,c-=p,p=g>>>16&255,0===p)A[n++]=65535&g;else{if(!(16&p)){if(0==(64&p)){g=u[(65535&g)+(f&(1<<p)-1)];continue e}if(32&p){E.mode=16191;break t}t.msg="invalid literal/length code",E.mode=he;break t}k=65535&g,p&=15,p&&(c<p&&(f+=z[a++]<<c,c+=8),k+=f&(1<<p)-1,f>>>=p,c-=p),c<15&&(f+=z[a++]<<c,c+=8,f+=z[a++]<<c,c+=8),g=w[f&b];a:for(;;){if(p=g>>>24,f>>>=p,c-=p,p=g>>>16&255,!(16&p)){if(0==(64&p)){g=w[(65535&g)+(f&(1<<p)-1)];continue a}t.msg="invalid distance code",E.mode=he;break t}if(v=65535&g,p&=15,c<p&&(f+=z[a++]<<c,c+=8,c<p&&(f+=z[a++]<<c,c+=8)),v+=f&(1<<p)-1,v>o){t.msg="invalid distance too far back",E.mode=he;break t}if(f>>>=p,c-=p,p=n-s,v>p){if(p=v-p,p>h&&E.sane){t.msg="invalid distance too far back",E.mode=he;break t}if(y=0,x=_,0===d){if(y+=l-p,p<k){k-=p;do{A[n++]=_[y++]}while(--p);y=n-v,x=A}}else if(d<p){if(y+=l+d-p,p-=d,p<k){k-=p;do{A[n++]=_[y++]}while(--p);if(y=0,d<k){p=d,k-=p;do{A[n++]=_[y++]}while(--p);y=n-v,x=A}}}else if(y+=d-p,p<k){k-=p;do{A[n++]=_[y++]}while(--p);y=n-v,x=A}for(;k>2;)A[n++]=x[y++],A[n++]=x[y++],A[n++]=x[y++],k-=3;k&&(A[n++]=x[y++],k>1&&(A[n++]=x[y++]))}else{y=n-v;do{A[n++]=A[y++],A[n++]=A[y++],A[n++]=A[y++],k-=3}while(k>2);k&&(A[n++]=A[y++],k>1&&(A[n++]=A[y++]))}break}}break}}while(a<i&&n<r);k=c>>3,a-=k,c-=k<<3,f&=(1<<c)-1,t.next_in=a,t.next_out=n,t.avail_in=a<i?i-a+5:5-(a-i),t.avail_out=n<r?r-n+257:257-(n-r),E.hold=f,E.bits=c};const _e=15,fe=new Uint16Array([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0]),ce=new Uint8Array([16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,72,78]),ue=new Uint16Array([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0]),we=new Uint8Array([16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64]);var me=(t,e,a,i,n,s,r,o)=>{const l=o.bits;let h,d,_,f,c,u,w=0,m=0,b=0,g=0,p=0,k=0,v=0,y=0,x=0,z=0,A=null;const E=new Uint16Array(16),R=new Uint16Array(16);let Z,U,S,D=null;for(w=0;w<=_e;w++)E[w]=0;for(m=0;m<i;m++)E[e[a+m]]++;for(p=l,g=_e;g>=1&&0===E[g];g--);if(p>g&&(p=g),0===g)return n[s++]=20971520,n[s++]=20971520,o.bits=1,0;for(b=1;b<g&&0===E[b];b++);for(p<b&&(p=b),y=1,w=1;w<=_e;w++)if(y<<=1,y-=E[w],y<0)return-1;if(y>0&&(0===t||1!==g))return-1;for(R[1]=0,w=1;w<_e;w++)R[w+1]=R[w]+E[w];for(m=0;m<i;m++)0!==e[a+m]&&(r[R[e[a+m]]++]=m);if(0===t?(A=D=r,u=20):1===t?(A=fe,D=ce,u=257):(A=ue,D=we,u=0),z=0,m=0,w=b,c=s,k=p,v=0,_=-1,x=1<<p,f=x-1,1===t&&x>852||2===t&&x>592)return 1;for(;;){Z=w-v,r[m]+1<u?(U=0,S=r[m]):r[m]>=u?(U=D[r[m]-u],S=A[r[m]-u]):(U=96,S=0),h=1<<w-v,d=1<<k,b=d;do{d-=h,n[c+(z>>v)+d]=Z<<24|U<<16|S|0}while(0!==d);for(h=1<<w-1;z&h;)h>>=1;if(0!==h?(z&=h-1,z+=h):z=0,m++,0==--E[w]){if(w===g)break;w=e[a+r[m]]}if(w>p&&(z&f)!==_){for(0===v&&(v=p),c+=b,k=w-v,y=1<<k;k+v<g&&(y-=E[k+v],!(y<=0));)k++,y<<=1;if(x+=1<<k,1===t&&x>852||2===t&&x>592)return 1;_=z&f,n[_]=p<<24|k<<16|c-s|0}}return 0!==z&&(n[c+z]=w-v<<24|64<<16|0),o.bits=p,0};const{Z_FINISH:be,Z_BLOCK:ge,Z_TREES:pe,Z_OK:ke,Z_STREAM_END:ve,Z_NEED_DICT:ye,Z_STREAM_ERROR:xe,Z_DATA_ERROR:ze,Z_MEM_ERROR:Ae,Z_BUF_ERROR:Ee,Z_DEFLATED:Re}=K,Ze=16180,Ue=16190,Se=16191,De=16192,Te=16194,Oe=16199,Ie=16200,Fe=16206,Le=16209,Ne=t=>(t>>>24&255)+(t>>>8&65280)+((65280&t)<<8)+((255&t)<<24);function Be(){this.strm=null,this.mode=0,this.last=!1,this.wrap=0,this.havedict=!1,this.flags=0,this.dmax=0,this.check=0,this.total=0,this.head=null,this.wbits=0,this.wsize=0,this.whave=0,this.wnext=0,this.window=null,this.hold=0,this.bits=0,this.length=0,this.offset=0,this.extra=0,this.lencode=null,this.distcode=null,this.lenbits=0,this.distbits=0,this.ncode=0,this.nlen=0,this.ndist=0,this.have=0,this.next=null,this.lens=new Uint16Array(320),this.work=new Uint16Array(288),this.lendyn=null,this.distdyn=null,this.sane=0,this.back=0,this.was=0}const Ce=t=>{if(!t)return 1;const e=t.state;return!e||e.strm!==t||e.mode<Ze||e.mode>16211?1:0},Me=t=>{if(Ce(t))return xe;const e=t.state;return t.total_in=t.total_out=e.total=0,t.msg="",e.wrap&&(t.adler=1&e.wrap),e.mode=Ze,e.last=0,e.havedict=0,e.flags=-1,e.dmax=32768,e.head=null,e.hold=0,e.bits=0,e.lencode=e.lendyn=new Int32Array(852),e.distcode=e.distdyn=new Int32Array(592),e.sane=1,e.back=-1,ke},He=t=>{if(Ce(t))return xe;const e=t.state;return e.wsize=0,e.whave=0,e.wnext=0,Me(t)},je=(t,e)=>{let a;if(Ce(t))return xe;const i=t.state;return e<0?(a=0,e=-e):(a=5+(e>>4),e<48&&(e&=15)),e&&(e<8||e>15)?xe:(null!==i.window&&i.wbits!==e&&(i.window=null),i.wrap=a,i.wbits=e,He(t))},Ke=(t,e)=>{if(!t)return xe;const a=new Be;t.state=a,a.strm=t,a.window=null,a.mode=Ze;const i=je(t,e);return i!==ke&&(t.state=null),i};let Pe,Ye,Ge=!0;const Xe=t=>{if(Ge){Pe=new Int32Array(512),Ye=new Int32Array(32);let e=0;for(;e<144;)t.lens[e++]=8;for(;e<256;)t.lens[e++]=9;for(;e<280;)t.lens[e++]=7;for(;e<288;)t.lens[e++]=8;for(me(1,t.lens,0,288,Pe,0,t.work,{bits:9}),e=0;e<32;)t.lens[e++]=5;me(2,t.lens,0,32,Ye,0,t.work,{bits:5}),Ge=!1}t.lencode=Pe,t.lenbits=9,t.distcode=Ye,t.distbits=5},We=(t,e,a,i)=>{let n;const s=t.state;return null===s.window&&(s.wsize=1<<s.wbits,s.wnext=0,s.whave=0,s.window=new Uint8Array(s.wsize)),i>=s.wsize?(s.window.set(e.subarray(a-s.wsize,a),0),s.wnext=0,s.whave=s.wsize):(n=s.wsize-s.wnext,n>i&&(n=i),s.window.set(e.subarray(a-i,a-i+n),s.wnext),(i-=n)?(s.window.set(e.subarray(a-i,a),0),s.wnext=i,s.whave=s.wsize):(s.wnext+=n,s.wnext===s.wsize&&(s.wnext=0),s.whave<s.wsize&&(s.whave+=n))),0};var qe={inflateReset:He,inflateReset2:je,inflateResetKeep:Me,inflateInit:t=>Ke(t,15),inflateInit2:Ke,inflate:(t,e)=>{let a,i,n,s,r,o,l,h,d,_,f,c,u,w,m,b,g,p,k,v,y,x,z=0;const A=new Uint8Array(4);let E,R;const Z=new Uint8Array([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]);if(Ce(t)||!t.output||!t.input&&0!==t.avail_in)return xe;a=t.state,a.mode===Se&&(a.mode=De),r=t.next_out,n=t.output,l=t.avail_out,s=t.next_in,i=t.input,o=t.avail_in,h=a.hold,d=a.bits,_=o,f=l,x=ke;t:for(;;)switch(a.mode){case Ze:if(0===a.wrap){a.mode=De;break}for(;d<16;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}if(2&a.wrap&&35615===h){0===a.wbits&&(a.wbits=15),a.check=0,A[0]=255&h,A[1]=h>>>8&255,a.check=H(a.check,A,2,0),h=0,d=0,a.mode=16181;break}if(a.head&&(a.head.done=!1),!(1&a.wrap)||(((255&h)<<8)+(h>>8))%31){t.msg="incorrect header check",a.mode=Le;break}if((15&h)!==Re){t.msg="unknown compression method",a.mode=Le;break}if(h>>>=4,d-=4,y=8+(15&h),0===a.wbits&&(a.wbits=y),y>15||y>a.wbits){t.msg="invalid window size",a.mode=Le;break}a.dmax=1<<a.wbits,a.flags=0,t.adler=a.check=1,a.mode=512&h?16189:Se,h=0,d=0;break;case 16181:for(;d<16;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}if(a.flags=h,(255&a.flags)!==Re){t.msg="unknown compression method",a.mode=Le;break}if(57344&a.flags){t.msg="unknown header flags set",a.mode=Le;break}a.head&&(a.head.text=h>>8&1),512&a.flags&&4&a.wrap&&(A[0]=255&h,A[1]=h>>>8&255,a.check=H(a.check,A,2,0)),h=0,d=0,a.mode=16182;case 16182:for(;d<32;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}a.head&&(a.head.time=h),512&a.flags&&4&a.wrap&&(A[0]=255&h,A[1]=h>>>8&255,A[2]=h>>>16&255,A[3]=h>>>24&255,a.check=H(a.check,A,4,0)),h=0,d=0,a.mode=16183;case 16183:for(;d<16;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}a.head&&(a.head.xflags=255&h,a.head.os=h>>8),512&a.flags&&4&a.wrap&&(A[0]=255&h,A[1]=h>>>8&255,a.check=H(a.check,A,2,0)),h=0,d=0,a.mode=16184;case 16184:if(1024&a.flags){for(;d<16;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}a.length=h,a.head&&(a.head.extra_len=h),512&a.flags&&4&a.wrap&&(A[0]=255&h,A[1]=h>>>8&255,a.check=H(a.check,A,2,0)),h=0,d=0}else a.head&&(a.head.extra=null);a.mode=16185;case 16185:if(1024&a.flags&&(c=a.length,c>o&&(c=o),c&&(a.head&&(y=a.head.extra_len-a.length,a.head.extra||(a.head.extra=new Uint8Array(a.head.extra_len)),a.head.extra.set(i.subarray(s,s+c),y)),512&a.flags&&4&a.wrap&&(a.check=H(a.check,i,c,s)),o-=c,s+=c,a.length-=c),a.length))break t;a.length=0,a.mode=16186;case 16186:if(2048&a.flags){if(0===o)break t;c=0;do{y=i[s+c++],a.head&&y&&a.length<65536&&(a.head.name+=String.fromCharCode(y))}while(y&&c<o);if(512&a.flags&&4&a.wrap&&(a.check=H(a.check,i,c,s)),o-=c,s+=c,y)break t}else a.head&&(a.head.name=null);a.length=0,a.mode=16187;case 16187:if(4096&a.flags){if(0===o)break t;c=0;do{y=i[s+c++],a.head&&y&&a.length<65536&&(a.head.comment+=String.fromCharCode(y))}while(y&&c<o);if(512&a.flags&&4&a.wrap&&(a.check=H(a.check,i,c,s)),o-=c,s+=c,y)break t}else a.head&&(a.head.comment=null);a.mode=16188;case 16188:if(512&a.flags){for(;d<16;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}if(4&a.wrap&&h!==(65535&a.check)){t.msg="header crc mismatch",a.mode=Le;break}h=0,d=0}a.head&&(a.head.hcrc=a.flags>>9&1,a.head.done=!0),t.adler=a.check=0,a.mode=Se;break;case 16189:for(;d<32;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}t.adler=a.check=Ne(h),h=0,d=0,a.mode=Ue;case Ue:if(0===a.havedict)return t.next_out=r,t.avail_out=l,t.next_in=s,t.avail_in=o,a.hold=h,a.bits=d,ye;t.adler=a.check=1,a.mode=Se;case Se:if(e===ge||e===pe)break t;case De:if(a.last){h>>>=7&d,d-=7&d,a.mode=Fe;break}for(;d<3;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}switch(a.last=1&h,h>>>=1,d-=1,3&h){case 0:a.mode=16193;break;case 1:if(Xe(a),a.mode=Oe,e===pe){h>>>=2,d-=2;break t}break;case 2:a.mode=16196;break;case 3:t.msg="invalid block type",a.mode=Le}h>>>=2,d-=2;break;case 16193:for(h>>>=7&d,d-=7&d;d<32;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}if((65535&h)!=(h>>>16^65535)){t.msg="invalid stored block lengths",a.mode=Le;break}if(a.length=65535&h,h=0,d=0,a.mode=Te,e===pe)break t;case Te:a.mode=16195;case 16195:if(c=a.length,c){if(c>o&&(c=o),c>l&&(c=l),0===c)break t;n.set(i.subarray(s,s+c),r),o-=c,s+=c,l-=c,r+=c,a.length-=c;break}a.mode=Se;break;case 16196:for(;d<14;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}if(a.nlen=257+(31&h),h>>>=5,d-=5,a.ndist=1+(31&h),h>>>=5,d-=5,a.ncode=4+(15&h),h>>>=4,d-=4,a.nlen>286||a.ndist>30){t.msg="too many length or distance symbols",a.mode=Le;break}a.have=0,a.mode=16197;case 16197:for(;a.have<a.ncode;){for(;d<3;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}a.lens[Z[a.have++]]=7&h,h>>>=3,d-=3}for(;a.have<19;)a.lens[Z[a.have++]]=0;if(a.lencode=a.lendyn,a.lenbits=7,E={bits:a.lenbits},x=me(0,a.lens,0,19,a.lencode,0,a.work,E),a.lenbits=E.bits,x){t.msg="invalid code lengths set",a.mode=Le;break}a.have=0,a.mode=16198;case 16198:for(;a.have<a.nlen+a.ndist;){for(;z=a.lencode[h&(1<<a.lenbits)-1],m=z>>>24,b=z>>>16&255,g=65535&z,!(m<=d);){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}if(g<16)h>>>=m,d-=m,a.lens[a.have++]=g;else{if(16===g){for(R=m+2;d<R;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}if(h>>>=m,d-=m,0===a.have){t.msg="invalid bit length repeat",a.mode=Le;break}y=a.lens[a.have-1],c=3+(3&h),h>>>=2,d-=2}else if(17===g){for(R=m+3;d<R;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}h>>>=m,d-=m,y=0,c=3+(7&h),h>>>=3,d-=3}else{for(R=m+7;d<R;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}h>>>=m,d-=m,y=0,c=11+(127&h),h>>>=7,d-=7}if(a.have+c>a.nlen+a.ndist){t.msg="invalid bit length repeat",a.mode=Le;break}for(;c--;)a.lens[a.have++]=y}}if(a.mode===Le)break;if(0===a.lens[256]){t.msg="invalid code -- missing end-of-block",a.mode=Le;break}if(a.lenbits=9,E={bits:a.lenbits},x=me(1,a.lens,0,a.nlen,a.lencode,0,a.work,E),a.lenbits=E.bits,x){t.msg="invalid literal/lengths set",a.mode=Le;break}if(a.distbits=6,a.distcode=a.distdyn,E={bits:a.distbits},x=me(2,a.lens,a.nlen,a.ndist,a.distcode,0,a.work,E),a.distbits=E.bits,x){t.msg="invalid distances set",a.mode=Le;break}if(a.mode=Oe,e===pe)break t;case Oe:a.mode=Ie;case Ie:if(o>=6&&l>=258){t.next_out=r,t.avail_out=l,t.next_in=s,t.avail_in=o,a.hold=h,a.bits=d,de(t,f),r=t.next_out,n=t.output,l=t.avail_out,s=t.next_in,i=t.input,o=t.avail_in,h=a.hold,d=a.bits,a.mode===Se&&(a.back=-1);break}for(a.back=0;z=a.lencode[h&(1<<a.lenbits)-1],m=z>>>24,b=z>>>16&255,g=65535&z,!(m<=d);){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}if(b&&0==(240&b)){for(p=m,k=b,v=g;z=a.lencode[v+((h&(1<<p+k)-1)>>p)],m=z>>>24,b=z>>>16&255,g=65535&z,!(p+m<=d);){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}h>>>=p,d-=p,a.back+=p}if(h>>>=m,d-=m,a.back+=m,a.length=g,0===b){a.mode=16205;break}if(32&b){a.back=-1,a.mode=Se;break}if(64&b){t.msg="invalid literal/length code",a.mode=Le;break}a.extra=15&b,a.mode=16201;case 16201:if(a.extra){for(R=a.extra;d<R;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}a.length+=h&(1<<a.extra)-1,h>>>=a.extra,d-=a.extra,a.back+=a.extra}a.was=a.length,a.mode=16202;case 16202:for(;z=a.distcode[h&(1<<a.distbits)-1],m=z>>>24,b=z>>>16&255,g=65535&z,!(m<=d);){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}if(0==(240&b)){for(p=m,k=b,v=g;z=a.distcode[v+((h&(1<<p+k)-1)>>p)],m=z>>>24,b=z>>>16&255,g=65535&z,!(p+m<=d);){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}h>>>=p,d-=p,a.back+=p}if(h>>>=m,d-=m,a.back+=m,64&b){t.msg="invalid distance code",a.mode=Le;break}a.offset=g,a.extra=15&b,a.mode=16203;case 16203:if(a.extra){for(R=a.extra;d<R;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}a.offset+=h&(1<<a.extra)-1,h>>>=a.extra,d-=a.extra,a.back+=a.extra}if(a.offset>a.dmax){t.msg="invalid distance too far back",a.mode=Le;break}a.mode=16204;case 16204:if(0===l)break t;if(c=f-l,a.offset>c){if(c=a.offset-c,c>a.whave&&a.sane){t.msg="invalid distance too far back",a.mode=Le;break}c>a.wnext?(c-=a.wnext,u=a.wsize-c):u=a.wnext-c,c>a.length&&(c=a.length),w=a.window}else w=n,u=r-a.offset,c=a.length;c>l&&(c=l),l-=c,a.length-=c;do{n[r++]=w[u++]}while(--c);0===a.length&&(a.mode=Ie);break;case 16205:if(0===l)break t;n[r++]=a.length,l--,a.mode=Ie;break;case Fe:if(a.wrap){for(;d<32;){if(0===o)break t;o--,h|=i[s++]<<d,d+=8}if(f-=l,t.total_out+=f,a.total+=f,4&a.wrap&&f&&(t.adler=a.check=a.flags?H(a.check,n,f,r-f):C(a.check,n,f,r-f)),f=l,4&a.wrap&&(a.flags?h:Ne(h))!==a.check){t.msg="incorrect data check",a.mode=Le;break}h=0,d=0}a.mode=16207;case 16207:if(a.wrap&&a.flags){for(;d<32;){if(0===o)break t;o--,h+=i[s++]<<d,d+=8}if(4&a.wrap&&h!==(4294967295&a.total)){t.msg="incorrect length check",a.mode=Le;break}h=0,d=0}a.mode=16208;case 16208:x=ve;break t;case Le:x=ze;break t;case 16210:return Ae;default:return xe}return t.next_out=r,t.avail_out=l,t.next_in=s,t.avail_in=o,a.hold=h,a.bits=d,(a.wsize||f!==t.avail_out&&a.mode<Le&&(a.mode<Fe||e!==be))&&We(t,t.output,t.next_out,f-t.avail_out),_-=t.avail_in,f-=t.avail_out,t.total_in+=_,t.total_out+=f,a.total+=f,4&a.wrap&&f&&(t.adler=a.check=a.flags?H(a.check,n,f,t.next_out-f):C(a.check,n,f,t.next_out-f)),t.data_type=a.bits+(a.last?64:0)+(a.mode===Se?128:0)+(a.mode===Oe||a.mode===Te?256:0),(0===_&&0===f||e===be)&&x===ke&&(x=Ee),x},inflateEnd:t=>{if(Ce(t))return xe;let e=t.state;return e.window&&(e.window=null),t.state=null,ke},inflateGetHeader:(t,e)=>{if(Ce(t))return xe;const a=t.state;return 0==(2&a.wrap)?xe:(a.head=e,e.done=!1,ke)},inflateSetDictionary:(t,e)=>{const a=e.length;let i,n,s;return Ce(t)?xe:(i=t.state,0!==i.wrap&&i.mode!==Ue?xe:i.mode===Ue&&(n=1,n=C(n,e,a,0),n!==i.check)?ze:(s=We(t,e,a,a),s?(i.mode=16210,Ae):(i.havedict=1,ke)))},inflateInfo:"pako inflate (from Nodeca project)"};var Je=function(){this.text=0,this.time=0,this.xflags=0,this.os=0,this.extra=null,this.extra_len=0,this.name="",this.comment="",this.hcrc=0,this.done=!1};const Qe=Object.prototype.toString,{Z_NO_FLUSH:Ve,Z_FINISH:$e,Z_OK:ta,Z_STREAM_END:ea,Z_NEED_DICT:aa,Z_STREAM_ERROR:ia,Z_DATA_ERROR:na,Z_MEM_ERROR:sa}=K;function ra(t){this.options=jt({chunkSize:65536,windowBits:15,to:""},t||{});const e=this.options;e.raw&&e.windowBits>=0&&e.windowBits<16&&(e.windowBits=-e.windowBits,0===e.windowBits&&(e.windowBits=-15)),!(e.windowBits>=0&&e.windowBits<16)||t&&t.windowBits||(e.windowBits+=32),e.windowBits>15&&e.windowBits<48&&0==(15&e.windowBits)&&(e.windowBits|=15),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new qt,this.strm.avail_out=0;let a=qe.inflateInit2(this.strm,e.windowBits);if(a!==ta)throw new Error(j[a]);if(this.header=new Je,qe.inflateGetHeader(this.strm,this.header),e.dictionary&&("string"==typeof e.dictionary?e.dictionary=Gt(e.dictionary):"[object ArrayBuffer]"===Qe.call(e.dictionary)&&(e.dictionary=new Uint8Array(e.dictionary)),e.raw&&(a=qe.inflateSetDictionary(this.strm,e.dictionary),a!==ta)))throw new Error(j[a])}function oa(t,e){const a=new ra(e);if(a.push(t),a.err)throw a.msg||j[a.err];return a.result}ra.prototype.push=function(t,e){const a=this.strm,i=this.options.chunkSize,n=this.options.dictionary;let s,r,o;if(this.ended)return!1;for(r=e===~~e?e:!0===e?$e:Ve,"[object ArrayBuffer]"===Qe.call(t)?a.input=new Uint8Array(t):a.input=t,a.next_in=0,a.avail_in=a.input.length;;){for(0===a.avail_out&&(a.output=new Uint8Array(i),a.next_out=0,a.avail_out=i),s=qe.inflate(a,r),s===aa&&n&&(s=qe.inflateSetDictionary(a,n),s===ta?s=qe.inflate(a,r):s===na&&(s=aa));a.avail_in>0&&s===ea&&a.state.wrap>0&&0!==t[a.next_in];)qe.inflateReset(a),s=qe.inflate(a,r);switch(s){case ia:case na:case aa:case sa:return this.onEnd(s),this.ended=!0,!1}if(o=a.avail_out,a.next_out&&(0===a.avail_out||s===ea))if("string"===this.options.to){let t=Wt(a.output,a.next_out),e=a.next_out-t,n=Xt(a.output,t);a.next_out=e,a.avail_out=i-e,e&&a.output.set(a.output.subarray(t,t+e),0),this.onData(n)}else this.onData(a.output.length===a.next_out?a.output:a.output.subarray(0,a.next_out));if(s!==ta||0!==o){if(s===ea)return s=qe.inflateEnd(this.strm),this.onEnd(s),this.ended=!0,!0;if(0===a.avail_in)break}}return!0},ra.prototype.onData=function(t){this.chunks.push(t)},ra.prototype.onEnd=function(t){t===ta&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=Kt(this.chunks)),this.chunks=[],this.err=t,this.msg=this.strm.msg};var la={Inflate:ra,inflate:oa,inflateRaw:function(t,e){return(e=e||{}).raw=!0,oa(t,e)},ungzip:oa,constants:K};const{Deflate:ha,deflate:da,deflateRaw:_a,gzip:fa}=le,{Inflate:ca,inflate:ua,inflateRaw:wa,ungzip:ma}=la;var ba=ha,ga=da,pa=_a,ka=fa,va=ca,ya=ua,xa=wa,za=ma,Aa=K,Ea={Deflate:ba,deflate:ga,deflateRaw:pa,gzip:ka,Inflate:va,inflate:ya,inflateRaw:xa,ungzip:za,constants:Aa};t.Deflate=ba,t.Inflate=va,t.constants=Aa,t.default=Ea,t.deflate=ga,t.deflateRaw=pa,t.gzip=ka,t.inflate=ya,t.inflateRaw=xa,t.ungzip=za,Object.defineProperty(t,"__esModule",{value:!0})}));
+
+const KP = {"book": "2026年版 通信与广电工程管理与实务", "chapters": [{"chapter": 1, "title": "通信与广电工程专业技术"}, {"chapter": 2, "title": "通信与广电工程施工技术"}, {"chapter": 3, "title": "相关法规"}, {"chapter": 4, "title": "相关标准"}, {"chapter": 5, "title": "通信与广电工程企业资质与施工组织"}, {"chapter": 6, "title": "工程招标投标与合同管理"}, {"chapter": 7, "title": "施工进度管理"}, {"chapter": 8, "title": "施工质量管理"}, {"chapter": 9, "title": "施工成本管理"}, {"chapter": 10, "title": "施工安全管理"}, {"chapter": 11, "title": "绿色建造及施工现场环境管理"}], "sections": [{"section": "1.1", "chapter": 1, "title": "通信网", "page": 1}, {"section": "1.2", "chapter": 1, "title": "光纤传输系统", "page": 20}, {"section": "1.3", "chapter": 1, "title": "微波和卫星传输系统", "page": 34}, {"section": "1.4", "chapter": 1, "title": "蜂窝移动通信系统", "page": 43}, {"section": "1.5", "chapter": 1, "title": "通信电源系统", "page": 57}, {"section": "1.6", "chapter": 1, "title": "通信光（电）缆特点及应用", "page": 66}, {"section": "1.7", "chapter": 1, "title": "广播电视系统", "page": 83}, {"section": "1.8", "chapter": 1, "title": "广播电视中心关键技术", "page": 90}, {"section": "1.9", "chapter": 1, "title": "广播电视传输和监测系统", "page": 103}, {"section": "2.1", "chapter": 2, "title": "机房设备及天馈线安装", "page": 115}, {"section": "2.2", "chapter": 2, "title": "传输系统及核心网的测试", "page": 127}, {"section": "2.3", "chapter": 2, "title": "蜂窝移动通信系统的测试和优化", "page": 142}, {"section": "2.4", "chapter": 2, "title": "通信电源工程施工技术", "page": 148}, {"section": "2.5", "chapter": 2, "title": "通信线路工程施工技术", "page": 156}, {"section": "2.6", "chapter": 2, "title": "通信管道工程施工技术", "page": 174}, {"section": "2.7", "chapter": 2, "title": "广播电视中心工程施工技术", "page": 182}, {"section": "2.8", "chapter": 2, "title": "广播电视传输工程施工技术", "page": 197}, {"section": "3.1", "chapter": 3, "title": "通信建设工程安全管理的有关规定", "page": 214}, {"section": "3.2", "chapter": 3, "title": "通信工程质量管理的有关规定", "page": 235}, {"section": "3.3", "chapter": 3, "title": "通信工程竣工验收的有关规定", "page": 242}, {"section": "3.4", "chapter": 3, "title": "广播电视工程建设管理规定", "page": 247}, {"section": "4.1", "chapter": 4, "title": "通信工程建设标准", "page": 249}, {"section": "4.2", "chapter": 4, "title": "广播电视工程建设标准", "page": 272}, {"section": "5.1", "chapter": 5, "title": "通信与广电工程企业资质", "page": 288}, {"section": "5.2", "chapter": 5, "title": "施工项目管理机构", "page": 292}, {"section": "5.3", "chapter": 5, "title": "施工组织设计", "page": 300}, {"section": "6.1", "chapter": 6, "title": "工程招标投标", "page": 307}, {"section": "6.2", "chapter": 6, "title": "工程合同管理", "page": 320}, {"section": "7.1", "chapter": 7, "title": "施工进度计划", "page": 335}, {"section": "7.2", "chapter": 7, "title": "施工进度控制", "page": 349}, {"section": "8.1", "chapter": 8, "title": "工程质量影响因素及统计分析", "page": 358}, {"section": "8.2", "chapter": 8, "title": "施工质量控制", "page": 363}, {"section": "9.1", "chapter": 9, "title": "施工成本计划", "page": 393}, {"section": "9.2", "chapter": 9, "title": "施工成本核算与分析", "page": 402}, {"section": "10.1", "chapter": 10, "title": "施工安全管理主要工作", "page": 412}, {"section": "10.2", "chapter": 10, "title": "施工安全管理措施", "page": 422}, {"section": "11.1", "chapter": 11, "title": "绿色建造管理", "page": 430}, {"section": "11.2", "chapter": 11, "title": "施工现场环境管理", "page": 437}]};
+let BANK = {questions: []};
+const LS_PROG = "yjt-tongxin-prog-v1";
+const LS_BANK = "yjt-tongxin-bank-v1";
+const TYPE_NAME = {single:"单选", multi:"多选", case:"案例"};
+const MASTERY = ["unknown","cannot_start","can_recognize","can_explain","can_solve_slowly","exam_ready"];
+const MASTERY_NAME = {unknown:"未测",cannot_start:"无从下手",can_recognize:"只能认出",can_explain:"能说不能写",can_solve_slowly:"能做但超时",exam_ready:"限时可得分"};
+
+const today = () => new Date().toISOString().slice(0,10);
+
+let state = {view:"home", chapter:"all", type:"all", mode:"order", cur:null, picked:new Set(), answered:false};
+
+function loadProgress(){
+  try { return JSON.parse(localStorage.getItem(LS_PROG) || "{}"); } catch(e){ return {}; }
+}
+function saveProgress(p){
+  try{ localStorage.setItem(LS_PROG, JSON.stringify(p)); }catch(e){}
+}
+let PROG = loadProgress();
+
+/* 记录“上次刷到哪一题”：localStorage 之余再存一份 Cookie，
+   手机（尤其 iOS 添加到主屏后）清掉本地存储时还能靠它回到原位。 */
+const LS_POS = "yjt-tongxin-pos-v1";
+function ckRead(k){
+  try{
+    const m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }catch(e){ return ""; }
+}
+function ckWrite(k, v){
+  try{
+    document.cookie = k + "=" + encodeURIComponent(v) + "; path=/; max-age=" + (v ? 180*86400 : 0) + "; SameSite=Lax";
+  }catch(e){}
+}
+function readPos(){
+  try{
+    const s = localStorage.getItem(LS_POS) || ckRead("yjtpos");
+    const p = JSON.parse(s || "null");
+    if (!p || !p.qid) return null;
+    return p;
+  }catch(e){ return null; }
+}
+function savePos(q){
+  if (!q || !q.qid) return;
+  try{
+    const p = {qid:q.qid, chapter:state.chapter, type:state.type, mode:state.mode, at:Date.now()};
+    const s = JSON.stringify(p);
+    localStorage.setItem(LS_POS, s);
+    ckWrite("yjtpos", s);
+  }catch(e){}
+}
+function clearPos(){
+  try{ localStorage.removeItem(LS_POS); }catch(e){}
+  ckWrite("yjtpos", "");
+}
+function restorePos(){
+  const p = readPos();
+  if (!p) return false;
+  const q = questions.find(x => x.qid === p.qid);
+  if (!q) return false;
+  if (p.chapter) state.chapter = String(p.chapter);
+  if (p.type) state.type = p.type;
+  if (p.mode) state.mode = p.mode;
+  switchView("quiz");
+  renderSide();
+  startQuestion(q);
+  var h = $("qHint");
+  if (h) h.textContent = "已回到上次刷到的题：" + q.qid;
+  return true;
+}
+
+let BANK_DATA = {questions:[]};
+let questions = BANK_DATA.questions;
+
+const $ = id => document.getElementById(id);
+/* ===== 题目图片：figures/ 下均为密文，需授权密钥按需解密成 blob ===== */
+const FIG_PH = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const FIG_URL = new Map();
+const FIG_TASK = new Map();
+const FIG_CSS = "display:block;max-width:100%;margin-top:10px;border:1px solid #cfd6e0;border-radius:6px;background:#fff";
+function figMime(n){ var e = String(n || "").split(".").pop().toLowerCase(); return e === "svg" ? "image/svg+xml" : e === "png" ? "image/png" : (e === "jpg" || e === "jpeg") ? "image/jpeg" : "application/octet-stream"; }
+function figDecrypt(n){
+  var t = FIG_TASK.get(n);
+  if (t) return t;
+  var key = (typeof window !== "undefined") ? window.__QZ_BANK_KEY : null;
+  if (!key) return Promise.reject(new Error("NO_KEY"));
+  t = fetch("figures/" + n, {cache:"force-cache"}).then(function(r){
+    if (!r.ok) throw new Error("FIG_MISSING:" + n);
+    return r.arrayBuffer();
+  }).then(function(buf){
+    var b64 = QZ.decryptBytes(new Uint8Array(buf), key);
+    var bin = atob(b64), u8 = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    var url = URL.createObjectURL(new Blob([u8], {type: figMime(n)}));
+    FIG_URL.set(n, url);
+    return url;
+  });
+  t.catch(function(){ FIG_TASK.delete(n); });
+  FIG_TASK.set(n, t);
+  return t;
+}
+function figUrl(n){ return n ? (FIG_URL.get(n) || FIG_PH) : null; }
+function figImg(n){
+  var im = document.createElement("img");
+  im.src = FIG_PH;
+  im.style.cssText = FIG_CSS;
+  if (n){ im.setAttribute("data-fig", n); figDecrypt(n).then(function(u){ im.src = u; }).catch(function(){}); }
+  return im;
+}
+function figBind(im){
+  var n = im.getAttribute && im.getAttribute("data-fig");
+  if (!n || im.getAttribute("data-fig-done") === "1") return;
+  im.setAttribute("data-fig-done", "1");
+  figDecrypt(n).then(function(u){ im.src = u; }).catch(function(){ im.removeAttribute("data-fig-done"); });
+}
+function figScan(root){
+  if (!root || !root.querySelectorAll) return;
+  var list = root.querySelectorAll("img[data-fig]");
+  for (var i = 0; i < list.length; i++) figBind(list[i]);
+}
+(function(){
+  var start = function(){
+    var mo = new MutationObserver(function(ms){
+      for (var i = 0; i < ms.length; i++){
+        var nodes = ms[i].addedNodes;
+        for (var j = 0; j < nodes.length; j++){
+          var nd = nodes[j];
+          if (!nd || nd.nodeType !== 1) continue;
+          if (nd.tagName === "IMG") figBind(nd); else figScan(nd);
+        }
+      }
+    });
+    mo.observe(document.body, {childList:true, subtree:true});
+    figScan(document);
+  };
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+// 把题干／解析／答案里的 markdown 表格（| a | b |）渲染成真表格，其余行按原样保留换行
+function mdToHtml(text){
+  const lines = String(text == null ? "" : text).split("\n");
+  const out = []; let buf = []; let tbl = [];
+  const pushP = () => {
+    const s = buf.join("\n");
+    if (s.trim()) out.push('<div style="white-space:pre-wrap">' + esc(s) + '</div>');
+    buf = [];
+  };
+  const cells = r => r.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map(c => c.trim());
+  const pushT = () => {
+    if (tbl.length > 2) {
+      const head = cells(tbl[0]);
+      const body = tbl.slice(2).map(cells);
+      out.push('<table class="mdtab"><thead><tr>' + head.map(c => '<th>' + esc(c) + '</th>').join("") +
+        '</tr></thead><tbody>' + body.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join("") + '</tr>').join("") +
+        '</tbody></table>');
+    } else if (tbl.length) {
+      buf = buf.concat(tbl);
+    }
+    tbl = [];
+  };
+  for (const ln of lines) {
+    if (/^\s*\|.*\|\s*$/.test(ln)) { pushP(); tbl.push(ln); }
+    else { pushT(); buf.push(ln); }
+  }
+  pushT(); pushP();
+  return out.join("");
+}
+
+const TYPE_ORDER = {single:0, multi:1, case:2};
+function secNum(s){ return String(s).split(".").reduce((acc,p)=>acc*10 + (parseInt(p,10)||0), 0); }
+function byQid(a,b){
+  return (a.chapter - b.chapter) || (secNum(a.section) - secNum(b.section))
+    || ((TYPE_ORDER[a.type] ?? 9) - (TYPE_ORDER[b.type] ?? 9))
+    || ((parseInt(String(a.qid).split("-").pop(),10)||0) - (parseInt(String(b.qid).split("-").pop(),10)||0));
+}
+
+function pool(){
+  var arr = questions.slice();
+  if (state.chapter !== "all") arr = arr.filter(function(q){ return q.chapter === Number(state.chapter); });
+  if (state.type !== "all" && state.type) arr = arr.filter(function(q){ return q.type === state.type; });
+  var m = state.mode || "order";
+  if (m === "wrong") arr = arr.filter(function(q){ var p = PROG[q.qid] || {}; return v3IsWrong(p); });
+  if (m === "daily"){
+    var dDue = arr.filter(function(q){ var p = PROG[q.qid] || {}; return p.next_review && p.next_review <= today(); });
+    var dNew = arr.filter(function(q){ return !PROG[q.qid]; });
+    arr = dDue.concat(dNew);
+    if (!arr.length) arr = questions.slice().sort(byQid);
+  }
+  if (m === "due")   arr = arr.filter(function(q){ var p = PROG[q.qid] || {}; return p.next_review && p.next_review <= today(); });
+  if (m === "fav")   arr = arr.filter(function(q){ var p = PROG[q.qid] || {}; return p.fav; });
+  if (m === "new")   arr = arr.filter(function(q){ return !PROG[q.qid]; });
+  if (m === "real")  arr = arr.filter(function(q){ return q.is_real; });
+  if (m === "kw")    arr = arr.filter(function(q){ return state.kwSet && state.kwSet[q.qid]; });
+  if (m === "mist")  arr = arr.filter(function(q){ var p = PROG[q.qid]; return p && p.wrong_count >= 2; });
+  if (m === "random" || m === "paper"){
+    var seed = state.seed || 1;
+    arr = arr.map(function(q, i){
+      var h = 0, s = String(q.qid) + seed;
+      for (var j = 0; j < s.length; j++) h = (h * 31 + s.charCodeAt(j)) % 99991;
+      return { q:q, k:h };
+    }).sort(function(a, b){ return a.k - b.k; }).map(function(x){ return x.q; });
+  } else if (m !== "daily") {
+    arr = arr.sort(byQid);
+  }
+  if (state.limit) arr = arr.slice(0, state.limit);
+  return arr;
+}
+function chapterTitle(ch){
+  const s = KP.sections.find(x => x.chapter === ch);
+  return s ? "第 " + ch + " 章" : "第 " + ch + " 章";
+}
+
+function renderSide(){
+  const counts = {};
+  const cstat = {};
+  questions.forEach(q => {
+    counts[q.chapter] = (counts[q.chapter]||0)+1;
+    const st = cstat[q.chapter] || (cstat[q.chapter] = {d:0, ok:0});
+    const it = PROG[q.qid];
+    if (it){ st.d++; if (it.last_result === "correct") st.ok++; }
+  });
+  $("cntAll").textContent = questions.length;
+  $("chapList").innerHTML = Array.from({length:11},(_,i)=>i+1).map(ch=>{
+    const n = counts[ch]||0;
+    const st = cstat[ch] || {d:0, ok:0};
+    const pct = n ? Math.round(st.d / n * 100) : 0;
+    const acc = st.d ? Math.round(st.ok / st.d * 100) : null;
+    const tone = acc === null ? "" : (acc >= 80 ? " high" : acc >= 60 ? " mid" : " low");
+    const accHtml = acc === null ? "" : `<span class="acc">准 ${acc}%</span>`;
+    const secs = KP.sections.filter(s=>s.chapter===ch);
+    const secHtml = (state.chapter === String(ch)) ? secs.map(s=>{
+      const c = questions.filter(q=>q.section===s.section).length;
+      return `<button class="sect" data-sect="${s.section}">${s.section} ${esc(s.title)}<span class="cnt">${c}</span></button>`;
+    }).join("") : "";
+    return `<div><button class="chap ${state.chapter===String(ch)?"on":""}" data-chap="${ch}">第 ${ch} 章 <span class="cnt">${n}${n?"":" 空"}</span>${accHtml}<span class="ch-line${tone}" style="width:${pct}%"></span></button>${secHtml}</div>`;
+  }).join("");
+  $("chapList").querySelectorAll("[data-chap]").forEach(b=>b.onclick=()=>{state.chapter=b.dataset.chap; state.cur=null; state.answered=false; renderSide(); renderQuiz();});
+  $("chapList").querySelectorAll("[data-sect]").forEach(b=>b.onclick=()=>{
+    const sec = b.dataset.sect; const q = questions.find(x=>x.section===sec);
+    if(!q) return; state.chapter = String(q.chapter); state.cur = null; renderSide(); renderQuiz(); startQuestion(questions.find(x=>x.section===sec));
+    if (window.closeSide) closeSide();
+  });
+  $("cntAll").parentElement.classList.toggle("on", state.chapter==="all");
+  if (window.updateSideSum) updateSideSum();
+  paintChapLines();
+}
+
+function renderQuiz(){
+  const p = pool();
+  renderQNav();
+  $("qPos").textContent = p.length ? ("可选 " + p.length + " 题") : "无题";
+  if (!state.cur) {
+    const done = p.filter(q=>PROG[q.qid]).length;
+    $("qType").textContent = "—";
+    $("qSource").textContent = p.length ? ("本范围 " + p.length + " 题，已练 " + done + " 题") : "该范围暂无题目，换个章节或题型";
+    $("qStem").textContent = p.length ? "点「开始 / 下一题」出题。" : "暂无题目。";
+    $("qOpts").innerHTML = "";
+    $("qOpts").hidden = false;
+    $("btnSubmit").textContent = "开始";
+    $("btnSubmit").disabled = p.length === 0;
+    $("btnNextBtn").hidden = true;
+    $("qResult").hidden = true;
+    return;
+  }
+  renderQuestion(); renderQNav(); syncPrevBtn();
+}
+
+function startQuestion(q){
+  state.cur = q; state.picked = new Set(); state.answered = false; state.t0 = Date.now();
+  savePos(q);
+  renderQuestion(); renderQNav(); syncPrevBtn();
+}
+
+/* ===== 题目导航（答题卡） ===== */
+var QNAV_POOL = null, QNAV_KEY = "", QNAV_GROUPS = null;
+function qnavKeyOf(p){
+  return [state.chapter, state.type, state.mode || "order", state.limit || 0, p.length, questions.length].join("|");
+}
+/* ===== 章节准确率细线（随进度刷新） ===== */
+function chapStats(){
+  var cs = {};
+  for (var i = 0; i < questions.length; i++){
+    var q = questions[i];
+    var st = cs[q.chapter] || (cs[q.chapter] = {n:0, d:0, ok:0});
+    st.n++;
+    var it = PROG[q.qid];
+    if (it){ st.d++; if (it.last_result === "correct") st.ok++; }
+  }
+  return cs;
+}
+function paintChapLines(){
+  var box = $("chapList"); if (!box) return;
+  var cs = chapStats();
+  var btns = box.querySelectorAll("[data-chap]");
+  for (var i = 0; i < btns.length; i++){
+    var b = btns[i], ch = b.getAttribute("data-chap");
+    var st = cs[ch] || {n:0, d:0, ok:0};
+    var pct = st.n ? Math.round(st.d / st.n * 100) : 0;
+    var acc = st.d ? Math.round(st.ok / st.d * 100) : null;
+    var line = b.querySelector(".ch-line");
+    if (line){
+      line.style.width = pct + "%";
+      line.className = "ch-line" + (acc === null ? "" : (acc >= 80 ? " high" : acc >= 60 ? " mid" : " low"));
+    }
+    var accEl = b.querySelector(".acc");
+    if (acc === null){
+      if (accEl) accEl.parentNode.removeChild(accEl);
+    } else {
+      if (!accEl){ accEl = document.createElement("span"); accEl.className = "acc"; b.appendChild(accEl); }
+      accEl.textContent = "准 " + acc + "%";
+    }
+  }
+}
+
+/* ===== 全卷进度带（题序色带，可点跳题） ===== */
+function mapStatCalc(){
+  var d = 0, ok = 0, n = questions.length;
+  for (var i = 0; i < n; i++){
+    var it = PROG[questions[i].qid];
+    if (it){ d++; if (it.last_result === "correct") ok++; }
+  }
+  return {n: n, d: d, ok: ok, done: n ? Math.round(d / n * 100) : 0, acc: d ? Math.round(ok / d * 100) : 0};
+}
+function paintQMap(){
+  var c = $("qmap"); if (!c) return;
+  if (!paintQMap._obs && window.ResizeObserver){
+    try {
+      paintQMap._obs = new ResizeObserver(function(){ paintQMap(); });
+      paintQMap._obs.observe(c);
+    } catch (e){}
+  }
+  var w = Math.round(c.getBoundingClientRect().width);
+  if (!w){
+    paintQMap._try = (paintQMap._try || 0) + 1;
+    if (paintQMap._try <= 3) setTimeout(paintQMap, 90);
+    return;
+  }
+  paintQMap._try = 0;
+  var h = 13, dpr = window.devicePixelRatio || 1;
+  c.width = w * dpr; c.height = h * dpr;
+  var ctx = c.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  var n = questions.length;
+  for (var px = 0; px < w; px++){
+    var i0 = Math.floor(px / w * n), i1 = Math.max(i0 + 1, Math.floor((px + 1) / w * n));
+    var st = 0;
+    for (var i = i0; i < i1 && i < n; i++){
+      var it = PROG[questions[i].qid];
+      if (it){
+        if (it.last_result === "correct"){ if (st < 1) st = 1; }
+        else { st = 2; break; }
+      }
+    }
+    ctx.fillStyle = st === 2 ? "#B4534A" : (st === 1 ? "#2E7D5B" : "#E6E3D8");
+    ctx.fillRect(px, 0, 1, h);
+  }
+  var s = mapStatCalc(), el = $("qmapStat");
+  if (el) el.textContent = "已做 " + s.d + " / " + s.n + " · 完成 " + s.done + "% · 准确 " + s.acc + "%";
+}
+function jumpTo(q){
+  if (!q) return;
+  var p = pool();
+  if (!p.some(function(x){ return x.qid === q.qid; })){
+    state.chapter = "all";
+    renderSide();
+    renderQuiz();
+  }
+  startQuestion(q);
+}
+/* ===== 上一题 ===== */
+function syncPrevBtn(){
+  var b = $("btnPrev"); if (!b) return;
+  if (!state.cur){ b.hidden = true; return; }
+  var p = pool();
+  var i = -1;
+  for (var k = 0; k < p.length; k++){ if (p[k].qid === state.cur.qid){ i = k; break; } }
+  b.hidden = !(i > 0);
+}
+function prevQ(){
+  if (!state.cur) return;
+  var p = pool();
+  var i = -1;
+  for (var k = 0; k < p.length; k++){ if (p[k].qid === state.cur.qid){ i = k; break; } }
+  if (i <= 0){ $("qHint").textContent = "这已经是本范围的第一题了"; syncPrevBtn(); return; }
+  startQuestion(p[i - 1]);
+}
+
+function qnEsc(s){
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function qNoOf(q){
+  var s = (q && q.source) || "";
+  var m = s.match(/卷面第\s*(\d+)\s*题/);
+  if (!m) m = s.match(/第\s*(\d+)\s*题/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+function qnavTypeRank(t){ return t === 'single' ? 0 : (t === 'multi' ? 1 : 2); }
+function qnavSecTitle(sec){
+  try {
+    var k = (KP.sections || []).filter(function(x){ return x.section === sec; })[0];
+    return k && k.title ? k.title : "";
+  } catch(e){ return ""; }
+}
+function qnavGroups(p){
+  var order = [], map = {};
+  for (var i = 0; i < p.length; i++){
+    var q = p[i];
+    var lab = q.origin_label || "非真题";
+    var real = lab.indexOf("真题") >= 0 && lab.indexOf("非真题") !== 0;
+    var key = real ? ("R|" + lab) : ("S|" + q.section);
+    var g = map[key];
+    if (!g){
+      g = map[key] = {
+        name: real ? lab : ("练习 · " + q.section + " " + qnavSecTitle(q.section)),
+        real: real, sec: q.section,
+        year: (lab.match(/(\d{4})\s*真题/) || [])[1] || "",
+        it: []
+      };
+      order.push(g);
+    }
+    g.it.push({i:i, q:q, no: qNoOf(q)});
+  }
+  order.sort(function(a, b){
+    if (a.real !== b.real) return a.real ? -1 : 1;
+    if (a.real) return (+b.year) - (+a.year);
+    return (parseFloat(a.sec) || 0) - (parseFloat(b.sec) || 0);
+  });
+  for (var k = 0; k < order.length; k++){
+    var g = order[k];
+    if (g.real){
+      g.it.sort(function(x, y){
+        var tx = qnavTypeRank(x.q.type), ty = qnavTypeRank(y.q.type);
+        if (tx !== ty) return tx - ty;
+        var nx = x.no || 999, ny = y.no || 999;
+        if (nx !== ny) return nx - ny;
+        return x.i - y.i;
+      });
+    } else {
+      g.it.sort(function(x, y){ return x.i - y.i; });
+    }
+  }
+  return order;
+}
+function qnavLocate(q){
+  var gs = QNAV_GROUPS; if (!gs || !q) return null;
+  for (var i = 0; i < gs.length; i++){
+    var g = gs[i];
+    for (var j = 0; j < g.it.length; j++){
+      var it = g.it[j];
+      if (it.q === q || it.q.qid === q.qid){
+        var lab = j + 1;
+        return {name: g.name, label: lab, total: g.it.length, real: g.real};
+      }
+    }
+  }
+  return null;
+}
+function renderQNav(){
+  var host = $("qnavGrid"); if (!host) return;
+  var p = pool();
+  var key = qnavKeyOf(p);
+  if (key !== QNAV_KEY){
+    QNAV_KEY = key; QNAV_POOL = p;
+    var groups = qnavGroups(p);
+    var out = [];
+    for (var gi = 0; gi < groups.length; gi++){
+      var g = groups[gi];
+      out.push('<div class="qng"><div class="qng-h"><b title="' + qnEsc(g.name) + '">' + qnEsc(g.name) + '</b><span>' + g.it.length + '</span></div><div class="qng-g">');
+      for (var j = 0; j < g.it.length; j++){
+        var it = g.it[j];
+        var label = j + 1;
+        out.push('<button class="qn" data-i="' + it.i + '" title="' + qnEsc((it.q.qid || "") + " · " + (it.q.source || "")) + '">' + label + '</button>');
+      }
+      out.push('</div></div>');
+    }
+    QNAV_GROUPS = groups;
+    host.innerHTML = out.join("");
+    var c = $("qnavCount"); if (c) c.textContent = "可选 " + p.length + " 题 · " + groups.length + " 组";
+  } else {
+    QNAV_POOL = p;
+  }
+  paintQNav();
+}
+function paintQNav(){
+  var host = $("qnavGrid"); if (!host) return;
+  var p = QNAV_POOL || pool();
+  var curId = state.cur && state.cur.qid;
+  var nodes = host.querySelectorAll(".qn");
+  for (var n = 0; n < nodes.length; n++){
+    var q = p[+nodes[n].getAttribute("data-i")]; if (!q) continue;
+    var it = PROG[q.qid] || {};
+    var cls = "qn";
+    if (it.last_result === "correct") cls += " ok";
+    else if (it.last_result === "wrong") cls += " bad";
+    if (q.qid === curId) cls += " cur";
+    if (nodes[n].className !== cls) nodes[n].className = cls;
+  }
+  paintQMap();
+}
+
+function pickNext(){
+  const p = pool();
+  if (!p.length) return;
+  const idx = p.findIndex(q=>q.qid === (state.cur && state.cur.qid));
+  const rest = p.slice(idx+1).filter(q=>!PROG[q.qid]);
+  const target = rest[0] || p[(idx+1) % p.length] || p[0];
+  startQuestion(target);
+}
+
+function renderQuestion(){
+  syncFav();
+  $("qOpts").hidden = false;
+  const q = state.cur;
+  const keys = Object.keys(q.options || {}).sort();
+  $("qType").textContent = TYPE_NAME[q.type];
+  const realLabel = q.is_real ? (q.origin_label || ((q.real_year ? q.real_year + " 真题" : "真题"))) : "非真题";
+  $("qReal").hidden = false;
+  $("qReal").textContent = realLabel;
+  $("qReal").className = "tag " + (q.is_real ? "real" : "mock");
+  var loc = qnavLocate(q);
+  var tail = " ／ 第" + q.chapter + "章 " + q.section + (q.score_full ? " ／ 满分 " + q.score_full + " 分" : "");
+  $("qSource").textContent = loc ? (loc.name + " · 第 " + loc.label + " 题（共 " + loc.total + "）" + tail) : ((q.source || q.qid) + tail);
+  try { $("qSource").title = (q.source || "") + (q.locator ? " ｜ " + q.locator : ""); } catch(e){}
+  $("qStem").innerHTML = mdToHtml(q.stem);
+  if (q._img_stem){ const im = document.createElement("img"); im.src = q._img_stem; im.style.cssText = FIG_CSS; $("qStem").appendChild(im); }
+  else if (q.figure_stem){ $("qStem").appendChild(figImg(q.figure_stem)); }
+  $("btnSubmit").hidden = false;
+  $("btnNextBtn").hidden = true;
+  $("qResult").hidden = true;
+  if (V3.recite) { v3RenderRecite(q); return; }
+  if (q.type === "case") {
+    $("qOpts").innerHTML = '<div class="casewrap">' +
+      '<textarea id="caseInput" rows="9" placeholder="按踩分点分条作答：先写判断，再写对象与依据。不要直接看答案。"></textarea>' +
+      '<div class="scorebar" id="scoreBar" hidden>自评得分 <input type="number" id="caseScore" min="0" max="' + (q.score_full || 10) + '" step="0.5" value="0">' +
+      '<span>/ ' + (q.score_full || 10) + ' 分</span> <button class="btn" id="btnCaseScore">确认得分</button></div>' +
+      '<div class="answerbox" id="caseAnswer" hidden></div></div>';
+    $("btnCaseScore").onclick = commitCaseScore;
+    $("btnSubmit").textContent = "查看参考答案";
+    $("btnSubmit").disabled = false;
+    $("qHint").textContent = "案例题：先在框内写完，再对照参考答案自评；按踩分点扣分，别给自己放水";
+    return;
+  }
+  $("qOpts").innerHTML = keys.map(k=>`<button class="opt" data-k="${k}"><span class="k">${k}</span><span>${esc(q.options[k])}</span></button>`).join("");
+  $("qOpts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>togglePick(b.dataset.k));
+  $("btnSubmit").textContent = "提交答案";
+  $("btnSubmit").disabled = !keys.length;
+  $("qHint").textContent = q.type === "multi" ? "多选题：可选 2–4 项，选全得 2 分，少选每项 0.5 分，错选全题 0 分" : "单选：只有 1 个正确选项，数字键 1–5 选择";
+}
+
+function togglePick(k){
+  if (state.answered) return;
+  if (state.cur.type === "multi") { state.picked.has(k) ? state.picked.delete(k) : state.picked.add(k); }
+  else state.picked = new Set([k]);
+  $("qOpts").querySelectorAll(".opt").forEach(b=>b.classList.toggle("picked", state.picked.has(b.dataset.k)));
+}
+
+function judge(q){
+  const picked = Array.from(state.picked).sort();
+  const expected = String(q.answer).toUpperCase().split("").sort();
+  if (q.type === "single") return {score: picked.join("")===expected.join("") ? 1 : 0, full:1};
+  if (picked.join("")===expected.join("")) return {score:2, full:2};
+  const extra = picked.filter(k=>!expected.includes(k));
+  if (extra.length) return {score:0, full:2};
+  return {score: 0.5*picked.length, full:2};
+}
+
+function schedule(item, quality){
+  // 兼容旧调用：quality(2..5) 映射为 FSRS 评级(1..4)
+  var G = quality >= 5 ? 4 : (quality >= 4 ? 3 : (quality >= 3 ? 3 : 1));
+  return applyFsrs(item, G);
+}
+function submit(){
+  if (!state.cur) { pickNext(); return; }
+  if (state.answered) { pickNext(); return; }
+  const q = state.cur;
+  if (q.type === "case") {
+    const full = q.score_full || 10;
+    $("caseAnswer").innerHTML = q.answer ? mdToHtml(q.answer) : "（题库未收录参考答案）";
+    if (q._img){ const im = document.createElement("img"); im.src = q._img; im.style.cssText = FIG_CSS; $("caseAnswer").appendChild(im); }
+    else if (q.figure){ $("caseAnswer").appendChild(figImg(q.figure)); }
+    $("caseAnswer").hidden = false;
+    $("scoreBar").hidden = false;
+    $("btnSubmit").hidden = true;
+    $("btnNextBtn").hidden = false;
+    $("qHint").textContent = "对照参考答案自评，填分后点「确认得分」，再进入下一题";
+    return;
+  }
+  if (!state.picked.size) { $("qHint").textContent = "先选一个选项"; return; }
+  const r = judge(q);
+  record(q, r.score, r.full);
+  state.answered = true;
+  renderResult(q, r);
+  renderSide(); refreshHeader(); paintQNav();
+}
+
+function commitCaseScore(){
+  const q = state.cur;
+  if (!q || q.type !== "case" || state.answered) return;
+  const full = q.score_full || 10;
+  const val = Math.max(0, Math.min(full, parseFloat($("caseScore").value) || 0));
+  record(q, val, full);
+  state.answered = true;
+  renderResult(q, {score: val, full: full});
+  renderSide(); refreshHeader(); paintQNav();
+}
+
+function record(q, score, full, gOverride){
+  var ratio = full ? score / full : 0;
+  var elapsedSec = state.t0 ? (Date.now() - state.t0) / 1000 : 999;
+  var g = gOverride;
+  if (!g){
+    if (ratio >= 0.999) g = (elapsedSec <= 4 && q.type !== "multi") ? 4 : 3;
+    else if (ratio >= 0.6) g = 3;
+    else if (ratio > 0) g = 2;
+    else g = 1;
+  }
+  var good = g >= 3;
+  var item = PROG[q.qid] || {};
+  var repsBefore = item.reps || 0;
+  item.mastery = g >= 4 ? (repsBefore >= 2 ? "exam_ready" : "can_solve_slowly")
+    : (g === 3 ? (repsBefore >= 2 ? "can_solve_slowly" : "can_recognize")
+    : (g === 2 ? "can_recognize" : "cannot_start"));
+  item.last_result = good ? "correct" : "wrong";
+  item.last_score = score;
+  item.last_choice = q.type === "case" ? ("自评 " + score + "/" + full) : Array.from(state.picked).sort().join("");
+  item.last_date = today();
+  item.wrong_count = (item.wrong_count || 0) + (good ? 0 : 1);
+  item.rc = good ? ((item.rc || 0) + 1) : 0;
+  v3LogAnswer(good);
+  applyFsrs(item, g);
+  PROG[q.qid] = item; saveProgress(PROG);
+  return g;
+}
+function renderResult(q, r){
+  const key = String(q.answer).toUpperCase();
+  const els = $("qOpts").querySelectorAll(".opt");
+  els.forEach(b=>{
+    b.classList.add("locked");
+    const k = b.dataset.k;
+    if (key.includes(k)) b.classList.add("right");
+    else if (state.picked.has(k)) b.classList.add("bad");
+    b.classList.remove("picked");
+  });
+  const cls = r.score === r.full ? "ok" : (r.score / r.full >= 0.6 ? "part" : "no");
+  const word = r.score === r.full ? "正确" : (r.score / r.full >= 0.6 ? "基本达标" : "未达标");
+  const caseBlock = q.type === "case" ? `<div class="block"><div class="lab">参考答案与踩分点</div><div class="answerbox">${mdToHtml(q.answer || "题库未收录")}</div></div>` : "";
+  const compare = q.compare ? `<table><colgroup><col style="width:29%"><col style="width:71%"></colgroup><tr><th>同类项</th><th>判别</th></tr>${q.compare.split("；").filter(Boolean).map(s=>`<tr><td>${esc(s)}</td><td></td></tr>`).join("")}</table>` : "";
+  const memo = q.memory ? `<div class="memo"><p>${esc(q.memory)}</p></div>` : `<p style="color:var(--muted)">本题尚未生成巧记，可在对话里让 AI 补写后用 enrich 写回题库，或直接在题库 JSON 里补 memory 字段。</p>`;
+  const cmp = q.compare ? `<p style="margin:0">${esc(q.compare)}</p>` : `<p style="color:var(--muted)">本题尚未生成平行对比。</p>`;
+  $("qResult").innerHTML = `
+    <div class="verdict"><span class="${cls}"><b>${word}</b></span>
+      <span>${q.type === "case" ? "自评 " + r.score + " / " + r.full + " 分" : "你的答案 " + esc(Array.from(state.picked).sort().join(" ")||"—") + " ／ 正确 " + esc(key) + " ／ 得分 " + r.score + " / " + r.full}</span></div>
+    ${caseBlock}
+    <div class="block"><div class="lab">解析</div><div>${mdToHtml(q.analysis || "—")}</div>
+      ${q._img_analysis ? `<img src="${q._img_analysis}" alt="原卷表格" style="${FIG_CSS}">` : (q.analysis_figure ? `<img data-fig="${q.analysis_figure}" src="${FIG_PH}" alt="原卷表格" style="${FIG_CSS}">` : "")}
+      <p style="color:var(--muted);font-size:12.5px;margin-top:6px">定位：${esc(q.locator || "—")}。条文与数值请回教材复核。</p></div>
+    <div class="block"><div class="lab">巧记</div>${memo}</div>
+    <div class="block"><div class="lab">平行对比</div>${cmp}</div>
+    <div class="block fsrs"><div class="lab">记忆安排（FSRS）</div>
+      <div class="meta">下次复习 <span class="big">${esc((PROG[q.qid]||{}).next_review || "—")}</span>
+        · 间隔 <b>${(PROG[q.qid]||{}).interval_days || 0}</b> 天
+        · 记忆稳定度 ${(PROG[q.qid]||{}).S || "—"}
+        · 难度 ${(PROG[q.qid]||{}).D || "—"} / 10
+        · 累计复习 ${(PROG[q.qid]||{}).reps || 0} 次，忘 ${(PROG[q.qid]||{}).lapses || 0} 次</div>
+      <div class="row" id="gradeRow">
+        <span style="font-size:12.5px;color:var(--muted)">判错了？手动改判：</span>
+        <button class="gbtn" data-g="1">忘了</button>
+        <button class="gbtn" data-g="2">困难</button>
+        <button class="gbtn" data-g="3">良好</button>
+        <button class="gbtn" data-g="4">简单</button>
+      </div></div>`;
+  $("qResult").hidden = false;
+  $("btnSubmit").hidden = true;
+  $("btnNextBtn").hidden = false;
+  $("qHint").textContent = "回车进入下一题";
+}
+
+
+/* ==== QZ-UI-PATCH v1 ==== */
+
+var QZ_ICONS = {
+  wrong:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>',
+  fav:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9-4.3-4.1 5.9-.8z"/></svg>',
+  recite:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v2.4M12 18.6v2.4M3 12h2.4M18.6 12h2.4"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.2M12 18.6v2.2M4.5 12H2.3M21.7 12h-2.2M6.7 6.7l-1.6-1.6M18.9 18.9l-1.6-1.6M17.3 6.7l1.6-1.6M5.1 18.9l1.6-1.6"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M3.5 5.5c3-.9 5.6-.9 8.5.6v13c-2.9-1.5-5.5-1.5-8.5-.6z"/><path d="M20.5 5.5c-3-.9-5.6-.9-8.5.6v13c2.9-1.5 5.5-1.5 8.5-.6z"/></svg>',
+  order:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M6 6h12M6 12h9M6 18h6"/><path d="M19 9.5l2 2-2 2"/></svg>',
+  todo:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4v5.2l3.4 2"/></svg>',
+  shuffle:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M4 7h4l8 10h4M4 17h4l2.6-3.3M16 12l2-2.5M16 12l2 2.5"/><path d="M18 4.5l2.4 2.5-2.4 2.5M18 14.5l2.4 2.5-2.4 2.5"/></svg>',
+  exam:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M7 3.6h10v16.8H7z"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3"/></svg>',
+  paper:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M6 3.6h8.5L19 8v12.4H6z"/><path d="M14 3.8V8H19"/><path d="M9 12h6M9 15h4"/></svg>',
+  type:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="2.4"/><path d="M8.4 12.3l2.6 2.6 4.6-5"/></svg>',
+  daily:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><rect x="4" y="5.6" width="16" height="14.4" rx="2"/><path d="M4 10h16M8.6 3.6v3.4M15.4 3.6v3.4"/><path d="M9 14.2l2 2 4-4"/></svg>'
+};
+
+/* ---- FSRS-5 记忆算法（默认参数来自 open-spaced-repetition 官方，约 1 万用户训练） ---- */
+var FSRS_W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046,
+              1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315,
+              2.9898, 0.51655, 0.6621];
+var FSRS_DECAY = 0.5, FSRS_FACTOR = 19 / 81, FSRS_RET = 0.9;
+var FSRS_LAPSE_MAX = 4;   // 答错后最迟 4 天再见（等效 Anki 的重学步）
+
+function fsrsClampD(d){ return Math.min(10, Math.max(1, d)); }
+function fsrsR(elapsed, S){ return (S > 0) ? Math.pow(1 + FSRS_FACTOR * Math.max(0, elapsed) / S, -FSRS_DECAY) : 0; }
+function fsrsInterval(S){ return Math.max(1, Math.min(36500, Math.round(S / FSRS_FACTOR * (Math.pow(FSRS_RET, -1 / FSRS_DECAY) - 1)))); }
+function fsrsD0(G){ return fsrsClampD(FSRS_W[4] - Math.exp(FSRS_W[5] * (G - 1)) + 1); }
+function fsrsD(D, G){
+  var dd = -FSRS_W[6] * (G - 3);
+  var dp = D + dd * (10 - D) / 9;
+  return fsrsClampD(FSRS_W[7] * fsrsD0(4) + (1 - FSRS_W[7]) * dp);
+}
+function fsrsFirst(G){
+  var S = Math.max(0.1, FSRS_W[G - 1]);
+  return { S:S, D:fsrsD0(G), interval:fsrsInterval(S), R:1 };
+}
+function fsrsNext(S, D, G, elapsed){
+  var R = fsrsR(elapsed, S), nS, nD;
+  if (elapsed < 1){
+    nS = S * Math.exp(FSRS_W[17] * (G - 3 + FSRS_W[18]));
+    nD = fsrsD(D, G);
+  } else if (G === 1){
+    nS = FSRS_W[11] * Math.pow(D, -FSRS_W[12]) * (Math.pow(S + 1, FSRS_W[13]) - 1) * Math.exp(FSRS_W[14] * (1 - R));
+    nD = fsrsD(D, G);
+  } else {
+    var hard = (G === 2) ? FSRS_W[15] : 1, easy = (G === 4) ? FSRS_W[16] : 1;
+    nS = S * (1 + Math.exp(FSRS_W[8]) * (11 - D) * Math.pow(S, -FSRS_W[9]) *
+         (Math.exp(FSRS_W[10] * (1 - R)) - 1) * hard * easy);
+    nD = fsrsD(D, G);
+  }
+  nS = Math.min(36500, Math.max(0.1, nS));
+  var iv = fsrsInterval(nS);
+  if (G === 1) iv = Math.min(iv, FSRS_LAPSE_MAX);
+  return { S:nS, D:nD, interval:iv, R:R };
+}
+function dayDiff(a, b){
+  var t1 = new Date(a + "T00:00:00").getTime(), t2 = new Date(b + "T00:00:00").getTime();
+  return Math.round((t2 - t1) / 86400000);
+}
+// 把一次作答写进记忆状态；keepPrev=true 用于“改判”，沿用复习前的快照重算
+function applyFsrs(item, G, keepPrev){
+  var last = item.last_review;
+  var elapsed = last ? Math.max(0, dayDiff(last, today())) : 0;
+  var prev = { S:item.S, D:item.D, interval:item.interval_days, reps:item.reps || 0, lapses:item.lapses || 0 };
+  var nx;
+  if (!item.S) nx = fsrsFirst(G);
+  else nx = fsrsNext(item.S, item.D || fsrsD0(G), G, elapsed);
+  if (!keepPrev){ item.pS = prev.S; item.pD = prev.D; item.pI = prev.interval; }
+  item.S = Math.round(nx.S * 100) / 100;
+  item.D = Math.round(nx.D * 100) / 100;
+  item.reps = (prev.reps || 0) + 1;
+  item.lapses = (prev.lapses || 0) + (G === 1 ? 1 : 0);
+  item.ease = Math.round((2.5 + (5 - G) * 0.15) * 100) / 100;   // 兼容旧字段显示
+  item.interval_days = nx.interval;
+  item.last_review = today();
+  var d = new Date(); d.setDate(d.getDate() + nx.interval);
+  item.next_review = d.toISOString().slice(0,10);
+  item.last_G = G;
+  return nx;
+}
+
+
+function homeStats(){
+  var total = questions.length;
+  var done = questions.filter(function(q){ return PROG[q.qid]; }).length;
+  var due = questions.filter(function(q){ var p = PROG[q.qid]; return p && p.next_review && p.next_review <= today(); }).length;
+  var wrong = questions.filter(function(q){ var p = PROG[q.qid]; return p && v3IsWrong(p); }).length;
+  var mis = questions.filter(function(q){ var p = PROG[q.qid]; return p && p.wrong_count >= 2; }).length;
+  var fav = questions.filter(function(q){ var p = PROG[q.qid]; return p && p.fav; }).length;
+  var isNew = total - done;
+  var cd = questions.filter(function(q){ var p = PROG[q.qid]; return p && p.last_result === "correct"; }).length;
+  return { total:total, done:done, due:due, wrong:wrong, mis:mis, fav:fav, isNew:isNew,
+           acc: done ? Math.round(100 * cd / done) : null };
+}
+
+function renderHome(){
+  if (!questions.length) return;
+  var s = homeStats();
+  $("homeDone").textContent = "已练 " + s.done + " / " + s.total;
+  $("lbWrong").innerHTML = "错题本" + (s.wrong ? " <b>" + s.wrong + "</b>" : "");
+  $("lbFav").innerHTML = "收藏夹" + (s.fav ? " <b>" + s.fav + "</b>" : "");
+  $("lbDue").innerHTML = "今日复习" + (s.due ? " <b>" + s.due + "</b>" : "");
+  $("nMis").textContent = s.mis || "";
+  $("nNew").textContent = s.isNew || "";
+  $("sDue").textContent = s.due;
+  $("sDue").className = "v" + (s.due ? " hot" : "");
+  var pct = s.total ? 100 * s.done / s.total : 0;
+  $("sDone").textContent = pct === 0 ? "0%" : (pct < 1 ? pct.toFixed(1) + "%" : Math.round(pct) + "%");
+  $("sAcc").textContent = s.acc === null ? "—" : s.acc + "%";
+  if (s.due > 0){
+    $("homeTip").innerHTML = "今天有 <b style='color:#C0392B'>" + s.due + "</b> 题到复习点，按记忆曲线先清这些，比刷新题划算。";
+    $("homeGo").textContent = "开始今日复习";
+  } else if (s.isNew > 0){
+    $("homeTip").textContent = "今日复习已清空。建议推进未做过的题，系统会把它们排进后续复习。";
+    $("homeGo").textContent = "刷未做的题";
+  } else {
+    $("homeTip").textContent = "全部题目都已进入复习循环，按到期日回来复习即可。";
+    $("homeGo").textContent = "看今日安排";
+  }
+  v3RenderDaily();
+}
+
+function goQuiz(mode, type, chapter){
+  if (type !== undefined) state.type = type;
+  if (chapter !== undefined) state.chapter = chapter;
+  state.mode = mode;
+  state.seed = Date.now() % 100000;
+  state.limit = (mode === "paper") ? 30 : (mode === "daily" ? 10 : 0);
+  state.cur = null; state.answered = false;
+  switchView("quiz");
+  renderSide(); renderQuiz();
+  syncFilters();
+  if (mode !== "recite" && mode !== "chapter") startAuto();
+}
+
+function startAuto(){
+  var p = pool();
+  if (!p.length){
+    $("qHint").textContent = "这个范围暂时没有题，换个入口试试。";
+    return;
+  }
+  startQuestion(p[0]);
+}
+
+function syncFilters(){
+  var mf = $("modeFilter");
+  if (mf) mf.querySelectorAll("button").forEach(function(b){
+    b.classList.toggle("on", b.dataset.mode === state.mode);
+  });
+  var tf = $("typeFilter");
+  if (tf) tf.querySelectorAll("button").forEach(function(b){
+    b.classList.toggle("on", b.dataset.type === (state.type || "all"));
+  });
+}
+
+function openSettings(){
+  if ($("qzMask")) return;
+  var m = document.createElement("div");
+  m.className = "mask"; m.id = "qzMask";
+  m.innerHTML = '<div class="sheet"><h3>设置</h3>' +
+    '<div class="setlab">白天 / 夜间</div>' +
+    '<div class="segrow" id="opTheme"><button data-t="light">白天</button><button data-t="night">夜间</button></div>' +
+    '<div class="setlab">题面字号</div>' +
+    '<div class="segrow" id="opFs"><button data-f="s">小</button><button data-f="m">中</button><button data-f="l">大</button><button data-f="xl">特大</button></div>' +
+    '<div class="setlab">错题自动移出（连续答对几次后移出错题本）</div>' +
+    '<div class="segrow" id="opWK"><button data-w="0">不移出</button><button data-w="2">2 次</button><button data-w="3">3 次</button><button data-w="5">5 次</button></div>' +
+    '<button class="op" id="opExport">导出进度（换设备/备份用）</button>' +
+    '<button class="op" id="opImport">导入进度</button>' +
+    '<button class="op" id="opBank">导入题库 JSON / CSV</button>' +
+    '<button class="op risk" id="opReset">清空全部作答进度</button>' +
+    '<button class="close" id="opClose">关闭</button></div>';
+  document.body.appendChild(m);
+  var close = function(){ m.remove(); };
+  m.onclick = function(e){ if (e.target === m) close(); };
+  $("opClose").onclick = close;
+  (function(){
+    var curT = "light", curF = "m";
+    try{ curT = localStorage.getItem(UI_THEME_KEY) || "light"; curF = localStorage.getItem(UI_FS_KEY) || "m"; }catch(e){}
+    $("opTheme").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.t === curT); });
+    $("opFs").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.f === curF); });
+    $("opTheme").onclick = function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      setUiTheme(b.dataset.t);
+      $("opTheme").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    };
+    $("opFs").onclick = function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      setUiFs(b.dataset.f);
+      $("opFs").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    };
+    var curW = V3.wk || "3";
+    $("opWK").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.w === curW); });
+    $("opWK").onclick = function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      V3.wk = b.dataset.w;
+      try{ localStorage.setItem("yjt-wrong-keep", V3.wk); }catch(e){}
+      $("opWK").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
+      if (typeof renderHome === "function") renderHome();
+      if (typeof renderStats === "function") renderStats();
+    };
+  })();
+  $("opExport").onclick = function(){ close(); $("btnExport").click(); };
+  $("opImport").onclick = function(){ close(); $("btnImport").click(); };
+  $("opBank").onclick = function(){ close(); $("btnImportBank").click(); };
+  $("opReset").onclick = function(){ close(); $("btnReset").click(); };
+}
+
+function bindHome(){
+  document.querySelectorAll("#view-home [data-act]").forEach(function(b){
+    b.onclick = function(){
+      var a = b.dataset.act;
+      if (a === "wrong")  return goQuiz("wrong");
+      if (a === "fav")    return goQuiz("fav");
+      if (a === "due")    return goQuiz("due");
+      if (a === "setting") return openSettings();
+      if (a === "chapter"){
+        switchView("quiz");
+        state.mode = "order"; state.cur = null; state.answered = false;
+        renderSide(); renderQuiz();
+        var hint0 = $("qHint");
+        if (hint0) hint0.textContent = "在左侧章节列表点一节，就从那一节开始刷。";
+        return;
+      }
+      if (a === "order")  return goQuiz("order", "all", "all");
+      if (a === "new")    return goQuiz("new",   "all", "all");
+      if (a === "random") return goQuiz("random","all", "all");
+      if (a === "mist")   return goQuiz("mist",  "all", "all");
+      if (a === "real")   return goQuiz("real",  "all", "all");
+      if (a === "paper")  return goQuiz("paper", "all", "all");
+      if (a === "type")   return goQuiz("order", "all", "all");
+    };
+  });
+  $("homeGo").onclick = function(){
+    var s = homeStats();
+    if (s.due > 0) return goQuiz("due", "all", "all");
+    if (s.isNew > 0) return goQuiz("new", "all", "all");
+    return goQuiz("order", "all", "all");
+  };
+  var si = $("homeSearch");
+  if (si) si.onkeydown = function(e){
+    if (e.key !== "Enter") return;
+    var kw = si.value.trim().toLowerCase();
+    if (!kw) return;
+    var hit = questions.filter(function(q){
+      return (q.stem + " " + (q.analysis||"") + " " + (q.memory||"") + " " + (q.compare||"") + " " + (q.locator||"")).toLowerCase().indexOf(kw) >= 0;
+    });
+    if (!hit.length) { alert("没有匹配「" + kw + "」的题"); return; }
+    state.kwSet = {};
+    hit.forEach(function(q){ state.kwSet[q.qid] = 1; });
+    goQuiz("kw", "all", "all");
+    var hint = $("qHint"); if (hint) hint.textContent = "搜索「" + kw + "」命中 " + hit.length + " 题，答完自动回到这里。";
+  };
+}
+
+function refreshHeader(){
+  const done = questions.filter(q=>PROG[q.qid]).length;
+  $("hdrStat").textContent = "已练 " + done + " / " + questions.length;
+  paintChapLines();
+}
+
+function renderStats(){
+  const done = questions.filter(q=>PROG[q.qid]);
+  $("kTotal").textContent = questions.length;
+  $("kDone").textContent = done.length;
+  const acc = done.length ? Math.round(100 * done.filter(q=>PROG[q.qid].last_result==="correct").length / done.length) + "%" : "—";
+  $("kAcc").textContent = acc;
+  $("kDue").textContent = questions.filter(q=>(PROG[q.qid]||{}).next_review && PROG[q.qid].next_review<=today()).length;
+
+  const dist = {}; MASTERY.forEach(m=>dist[m]=0);
+  done.forEach(q=>{ const m=(PROG[q.qid].mastery||"unknown"); dist[m]=(dist[m]||0)+1; });
+  $("mastery").innerHTML = `<table><colgroup><col style="width:22%"><col style="width:14%"><col style="width:64%"></colgroup>
+    <tr><th>掌握度</th><th>题数</th><th>占比</th></tr>
+    ${MASTERY.map(m=>{const n=dist[m]||0; const pct=done.length?Math.round(100*n/done.length):0;
+      return `<tr><td>${MASTERY_NAME[m]}</td><td class="num">${n}</td><td><div class="bar"><span style="width:${pct}%"></span></div></td></tr>`;}).join("")}
+  </table>`;
+
+  const counts={}, doneSec={};
+  questions.forEach(q=>{counts[q.section]=(counts[q.section]||0)+1;});
+  done.forEach(q=>{doneSec[q.section]=(doneSec[q.section]||0)+1;});
+  $("coverage").innerHTML = `<table><colgroup><col style="width:10%"><col style="width:50%"><col style="width:12%"><col style="width:12%"><col style="width:16%"></colgroup>
+    <tr><th>节</th><th>名称</th><th>教材页</th><th>题数</th><th>状态</th></tr>
+    ${KP.sections.map(s=>{const n=counts[s.section]||0;
+      const st = n===0?'<span class="pill none">空白</span>':(n<3?'<span class="pill weak">不足</span>':'<span class="pill good">达标</span>');
+      return `<tr><td class="c">${s.section}</td><td>${esc(s.title)}</td><td class="c">${s.page}</td><td class="num">${n}</td><td>${st}</td></tr>`;}).join("")}
+  </table>`;
+
+  const wrong = questions.filter(q=>v3IsWrong(PROG[q.qid]||{})).sort((a,b)=>(PROG[b.qid].wrong_count-PROG[a.qid].wrong_count));
+  $("wrongList").innerHTML = wrong.length ? `<table><colgroup><col style="width:12%"><col style="width:14%"><col style="width:44%"><col style="width:10%"><col style="width:20%"></colgroup>
+    <tr><th>题型</th><th>节</th><th>题干</th><th>错误次数</th><th>下次复习</th></tr>
+    ${wrong.map(q=>`<tr class="bankrow" data-qid="${q.qid}"><td class="c">${TYPE_NAME[q.type]}</td><td class="c">${q.section}</td><td>${esc(q.stem.slice(0,42))}</td><td class="num">${PROG[q.qid].wrong_count}</td><td class="c">${PROG[q.qid].next_review||"—"}</td></tr>`).join("")}
+  </table>` : `<p style="color:var(--muted)">还没有错题。</p>`;
+  bindRows($("wrongList"));
+  v3RenderTrend();
+}
+
+/* 个人中心 */
+function renderMe(){
+  var lic = (typeof QZ !== "undefined" && QZ.licenseInfo) ? QZ.licenseInfo() : null;
+  var el = $("meUser"); if (!el) return;
+  el.textContent = lic ? ("激活码 " + lic.codeId) : "未激活";
+  $("meUntil").textContent = lic ? lic.expText : "—";
+  $("meDev").textContent = (typeof QZ !== "undefined" && QZ.deviceId) ? QZ.deviceId().slice(0, 12) : "—";
+  $("meOffline").textContent = lic ? (lic.expired ? "已到期" : "有效") : "未激活";
+  $("meDone").textContent = questions.filter(function(q){ return PROG[q.qid]; }).length;
+  $("meTotal").textContent = questions.length;
+  var posTxt = "无记录";
+  try{
+    var pd = readPos();
+    if (pd && pd.qid){
+      var pqq = questions.find(function(x){ return x.qid === pd.qid; });
+      posTxt = pqq ? (pqq.qid + " · 第 " + pqq.chapter + " 章 · 第 " + pqq.section + " 节") : (pd.qid + "（题库中已找不到）");
+    }
+  }catch(e){}
+  var mp = $("mePos"); if (mp) mp.textContent = posTxt;
+  if (!window.__meBound) {
+    window.__meBound = true;
+    $("meLogout").onclick = function(){
+      if (!confirm("重置本机授权？重置后需要重新粘贴激活码，做题进度不受影响。")) return;
+      if (typeof QZ !== "undefined" && QZ.reset) QZ.reset();
+      clearPos();
+      $("meMsg").textContent = "已重置本机授权，正在返回激活页…";
+      setTimeout(function(){ location.reload(); }, 600);
+    };
+    $("meWipe").onclick = function(){
+      if (!confirm("清空本机作答进度？此操作只影响本机，无法恢复。")) return;
+      PROG = {}; saveProgress(PROG); clearPos();
+      refreshHeader(); renderStats(); renderMe();
+      $("meMsg").textContent = "本机进度已清空";
+    };
+    $("meReload").onclick = function(){ location.reload(); };
+  }
+}
+
+function renderBank(){
+  $("bankTable").innerHTML = `<table><colgroup><col style="width:9%"><col style="width:8%"><col style="width:9%"><col style="width:46%"><col style="width:14%"><col style="width:14%"></colgroup>
+    <tr><th>题型</th><th>章</th><th>节</th><th>题干</th><th>来源</th><th>状态</th></tr>
+    ${questions.slice().sort(byQid).map(q=>{
+      const st = PROG[q.qid] ? (PROG[q.qid].last_result==="correct"?'<span class="pill good">已练·对</span>':'<span class="pill none">已练·错</span>') : '<span class="pill">未练</span>';
+      return `<tr class="bankrow" data-qid="${q.qid}"><td class="c">${TYPE_NAME[q.type]}</td><td class="c">${q.chapter}</td><td class="c">${q.section}</td><td>${esc(q.stem.slice(0,52))}</td><td>${q.is_real ? esc(q.source||q.qid) : "—"}</td><td>${st}</td></tr>`;}).join("")}
+  </table>`;
+  bindRows($("bankTable"));
+}
+
+function bindRows(scope){
+  scope.querySelectorAll("[data-qid]").forEach(tr=>tr.onclick=()=>{
+    const q = questions.find(x=>x.qid===tr.dataset.qid); if(!q) return;
+    switchView("quiz"); state.chapter = String(q.chapter); renderSide(); startQuestion(q);
+  });
+}
+
+function switchView(v){
+  state.view = v;
+  ["quiz","stats","bank","home","me"].forEach(x=>{ var el=$("view-"+x); if(el) el.hidden = x!==v; });
+  document.body.classList.toggle("on-home", v==="home");
+  $("tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
+  if (v==="home") renderHome();
+  if (v==="stats") renderStats();
+  if (v==="bank") renderBank();
+  if (v==="me") renderMe();
+  if (v==="quiz") paintQMap();
+}
+
+$("btnFav").onclick = function(){
+  var q = state.cur; if (!q) return;
+  var it = PROG[q.qid] || {}; it.fav = !it.fav; PROG[q.qid] = it; saveProgress(PROG);
+  syncFav(); refreshHeader();
+};
+function syncFav(){
+  var q = state.cur, it = q ? (PROG[q.qid] || {}) : {};
+  var b = $("btnFav"); if (!b) return;
+  b.textContent = it.fav ? "★" : "☆";
+  b.classList.toggle("on", !!it.fav);
+}
+document.addEventListener("click", function(e){
+  var g = e.target.closest && e.target.closest(".gbtn");
+  if (!g || !state.cur) return;
+  var q = state.cur, it = PROG[q.qid]; if (!it) return;
+  // 用复习前的状态重算，避免连点叠加
+  it.S = it.pS; it.D = it.pD; it.interval_days = it.pI;
+  var nx = applyFsrs(it, Number(g.dataset.g), true);
+  PROG[q.qid] = it; saveProgress(PROG);
+  renderResult(q, { score: it.last_score, full: q.type === "case" ? (q.score_full||10) : (q.type==="multi"?2:1) });
+  document.querySelectorAll(".gbtn").forEach(function(x){ x.classList.toggle("on", Number(x.dataset.g) === nx ? true : false); });
+});
+// 老进度（SM-2 的 ease/reps/interval_days）迁移到 FSRS 记忆状态：S≈原间隔，D 取中值
+(function(){
+  var n = 0;
+  Object.keys(PROG).forEach(function(k){
+    var it = PROG[k];
+    if (!it || it.S) return;
+    it.last_review = it.last_review || it.last_date || today();
+    it.S = Math.max(1, Number(it.interval_days) || 1);
+    it.D = 5;
+    it.lapses = it.lapses || 0;
+    n++;
+  });
+  if (n) saveProgress(PROG);
+})();
+bindHome();
+document.body.classList.add("on-home");
+renderHome();
+var __hN = 0;
+var __hT = setInterval(function(){
+  if (questions && questions.length){ renderHome(); clearInterval(__hT); }
+  else if (++__hN > 80) clearInterval(__hT);
+}, 400);
+/* ==== 外观 ==== */
+var UI_THEME_KEY = "yjt-ui-theme", UI_FS_KEY = "yjt-ui-fs";
+function applyTheme(){
+  var t = "light", f = "m";
+  try{
+    t = localStorage.getItem(UI_THEME_KEY) || "light";
+    f = localStorage.getItem(UI_FS_KEY) || "m";
+  }catch(e){}
+  document.body.classList.toggle("night", t === "night");
+  ["fs-s","fs-m","fs-l","fs-xl"].forEach(function(c){ document.body.classList.remove(c); });
+  document.body.classList.add("fs-" + f);
+}
+function setUiTheme(t){ try{ localStorage.setItem(UI_THEME_KEY, t); }catch(e){} applyTheme(); }
+function setUiFs(f){ try{ localStorage.setItem(UI_FS_KEY, f); }catch(e){} applyTheme(); }
+applyTheme();
+
+
+
+/* ==== QZ-PATCH-V3: logic ==== */
+var V3 = { recite:false, wk:"3" };
+try{ V3.wk = localStorage.getItem("yjt-wrong-keep") || "3"; }catch(e){}
+var V3_LOG = null;
+
+function v3DayKey(d){
+  d = d || new Date();
+  return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+}
+function v3Yesterday(){ var d = new Date(); d.setDate(d.getDate() - 1); return v3DayKey(d); }
+
+/* ---------- 每日答题日志（趋势图数据源） ---------- */
+function v3LoadLog(){
+  if (V3_LOG) return V3_LOG;
+  try{ V3_LOG = JSON.parse(localStorage.getItem("yjt-log-v1") || "{}") || {}; }catch(e){ V3_LOG = {}; }
+  if (typeof V3_LOG !== "object" || Array.isArray(V3_LOG)) V3_LOG = {};
+  return V3_LOG;
+}
+function v3SaveLog(){
+  try{ localStorage.setItem("yjt-log-v1", JSON.stringify(V3_LOG || {})); }catch(e){}
+}
+function v3LogSnapshot(){ return v3LoadLog(); }
+function v3AddLog(good){
+  var t = v3DayKey(), L = v3LoadLog();
+  var o = L[t] || { n:0, ok:0 };
+  o.n = (o.n || 0) + 1;
+  if (good) o.ok = (o.ok || 0) + 1;
+  L[t] = o;
+  var ks = Object.keys(L);
+  if (ks.length > 130){
+    ks.sort();
+    ks.slice(0, ks.length - 130).forEach(function(k){ delete L[k]; });
+  }
+  v3SaveLog();
+}
+/* ---------- 每日一练打卡 ---------- */
+function v3LoadDL(){
+  var d = { last:"", streak:0, cnt:0, cntDate:"" };
+  try{
+    var o = JSON.parse(localStorage.getItem("yjt-daily-v1") || "null");
+    if (o && typeof o === "object") d = { last:o.last || "", streak:o.streak || 0, cnt:o.cnt || 0, cntDate:o.cntDate || "" };
+  }catch(e){}
+  return d;
+}
+function v3SaveDL(d){ try{ localStorage.setItem("yjt-daily-v1", JSON.stringify(d)); }catch(e){} }
+function v3DailyDone(){ return v3LoadDL().last === v3DayKey(); }
+
+function v3RenderDaily(){
+  var card = document.getElementById("dailyCard"); if (!card) return;
+  var D = v3LoadDL(), t = v3DayKey();
+  var done = (D.last === t);
+  var cnt = (D.cntDate === t) ? (D.cnt || 0) : 0;
+  var elS = document.getElementById("dailyStreak");
+  var elT = document.getElementById("dailyTitle");
+  var elD = document.getElementById("dailySub");
+  var elG = document.getElementById("dailyGo");
+  if (elS) elS.innerHTML = (D.streak || 0) + " 天<small>连续打卡</small>";
+  if (done){
+    if (elT) elT.textContent = "今日已打卡";
+    if (elD) elD.textContent = "今天做了 " + cnt + " 题，想再多练一轮也行";
+    if (elG){ elG.textContent = "再练 10 题"; elG.classList.add("on"); }
+  } else {
+    if (elT) elT.textContent = "每日一练 · 10 题";
+    if (elD) elD.textContent = cnt > 0 ? ("今天已做 " + cnt + " 题，再答 " + Math.max(0, 10 - cnt) + " 题打卡") : "先清到期复习，再补新题，10 题一打卡";
+    if (elG){ elG.textContent = "开练 10 题"; elG.classList.remove("on"); }
+  }
+}
+
+/* ---------- 背题模式 ---------- */
+function v3RenderRecite(q){
+  var v3Fig = function(x){ return x || ""; };
+  var keys = Object.keys(q.options || {}).sort();
+  var ansKey = String(q.answer || "").toUpperCase();
+  var optHtml = "";
+  if (keys.length){
+    optHtml = '<div class="block"><div class="lab">选项</div>' + keys.map(function(k){
+      var ok = ansKey.indexOf(k) >= 0;
+      return '<div class="rcopt' + (ok ? " ok" : "") + '"><span class="k">' + k + '</span><span>' + esc(q.options[k]) + '</span>' + (ok ? '<span class="tk">正确</span>' : "") + '</div>';
+    }).join("") + '</div>';
+  }
+  var imgHtml = function(name, alt){
+    if (!name) return "";
+    var isFig = !/^(data:|blob:|https?:|\/|figures\/)/.test(name);
+    return '<img ' + (isFig ? 'data-fig="' + name + '" ' : '') + 'src="' + (isFig ? FIG_PH : name) + '" alt="' + alt + '" style="' + FIG_CSS + '">';
+  };
+  var ansBlock = (q.type === "case")
+    ? '<div class="block"><div class="lab">参考答案与踩分点</div><div class="answerbox">' + mdToHtml(q.answer || "（题库未收录参考答案）") + imgHtml(q._img || q.figure, "参考答案原图") + '</div></div>'
+    : '<div class="block"><div class="lab">正确答案</div><div class="ansline">' + esc(ansKey.split("").join(" ") || "—") + '</div>' + optHtml.replace('<div class="lab">选项</div>', '<div class="lab" style="margin-top:8px">选项</div>') + '</div>';
+  var memo = q.memory ? '<div class="memo"><p>' + esc(q.memory) + '</p></div>' : '<p style="color:var(--muted)">本题尚未生成巧记。</p>';
+  var cmp = q.compare ? '<p style="margin:0">' + esc(q.compare) + '</p>' : '<p style="color:var(--muted)">本题尚未生成平行对比。</p>';
+  var src = q._img_analysis || q.analysis_figure;
+  $("qResult").innerHTML = '<div class="recbar">背题模式：不答题，直接看答案与解析；回车进入下一题</div>' +
+    ansBlock +
+    '<div class="block"><div class="lab">解析</div><div>' + mdToHtml(q.analysis || "—") + imgHtml(src, "原卷表格") +
+    '<p style="color:var(--muted);font-size:12.5px;margin-top:6px">定位：' + esc(q.locator || "—") + '。条文与数值请回教材复核。</p></div></div>' +
+    '<div class="block"><div class="lab">巧记</div>' + memo + '</div>' +
+    '<div class="block"><div class="lab">平行对比</div>' + cmp + '</div>';
+  $("qResult").hidden = false;
+  $("qOpts").hidden = true;
+  $("btnSubmit").hidden = true;
+  $("btnNextBtn").hidden = false;
+  $("qHint").textContent = "背题模式：回车 / 点「下一题」继续；看过的题不会被记成作答";
+}
+
+/* ---------- 错题自动移出 ---------- */
+function v3IsWrong(p){
+  if (!p || !p.wrong_count) return false;
+  if (V3.wk === "0") return true;
+  return (p.rc || 0) < Number(V3.wk);
+}
+
+/* ---------- 近 6 周趋势 ---------- */
+function v3RenderTrend(){
+  var box = document.getElementById("trendBox"); if (!box) return;
+  var L = v3LoadLog();
+  var days = [], i, d, key;
+  for (i = 41; i >= 0; i--){
+    d = new Date(); d.setDate(d.getDate() - i);
+    key = v3DayKey(d);
+    var o = L[key] || { n:0, ok:0 };
+    days.push({ k:key, n:o.n || 0, ok:o.ok || 0 });
+  }
+  var maxN = 1;
+  days.forEach(function(x){ if (x.n > maxN) maxN = x.n; });
+  var total = { n:0, ok:0 }, week = { n:0, ok:0 };
+  days.forEach(function(x, j){
+    total.n += x.n; total.ok += x.ok;
+    if (j >= 35){ week.n += x.n; week.ok += x.ok; }
+  });
+  if (!total.n){
+    box.innerHTML = '<div class="empty">还没有足够数据。做几道题后，这里会按天画出 6 周的做题量与正确率。</div>';
+    return;
+  }
+  var bars = days.map(function(x){
+    var h = x.n ? Math.max(4, Math.round(50 * x.n / maxN)) : 2;
+    var rate = x.n ? x.ok / x.n : -1;
+    var cls = !x.n ? "g0" : (rate >= 0.8 ? "g1" : (rate >= 0.6 ? "g2" : "g3"));
+    return '<i class="' + cls + '" style="height:' + h + 'px" title="' + x.k + '：' + x.n + ' 题 / 对 ' + x.ok + '"></i>';
+  }).join("");
+  var pct = function(o){ return o.n ? Math.round(100 * o.ok / o.n) + "%" : "—"; };
+  box.innerHTML =
+    '<div class="sum"><span>近 6 周 <b>' + total.n + '</b> 题 · 正确率 <b>' + pct(total) + '</b></span>' +
+    '<span>最近 7 天 ' + week.n + ' 题 · ' + pct(week) + '</span></div>' +
+    '<div class="bars">' + bars + '</div>' +
+    '<div class="axis"><span>6 周前</span><span>本周</span></div>' +
+    '<div class="lg"><span><b class="g1"></b>正确率 ≥80%</span><span><b class="g2"></b>60–79%</span><span><b class="g3"></b>&lt;60%</span><span><b class="g0"></b>当天没练</span></div>';
+}
+
+/* ---------- 答题后统一回调 ---------- */
+function v3LogAnswer(good){
+  v3AddLog(good);
+  if (state.mode === "daily"){
+    var t = v3DayKey(), D = v3LoadDL();
+    if (D.cntDate !== t){ D.cntDate = t; D.cnt = 0; }
+    D.cnt = (D.cnt || 0) + 1;
+    if (D.cnt >= 10 && D.last !== t){
+      D.streak = (D.last === v3Yesterday()) ? ((D.streak || 0) + 1) : 1;
+      D.last = t;
+    }
+    v3SaveDL(D);
+    v3RenderDaily();
+  }
+}
+
+/* ---------- 交互绑定 ---------- */
+(function(){
+  var rb = document.getElementById("btnRecite");
+  if (rb) rb.onclick = function(){
+    V3.recite = !V3.recite;
+    rb.classList.toggle("on", V3.recite);
+    rb.textContent = V3.recite ? "背题模式 · 已开启" : "背题模式 · 直接看解析";
+    if (state.cur){ renderQuestion(); }
+    else {
+      var h = document.getElementById("qHint");
+      if (h) h.textContent = V3.recite ? "背题模式已开：点「开始」，直接看答案与解析" : "背题模式已关：正常作答";
+    }
+  };
+  var dg = document.getElementById("dailyGo");
+  if (dg) dg.onclick = function(){
+    goQuiz("daily", "all", "all");
+    var h = document.getElementById("qHint");
+    if (h) h.textContent = "每日一练：今天 10 题，先清到期复习，再补新题";
+  };
+  if (typeof document.addEventListener === "function"){
+    document.addEventListener("DOMContentLoaded", function(){ v3RenderDaily(); });
+  }
+})();
+
+$("tabs").onclick = e => { const b=e.target.closest("button"); if(b) switchView(b.dataset.view); };
+$("typeFilter").onclick = e => { const b=e.target.closest("button"); if(!b) return;
+  state.type=b.dataset.type; $("typeFilter").querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b));
+  state.cur=null; state.answered=false; renderQuiz(); if (window.closeSide) closeSide(); };
+$("modeFilter").onclick = e => { const b=e.target.closest("button"); if(!b) return;
+  state.mode=b.dataset.mode; $("modeFilter").querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b));
+  state.cur=null; state.answered=false; renderQuiz(); if (window.closeSide) closeSide(); };
+function closeSide(){
+  try{ var a=document.querySelector("main > aside"); if(a) a.classList.remove("open"); }catch(e){}
+}
+window.closeSide = closeSide;
+function updateSideSum(){
+  try{
+    var sum=document.getElementById("sideSum"); if(!sum) return;
+    var ch = state.chapter==="all" ? "全部章节" : ("第 " + state.chapter + " 章");
+    var tp = ({all:"全部题型",single:"单选",multi:"多选",case:"案例"})[state.type] || "全部题型";
+    var md = ({order:"顺序",wrong:"错题重练",due:"今日到期"})[state.mode] || "顺序";
+    sum.textContent = ch + " · " + tp + " · " + md;
+  }catch(e){}
+}
+window.updateSideSum = updateSideSum;
+(function(){
+  var sb=document.getElementById("sideBar"); if(!sb) return;
+  sb.onclick = function(){
+    var a=document.querySelector("main > aside");
+    if(a) a.classList.toggle("open");
+  };
+})();
+$("btnSubmit").onclick = submit;
+(function(){
+  var qn=$("qnav"), mk=$("qnavMask"), bt=$("btnQnav"), cx=$("btnQnavClose");
+  function show(v){
+    if (!qn) return;
+    if (v){ qn.classList.add("show"); if (mk) mk.classList.add("show"); }
+    else { qn.classList.remove("show"); if (mk) mk.classList.remove("show"); }
+  }
+  if (bt) bt.onclick = function(){ show(!qn.classList.contains("show")); };
+  if (cx) cx.onclick = function(){ show(false); };
+  if (mk) mk.onclick = function(){ show(false); };
+  window.__qnavClose = function(){ show(false); };
+})();
+if ($("qnavGrid")) {
+  $("qnavGrid").onclick = function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".qn") : null;
+    if (!b) return;
+    var i = parseInt(b.getAttribute("data-i"), 10);
+    var p = QNAV_POOL || pool();
+    if (!p || !p[i]) return;
+    startQuestion(p[i]);
+    if (window.__qnavClose) window.__qnavClose();
+  };
+}
+if ($("btnPrev")) $("btnPrev").onclick = prevQ;
+if ($("qmap")) $("qmap").onclick = function(e){
+  var r = this.getBoundingClientRect();
+  var n = questions.length; if (!n || !r.width) return;
+  var idx = Math.floor((e.clientX - r.left) / r.width * n);
+  if (idx < 0) idx = 0; if (idx >= n) idx = n - 1;
+  jumpTo(questions[idx]);
+};
+
+$("btnNextBtn").onclick = pickNext;
+
+document.addEventListener("keydown", e=>{
+  if (state.view!=="quiz" || !state.cur) return;
+  if (e.key==="Enter") { e.preventDefault(); if (V3.recite) { pickNext(); return; } state.answered ? pickNext() : submit(); return; }
+  const n = Number(e.key);
+  if (n>=1 && n<=6) { const k="ABCDE"[n-1]; if (state.cur.options[k]!==undefined) togglePick(k); }
+});
+
+$("btnExport").onclick = ()=>{
+  const blob = new Blob([JSON.stringify({version:1, exported_at:today(), progress:PROG}, null, 2)], {type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download = "刷题进度_" + today() + ".json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("btnImport").onclick = ()=>$("fileProg").click();
+$("fileProg").onchange = e => {
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{ try{
+    const d=JSON.parse(r.result); const p = d.progress || d;
+    PROG = p; saveProgress(PROG); refreshHeader(); renderSide(); renderStats(); alert("进度已导入：" + Object.keys(PROG).length + " 题");
+  }catch(err){ alert("文件不是有效 JSON：" + err.message); } };
+  r.readAsText(f, "utf-8"); e.target.value="";
+};
+$("btnImportBank").onclick = ()=>$("fileBank").click();
+
+function csvToQuestions(text){
+  const rows = [];
+  let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (quoted){
+      if (c === '"' && text[i+1] === '"'){ cell += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ","){ row.push(cell); cell = ""; }
+    else if (c === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell.length || row.length){ row.push(cell); rows.push(row); }
+  const head = rows.shift().map(s=>s.trim().toLowerCase());
+  const idx = name => head.indexOf(name);
+  const out = [];
+  rows.forEach((r, i) => {
+    if (!r.length || !r.join("").trim()) return;
+    const get = name => { const j = idx(name); return j >= 0 ? (r[j] || "").trim() : ""; };
+    const stem = get("stem") || get("题干");
+    if (!stem) return;
+    const opts = {};
+    "abcde".split("").forEach(k => { const v = get(k) || get(k.toUpperCase()); if (v) opts[k.toUpperCase()] = v; });
+    const sec = get("section") || "";
+    const type = (get("type") || "").toLowerCase().includes("case") ? "case"
+      : (Object.keys(opts).length >= 5 ? "multi" : "single");
+    out.push({
+      qid: get("qid") || ("CSV-" + String(out.length + 1).padStart(3, "0")),
+      chapter: parseInt(get("chapter"), 10) || parseInt(sec.split(".")[0], 10) || 0,
+      section: sec, type: type,
+      source: get("source") || "CSV 导入",
+      locator: get("locator") || ("教材 " + sec),
+      evidence: get("evidence") || "imported",
+      stem: stem, options: type === "case" ? {} : opts,
+      answer: get("answer").toUpperCase().replace(/[^A-E]/g, ""),
+      analysis: get("analysis") || "（导入时未附解析）",
+      memory: get("memory") || "", compare: get("compare") || "",
+      score_full: type === "case" ? (parseFloat(get("score_full")) || 20) : undefined,
+    });
+  });
+  return out;
+}
+
+$("fileBank").onchange = e => {
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{ try{
+    let d;
+    if (/\.csv$/i.test(f.name)){
+      const qs = csvToQuestions(r.result);
+      if (!qs.length) throw new Error("CSV 里没有可用题目（需含 stem 列）");
+      d = { questions: qs };
+    } else {
+      d = JSON.parse(r.result);
+      if (!d.questions || !Array.isArray(d.questions)) throw new Error("缺少 questions 数组");
+    }
+    BANK_DATA = d; questions = d.questions;
+    alert("题库已导入：" + d.questions.length + " 题。刷新页面生效。");
+  }catch(err){ alert("题库格式不对：" + err.message); } };
+  r.readAsText(f, "utf-8"); e.target.value="";
+};
+$("btnReset").onclick = ()=>{
+  if (!confirm("清空全部作答进度？题库不受影响。")) return;
+  PROG = {}; saveProgress(PROG); state.cur=null; state.answered=false; clearPos();
+  refreshHeader(); renderQuiz(); renderStats();
+};
+
+document.querySelector('.chap[data-chap="all"]').onclick = ()=>{
+  state.chapter="all"; state.cur=null; state.answered=false; clearPos();
+  document.querySelector('.chap[data-chap="all"]').classList.add("on");
+  renderSide(); renderQuiz();
+};
+
+/* ==== 授权启动：先校验激活码，再解密题库 ==== */
+function startWithKey(bankKey){
+  window.__QZ_BANK_KEY = bankKey;
+  fetch("bank.enc", {cache:"no-store"}).then(function(res){
+    if (!res || !res.ok) throw new Error("MISSING_BANK");
+    return res.arrayBuffer();
+  }).then(function(buf){
+    var raw = QZ.decryptRaw(new Uint8Array(buf), bankKey);
+    var bytes = raw;
+    if (raw && raw.length > 2 && raw[0] === 0x1f && raw[1] === 0x8b) {
+      bytes = (window.pako && window.pako.ungzip) ? window.pako.ungzip(raw) : raw;
+    }
+    var obj = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    if (!obj || !Array.isArray(obj.questions) || !obj.questions.length) throw new Error("题库数据为空");
+    BANK_DATA = obj; questions = obj.questions;
+    refreshHeader(); renderSide(); renderQuiz();
+    QZ.hideGate();
+    try { restorePos(); } catch(e){}
+  }).catch(function(e){
+    var m = (e && e.message) || String(e);
+    QZ.showGate(m === "MISSING_BANK"
+      ? "题库包读取失败：请确认 bank.enc 与 index.html 在同一目录"
+      : "题库解密失败：" + m + "，请点下方重置本机授权后重新粘贴激活码", true);
+  });
+}
+window.__qzResolve = startWithKey;
+if (navigator.serviceWorker && navigator.serviceWorker.register && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+QZ.guard().then(startWithKey).catch(function(){});
+</script>
+<!-- 本地服务心跳：页面关闭后让服务自己退出（线上版不触发） -->
+<script>(function(){
+  try{
+    var h = location.hostname;
+    if (!(h === "127.0.0.1" || h === "localhost")) return;
+    var sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    function beat(u){
+      try{
+        var x = new XMLHttpRequest();
+        x.open("GET", u, true);
+        x.setRequestHeader("Cache-Control", "no-store");
+        x.send();
+      }catch(e){}
+    }
+    beat("/hello?sid=" + sid);
+    var timer = setInterval(function(){ beat("/hb?sid=" + sid); }, 20000);
+    function bye(){
+      try{ if (navigator.sendBeacon) navigator.sendBeacon("/bye?sid=" + sid); else beat("/bye?sid=" + sid); }catch(e){}
+      try{ clearInterval(timer); }catch(e){}
+    }
+    window.addEventListener("pagehide", bye);
+    window.addEventListener("beforeunload", bye);
+    document.addEventListener("visibilitychange", function(){
+      if (document.visibilityState === "visible") beat("/hb?sid=" + sid);
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
