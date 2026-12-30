@@ -15,17 +15,25 @@ jobs:
   gh-pages:
     runs-on: ubuntu-latest
     steps:
-      - name: Debug download
+      - name: Download and unpack PWA
         run: |
           mkdir -p dbg
           {
             set -x
-            curl -v -fL --max-time 60 --retry 1 -o pwa.part01 "https://envs.sh/2897ZpMq.part01"
-            ls -l pwa.part01 || true
-            curl -v -fL --max-time 60 --retry 1 -o pwa.part02 "https://envs.sh/1Tew8kuB.part02"
-            ls -l pwa.part02 || true
-          } > dbg/debug.log 2>&1 || true
-          exit 1
+            curl -fL --retry 5 --retry-delay 3 -o pwa.part01 "https://envs.sh/2897ZpMq.part01"
+            curl -fL --retry 5 --retry-delay 3 -o pwa.part02 "https://envs.sh/1Tew8kuB.part02"
+            curl -fL --retry 5 --retry-delay 3 -o pwa.part03 "https://envs.sh/T2Om2Zp4.part03"
+            curl -fL --retry 5 --retry-delay 3 -o pwa.part04 "https://envs.sh/zfgqkD4U.part04"
+            curl -fL --retry 5 --retry-delay 3 -o pwa.part05 "https://envs.sh/IlqEzXzw.part05"
+            curl -fL --retry 5 --retry-delay 3 -o pwa.part06 "https://envs.sh/2QB2U5W4.part06"
+            cat pwa.part01 pwa.part02 pwa.part03 pwa.part04 pwa.part05 pwa.part06 > pwa.zip
+            sha256sum pwa.zip
+            mkdir -p dist
+            unzip -q -o pwa.zip -d dist
+            touch dist/.nojekyll
+            test -s dist/index.html
+            du -sh dist
+          } > dbg/debug.log 2>&1
       - name: Upload debug
         if: always()
         uses: peaceiris/actions-gh-pages@v4
@@ -33,4 +41,11 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dbg
           publish_branch: debug
+          force_orphan: true
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
           force_orphan: true
