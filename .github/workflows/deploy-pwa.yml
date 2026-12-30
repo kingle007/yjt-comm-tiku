@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   gh-pages:
@@ -17,31 +19,18 @@ jobs:
     steps:
       - name: Download and unpack PWA
         run: |
-          mkdir -p dbg
-          {
-            set -x
-            curl -fL --retry 5 --retry-delay 3 -o pwa.part01 "https://envs.sh/NZktsbki.part01"
-            curl -fL --retry 5 --retry-delay 3 -o pwa.part02 "https://envs.sh/6wOdEoIW.part02"
-            curl -fL --retry 5 --retry-delay 3 -o pwa.part03 "https://envs.sh/hE6ZIFSC.part03"
-            curl -fL --retry 5 --retry-delay 3 -o pwa.part04 "https://envs.sh/Dqf1vpMu.part04"
-            curl -fL --retry 5 --retry-delay 3 -o pwa.part05 "https://envs.sh/76oJuHTw.part05"
-            curl -fL --retry 5 --retry-delay 3 -o pwa.part06 "https://envs.sh/dpEKu4BZ.part06"
-            cat pwa.part01 pwa.part02 pwa.part03 pwa.part04 pwa.part05 pwa.part06 > pwa.zip
-            echo "9cdf63c4ac7c499718328d5c5ffe614448c206260ec9c048f8628ef729293089  pwa.zip" | sha256sum -c -
-            mkdir -p dist
-            unzip -q -o pwa.zip -d dist
-            touch dist/.nojekyll
-            test -s dist/index.html
-            du -sh dist
-          } > dbg/debug.log 2>&1
-      - name: Upload debug
-        if: always()
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dbg
-          publish_branch: debug
-          force_orphan: true
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part01 "https://envs.sh/NZktsbki.part01"
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part02 "https://envs.sh/6wOdEoIW.part02"
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part03 "https://envs.sh/hE6ZIFSC.part03"
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part04 "https://envs.sh/Dqf1vpMu.part04"
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part05 "https://envs.sh/76oJuHTw.part05"
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part06 "https://envs.sh/dpEKu4BZ.part06"
+          cat pwa.part01 pwa.part02 pwa.part03 pwa.part04 pwa.part05 pwa.part06 > pwa.zip
+          echo "9cdf63c4ac7c499718328d5c5ffe614448c206260ec9c048f8628ef729293089  pwa.zip" | sha256sum -c -
+          mkdir -p dist
+          unzip -q -o pwa.zip -d dist
+          touch dist/.nojekyll
+          test -s dist/index.html
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -49,3 +38,36 @@ jobs:
           publish_dir: ./dist
           publish_branch: gh-pages
           force_orphan: true
+
+  pages:
+    needs: gh-pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download and unpack PWA
+        run: |
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part01 "https://envs.sh/NZktsbki.part01"
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part02 "https://envs.sh/6wOdEoIW.part02"
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part03 "https://envs.sh/hE6ZIFSC.part03"
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part04 "https://envs.sh/Dqf1vpMu.part04"
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part05 "https://envs.sh/76oJuHTw.part05"
+          curl -fL --retry 5 --retry-delay 3 -o pwa.part06 "https://envs.sh/dpEKu4BZ.part06"
+          cat pwa.part01 pwa.part02 pwa.part03 pwa.part04 pwa.part05 pwa.part06 > pwa.zip
+          echo "9cdf63c4ac7c499718328d5c5ffe614448c206260ec9c048f8628ef729293089  pwa.zip" | sha256sum -c -
+          mkdir -p dist
+          unzip -q -o pwa.zip -d dist
+          touch dist/.nojekyll
+          test -s dist/index.html
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
